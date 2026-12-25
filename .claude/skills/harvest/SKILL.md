@@ -1,25 +1,40 @@
 ---
 name: harvest
 description: >
-  Capture durable session learnings, stage for human promotion to
-  05-knowledge/lizard, and propose skill/CLAUDE.md patches. Triggered by
-  /harvest or a scheduled enhance run that you set up. Never writes
-  durable knowledge without your approval.
+  Weekly signal extraction from raw vault captures — decisions, insights, open questions,
+  routing suggestions, pattern candidates. Proposes consolidation, never auto-writes.
 roles: [all]
 integrations: []
 ---
 
-# /harvest — session learning capture
+# /harvest — weekly consolidation
+
+For Shefali's brain: runs weekly (Friday, folded into weekly-checkin) or on demand.
+Scans last 7 days of captures, extracts signal, proposes moves. Human approves.
 
 Adapted from dwarves-kit `harvest` hook + vault lizard pipeline. Prevents tacit knowledge dying in the transcript.
 
 ## Triggers
 
-- `/harvest` — manual end-of-session
-- `/harvest promote` — curate staging → lizard drafts (uses harvest-curator)
-- A staging file that a session-end hook of your own writes, if you set one up (COG ships no harvest hook)
+- `/harvest` — manual or end of Friday weekly-checkin
+- `/harvest --days 14` — two-week scan
+- Scheduled: Friday 17:00 via launchd (Phase 3+)
 
-## Phase 1 — Collect (automatic or manual)
+## Phase 1 — Generate harvest report
+
+Run the harvest script:
+```
+python3 scripts/harvest.py --vault $VAULT_ROOT --days 7 --write
+```
+
+This outputs a harvest report to `01-daily/briefs/harvest-YYYY-MM-DD.md` covering:
+- Decisions + commitments extracted from captures
+- Key insights worth preserving
+- Open questions still unresolved
+- Routing suggestions (triage items → target vault folders)
+- Emerging pattern candidates (terms appearing 3+ times)
+
+## Phase 2 — Curate (human approval required)
 
 Scan the current session for:
 
