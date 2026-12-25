@@ -87,7 +87,68 @@ The brain must serve this specific operator, not a generic knowledge worker.
 | `{{ }}` | Hexagon | Preparation / validation |
 | `[ ]` | Rectangle | Generic process |
 
-### Diagram (customized for Shefali)
+### Architecture at a Glance (layered overview)
+
+High-level view of the full system. Per-phase build diagrams are in § 6 (one diagram per phase showing what that phase delivers).
+
+```mermaid
+flowchart TB
+    S([Shefali]):::human
+
+    subgraph INTERFACE["Interface Layer"]
+        D[/Claude Duet<br/>proactive push + messaging/]:::prob
+    end
+
+    subgraph SKILLS["Skill Layer (probabilistic)"]
+        CAP[Capture skills<br/>braindump, coaching-debrief,<br/>pattern-namer, linkedin-drafter,<br/>workshop-retro, framework-evolve,<br/>engagement-intake, cohort-log,<br/>playbook-extract, assessment-interpret]:::prob
+        DIAL[Dialogue modes<br/>argue, HUMAN-interrogator,<br/>writing-partner, time-travel,<br/>engagement-prep, context-restore,<br/>reminiscence]:::prob
+        COG[Cognitive scaffolding<br/>pre-meeting-brief, routine-anchor,<br/>anti-isolation, profile-rich]:::prob
+        SCHED[Scheduled skills<br/>daily-brief, weekly-checkin,<br/>harvest, knowledge-consolidation]:::prob
+    end
+
+    subgraph RETRIEVE["Retrieval Layer"]
+        GB[(gbrain<br/>semantic index)]:::prob
+        HC{{healthcare / medtech lens}}:::det
+    end
+
+    subgraph GOV["Governance (deterministic)"]
+        PG{{privacy gate<br/>ACL + anonymize}}:::det
+        STAGE[(COGNITIVE-STAGE.md<br/>Stage 1/2/3/4)]:::det
+        MT{{metrics tracker}}:::det
+        BL{{brain-lint}}:::det
+        BH{{BRAIN-HEALTHCHECK}}:::det
+    end
+
+    subgraph VAULT["Vault (markdown + git + iCloud)"]
+        PUB[Public zones<br/>inbox, daily, writing, workshops,<br/>knowledge frameworks/patterns/<br/>people/case-library/research,<br/>projects: HUMAN-FG, trust-app,<br/>cca-f-cohort, manava/playbooks]:::det
+        PRIV[🔒 Private zones<br/>coaching, assessments,<br/>manava/engagements,<br/>health, identity, family]:::det
+    end
+
+    S <==>|voice / text<br/>+ proactive push| D
+    D <--> SKILLS
+    SKILLS --> PG
+    PG --> PUB
+    PG --> PRIV
+    SKILLS --> GB
+    GB --> HC
+    HC --> D
+    STAGE -.calibrates.-> COG
+    STAGE -.calibrates.-> DIAL
+    VAULT --> BL
+    BL --> BH
+    BH --> MT
+
+    classDef human fill:#50c878,stroke:#1e5631,color:#fff,stroke-width:2px
+    classDef prob fill:#9b59b6,stroke:#4a2d5c,color:#fff,stroke-width:2px
+    classDef det fill:#f1c40f,stroke:#7d6608,color:#000,stroke-width:2px
+```
+
+### Full Diagram (detailed, customized for Shefali)
+
+Expand only when needed. Per-phase diagrams in § 6 are usually more useful.
+
+<details>
+<summary>Click to expand full architecture diagram</summary>
 
 ```mermaid
 flowchart TB
@@ -352,6 +413,8 @@ flowchart TB
     classDef prob fill:#9b59b6,stroke:#4a2d5c,color:#fff,stroke-width:2px
     classDef det fill:#f1c40f,stroke:#7d6608,color:#000,stroke-width:2px
 ```
+
+</details>
 
 ### What changed vs generic COG (v3, bio + cognitive layer)
 
@@ -644,40 +707,260 @@ Brain gets denser and more connected over time, not just bigger.
 
 ## 6. Phase-by-Phase Build Plan
 
+Each phase ships a slice of the full architecture. The diagram beside each phase shows **exactly what that phase delivers** (new nodes highlighted in bold outline).
+
+### Phase 0 — Cognitive Foundation (Week 1, parallel to Phase 1, urgent)
+
+**Goal:** Capture identity + set stage governance *while recall is intact*. This is the most time-sensitive asset in the build.
+
+- [ ] Record `02-personal/identity/story.md` — her life story in her own voice
+- [ ] Populate `02-personal/identity/voice-samples/` — audio recordings of natural speech
+- [ ] Add `02-personal/identity/photos/` — family, career, meaningful places
+- [ ] Draft `02-personal/identity/named-frames.md` — her IP catalogued
+- [ ] Draft `02-personal/identity/people-i-love.md` — daughter Anjali, close family
+- [ ] Set `02-personal/health/COGNITIVE-STAGE.md` → Stage 1
+- [ ] Create `02-personal/routines/daily.md`, `weekly.md`, `monthly.md`
+- [ ] Set up `02-personal/family/anjali.md` (done) + add others
+
+**Done when:** Identity record exists on disk. Stage governance is in place. Routines documented.
+
+```mermaid
+flowchart LR
+    S([Shefali]):::human
+    VR[[voice recorder<br/>audio capture]]:::prob
+
+    V2ID[(02-personal/identity<br/>story, photos, voice,<br/>named frames, loved ones)]:::phaseNew
+    V2HL[(02-personal/health<br/>COGNITIVE-STAGE.md<br/>Stage 1)]:::phaseNew
+    V2RT[(02-personal/routines<br/>daily/weekly/monthly)]:::phaseNew
+    V2FAM[(02-personal/family<br/>Anjali + kin)]:::phaseNew
+
+    S -->|voice sessions| VR
+    VR --> V2ID
+    S -->|set| V2HL
+    S -->|document| V2RT
+    S -->|add profiles| V2FAM
+
+    classDef human fill:#50c878,stroke:#1e5631,color:#fff,stroke-width:2px
+    classDef prob fill:#9b59b6,stroke:#4a2d5c,color:#fff,stroke-width:2px
+    classDef phaseNew fill:#f1c40f,stroke:#000,color:#000,stroke-width:4px
+```
+
+---
+
 ### Phase 1 — Capture Pipeline (Weeks 1–2)
 
 **Goal:** Zero-friction dump to vault via Duet.
 
-- [ ] Complete onboarding for Shefali (profile + interests)
+- [ ] Complete onboarding for Shefali (profile + interests) ✅
 - [ ] Connect Duet to vault — resolve integration mechanism (file sync, Claude Code bridge, or API)
 - [ ] Configure `braindump` skill as Duet's default capture handler
-- [ ] Test capture modes: voice memo, quick text, URL drop, meeting note
-- [ ] Verify auto-routing across all 6 vault directories
+- [ ] Wire `coaching-debrief` → privacy gate → coaching/ or anonymized patterns/
+- [ ] Wire `pattern-namer`, `workshop-retro`, `linkedin-drafter`, `framework-evolve`
+- [ ] Wire `engagement-intake`, `cohort-session-log`, `assessment-interpret`
+- [ ] Verify auto-routing across all vault directories
 
 **Done when:** Shefali brain-dumps to Duet and finds it correctly filed without touching a file.
 
+```mermaid
+flowchart LR
+    S([Shefali]):::human
+    D[/Claude Duet/]:::phaseNew
+    DEC{Input type?}:::phaseNew
+
+    BR[[braindump]]:::phaseNew
+    CD[[coaching-debrief]]:::phaseNew
+    AI[[assessment-interpret]]:::phaseNew
+    PN[[pattern-namer]]:::phaseNew
+    WR[[workshop-retro]]:::phaseNew
+    LD[[linkedin-drafter]]:::phaseNew
+    FE[[framework-evolve]]:::phaseNew
+    EI[[engagement-intake]]:::phaseNew
+    CS[[cohort-session-log]]:::phaseNew
+
+    PG{{privacy gate}}:::phaseNew
+
+    PUB[(Public vault zones<br/>inbox, daily, writing,<br/>workshops, projects,<br/>patterns, people, case-library)]:::det
+    PRIV[(🔒 Private zones<br/>coaching, assessments,<br/>manava/engagements)]:::det
+
+    S -->|voice / text| D
+    D --> DEC
+    DEC --> BR
+    DEC --> CD
+    DEC --> AI
+    DEC --> PN
+    DEC --> WR
+    DEC --> LD
+    DEC --> FE
+    DEC --> EI
+    DEC --> CS
+
+    CD --> PG
+    AI --> PG
+    PG --> PRIV
+    PG -->|anonymized| PUB
+
+    BR --> PUB
+    PN --> PUB
+    WR --> PUB
+    LD --> PUB
+    FE --> PUB
+    EI --> PRIV
+    CS --> PUB
+
+    classDef human fill:#50c878,stroke:#1e5631,color:#fff,stroke-width:2px
+    classDef det fill:#f1c40f,stroke:#7d6608,color:#000,stroke-width:2px
+    classDef phaseNew fill:#9b59b6,stroke:#000,color:#fff,stroke-width:4px
+```
+
+---
+
 ### Phase 2 — Retrieval + Dialogue (Weeks 2–3)
 
-**Goal:** Vault becomes queryable. Duet speaks from the brain.
+**Goal:** Vault becomes queryable. Duet speaks from the brain, not generic Claude.
 
 - [ ] Set up semantic search (`setup-gbrain` skill or alternative)
+- [ ] Configure healthcare / medtech default lens filter
 - [ ] Configure Duet: before answering any question, search vault first + cite sources
+- [ ] Wire dialogue modes: `argue-other-side`, `HUMAN-interrogator`, `writing-partner`, `time-travel`, `engagement-prep`, `context-restore`, `reminiscence`
 - [ ] Build dialogue → storage loop: each session written to `01-daily/journal`
 - [ ] Test retrieval on 2-week-old captures
 
-**Done when:** Dialogue with Duet feels like talking to a companion who knows her, not generic Claude.
+**Done when:** Dialogue with Duet feels like talking to a companion who knows her.
+
+```mermaid
+flowchart LR
+    S([Shefali]):::human
+    D[/Claude Duet/]:::prob
+
+    DM{Dialogue mode?}:::phaseNew
+    ARG[[argue-other-side]]:::phaseNew
+    FRM[[HUMAN-interrogator]]:::phaseNew
+    WRT[[writing-partner<br/>case-cite]]:::phaseNew
+    TT[[time-travel]]:::phaseNew
+    EP[[engagement-prep]]:::phaseNew
+    CR[[context-restore]]:::phaseNew
+    REM[[reminiscence]]:::phaseNew
+
+    GB[(gbrain<br/>semantic index)]:::phaseNew
+    HC{{healthcare lens filter}}:::phaseNew
+
+    VAULT[(All vault zones<br/>public + private)]:::det
+    J[(01-daily/journal<br/>session storage)]:::phaseNew
+
+    S -->|question| D
+    D --> DM
+    DM --> ARG
+    DM --> FRM
+    DM --> WRT
+    DM --> TT
+    DM --> EP
+    DM --> CR
+    DM --> REM
+
+    ARG --> GB
+    FRM --> GB
+    WRT --> GB
+    TT --> GB
+    EP --> GB
+    CR --> GB
+    REM --> GB
+
+    GB -.indexes.-> VAULT
+    GB --> HC
+    HC -->|cited retrieval| D
+    D -->|synthesized answer| S
+    D -->|session note| J
+
+    classDef human fill:#50c878,stroke:#1e5631,color:#fff,stroke-width:2px
+    classDef prob fill:#9b59b6,stroke:#4a2d5c,color:#fff,stroke-width:2px
+    classDef det fill:#f1c40f,stroke:#7d6608,color:#000,stroke-width:2px
+    classDef phaseNew fill:#9b59b6,stroke:#000,color:#fff,stroke-width:4px
+```
+
+---
 
 ### Phase 3 — Proactive Surfacing (Weeks 3–4)
 
-**Goal:** Brain finds Shefali. She doesn't initiate.
+**Goal:** Brain finds Shefali. She doesn't initiate. Cognitive scaffolding goes silent-live.
 
-- [ ] Schedule `daily-brief` via Duet proactive push (morning)
+- [ ] Schedule `daily-brief` via Duet proactive push (morning, Mon-prep heavy)
 - [ ] Schedule `weekly-checkin` (Friday)
-- [ ] Configure pattern detection: recurring themes flagged after N mentions
-- [ ] Configure open-thread tracking: unresolved questions surface as Duet prompts
-- [ ] Tune push frequency to feel like thinking partner, not noise
+- [ ] Wire `pre-meeting-brief` → auto-trigger 10 min before any known-contact meeting
+- [ ] Wire `routine-anchor` → enforce `02-personal/routines/`
+- [ ] Wire `anti-isolation` → contact rhythm watcher on `02-personal/family/`
+- [ ] Wire `reminiscence` → scheduled identity anchor surfacing
+- [ ] Wire pattern-emergence detection (recurring themes → named-frame candidate)
+- [ ] Wire Mānava engagement checkpoint (mid-engagement)
+- [ ] Wire case-library gap alerts
+- [ ] Tune push frequency — signal not noise
 
-**Done when:** Shefali wakes up to a brief she didn't ask for but finds useful.
+**Done when:** Shefali wakes up to a brief she didn't ask for but finds useful. Pre-meeting briefs just appear.
+
+```mermaid
+flowchart LR
+    SCHED[[Duet Scheduler]]:::phaseNew
+    D[/Claude Duet/]:::prob
+
+    DB[[daily-brief]]:::phaseNew
+    WC[[weekly-checkin]]:::phaseNew
+    PMB[[pre-meeting-brief]]:::phaseNew
+    RA[[routine-anchor]]:::phaseNew
+    ISO[[anti-isolation]]:::phaseNew
+    REM[[reminiscence]]:::phaseNew
+    PE[[pattern-emergence]]:::phaseNew
+    MC[[Mānava checkpoint]]:::phaseNew
+    CLG[[case-library gap]]:::phaseNew
+
+    STAGE[(COGNITIVE-STAGE.md)]:::det
+    V2RT[(02-personal/routines)]:::det
+    V2FAM[(02-personal/family)]:::det
+    V2ID[(02-personal/identity)]:::det
+    V4M[(04-projects/manava)]:::det
+    V5CL[(05-knowledge/case-library)]:::det
+    V5P[(05-knowledge/patterns)]:::det
+    V5PE[(05-knowledge/people)]:::det
+    CAL[(Calendar / meetings)]:::det
+
+    S([Shefali]):::human
+
+    SCHED --> DB
+    SCHED --> WC
+    SCHED --> REM
+    CAL -.10 min before.-> PMB
+
+    STAGE -.calibrates.-> PMB
+    STAGE -.calibrates.-> RA
+    STAGE -.calibrates.-> ISO
+    STAGE -.calibrates.-> REM
+
+    PMB --> V5PE
+    RA --> V2RT
+    ISO --> V2FAM
+    ISO --> V5PE
+    REM --> V2ID
+    PE --> V5P
+    MC --> V4M
+    CLG --> V5CL
+
+    DB --> D
+    WC --> D
+    PMB --> D
+    RA --> D
+    ISO --> D
+    REM --> D
+    PE --> D
+    MC --> D
+    CLG --> D
+
+    D ==>|all proactive pushes| S
+
+    classDef human fill:#50c878,stroke:#1e5631,color:#fff,stroke-width:2px
+    classDef prob fill:#9b59b6,stroke:#4a2d5c,color:#fff,stroke-width:2px
+    classDef det fill:#f1c40f,stroke:#7d6608,color:#000,stroke-width:2px
+    classDef phaseNew fill:#9b59b6,stroke:#000,color:#fff,stroke-width:4px
+```
+
+---
 
 ### Phase 4 — Consolidation + Self-Improvement (Weeks 4–6)
 
@@ -685,21 +968,125 @@ Brain gets denser and more connected over time, not just bigger.
 
 - [ ] Weekly `harvest`: raw dumps → distilled knowledge
 - [ ] Monthly `knowledge-consolidation`: patterns, booklets, timeline updates
-- [ ] `memory-hygiene`: prune stale/redundant notes
-- [ ] People profiles in `05-knowledge/people` auto-update from meetings/braindumps
-- [ ] `BRAIN-HEALTHCHECK` score tracked — Duet reports weekly
+- [ ] `memory-hygiene`: prune stale / redundant notes
+- [ ] People profiles auto-update from meetings / braindumps (`brief-people-updater`)
+- [ ] `playbook-extract`: successful Mānava engagements → reusable anonymized playbooks
+- [ ] Metrics tracker (hrs saved, retention delta, adoption rate) deterministic
+- [ ] `brain-lint` + `BRAIN-HEALTHCHECK` run weekly, Duet reports
+- [ ] Voice continuity signal: `02-personal/writing/` → silent longitudinal input to STAGE
 
-**Done when:** Month-old captures have crystallized into usable, connected knowledge — not just a raw pile.
+**Done when:** Month-old captures have crystallized into usable, connected knowledge.
+
+```mermaid
+flowchart LR
+    V_RAW[(Raw captures<br/>last 7-30 days)]:::det
+
+    HV[[harvest<br/>weekly]]:::phaseNew
+    KC[[knowledge-consolidation<br/>monthly]]:::phaseNew
+    MH[[memory-hygiene<br/>prune stale]]:::phaseNew
+    BPU[[brief-people-updater]]:::phaseNew
+    PX[[playbook-extract]]:::phaseNew
+
+    MT{{metrics tracker<br/>hrs, retention, adoption}}:::phaseNew
+    BL{{brain-lint<br/>orphans, stale, back-links}}:::phaseNew
+    BH{{BRAIN-HEALTHCHECK<br/>weekly score}}:::phaseNew
+
+    V5F[(frameworks)]:::det
+    V5P[(patterns)]:::det
+    V5PE[(people)]:::det
+    V5CL[(case-library)]:::det
+    V4MP[(manava/playbooks)]:::det
+    V2W[(writing samples)]:::det
+    STAGE[(COGNITIVE-STAGE.md)]:::det
+
+    REV([Shefali<br/>review + approve]):::human
+    D[/Duet weekly report/]:::prob
+
+    V_RAW --> HV
+    HV --> KC
+    KC --> V5F
+    KC --> V5P
+    KC --> V5PE
+    KC --> V5CL
+    HV --> MH
+    HV --> BPU
+    BPU --> V5PE
+    PX --> V4MP
+    PX --> V5CL
+
+    V5F --> BL
+    V5P --> BL
+    V5PE --> BL
+    V5CL --> BL
+    BL --> BH
+    MT --> BH
+    BH --> D
+    D --> REV
+    REV -->|approve consolidation| KC
+
+    V2W -.voice drift.-> STAGE
+
+    classDef human fill:#50c878,stroke:#1e5631,color:#fff,stroke-width:2px
+    classDef prob fill:#9b59b6,stroke:#4a2d5c,color:#fff,stroke-width:2px
+    classDef det fill:#f1c40f,stroke:#7d6608,color:#000,stroke-width:2px
+    classDef phaseNew fill:#9b59b6,stroke:#000,color:#fff,stroke-width:4px
+```
+
+---
 
 ### Phase 5 — Companion Mode (Ongoing)
 
-**Goal:** Thinking body — argues back, challenges assumptions, generates ideas.
+**Goal:** Thinking body — argues back, challenges assumptions, generates ideas, evolves itself.
 
 - [ ] Duet dialogue mode: synthesis + challenge, not just retrieval
-- [ ] "Argue the other side" — Duet pulls counterevidence from vault
-- [ ] "What would I have said 6 months ago?" — time-travel via timeline zone
+- [ ] "Argue the other side" — Duet pulls counterevidence from case library + patterns
+- [ ] "What would I have said 6 months ago?" — time-travel via timeline zones
 - [ ] "What am I not thinking about?" — Duet surfaces underconnected notes
-- [ ] `skillify`: new skills from usage patterns
+- [ ] `skillify`: new skills from usage patterns (self-evolution)
+- [ ] Progression readiness: Stage 2 hooks pre-wired (voice-first UI, briefs default-on)
+
+**Done when:** Shefali uses Duet as a genuine thinking partner. The brain surprises her usefully.
+
+```mermaid
+flowchart LR
+    S([Shefali]):::human
+    D[/Claude Duet<br/>deep synthesis mode/]:::phaseNew
+
+    GB[(gbrain + lens)]:::det
+    V5P[(patterns)]:::det
+    V5CL[(case-library)]:::det
+    V5R[(research)]:::det
+    V1J[(01-daily/journal<br/>time-travel source)]:::det
+
+    ARG2[[argue-other-side<br/>pulls counter-evidence]]:::phaseNew
+    UNDER[[underconnected<br/>surfaces hidden links]]:::phaseNew
+    TT2[[time-travel<br/>past-self dialogue]]:::phaseNew
+    SKF[[skillify<br/>self-evolve skills]]:::phaseNew
+
+    USAGE{{usage-pattern<br/>observer}}:::phaseNew
+    STAGE2[(COGNITIVE-STAGE.md<br/>Stage 2 hooks ready)]:::phaseNew
+
+    S <==>|back-and-forth,<br/>challenge, synthesis| D
+    D --> ARG2
+    D --> UNDER
+    D --> TT2
+    ARG2 --> V5CL
+    ARG2 --> V5P
+    ARG2 --> V5R
+    UNDER --> GB
+    TT2 --> V1J
+    TT2 --> V5P
+
+    USAGE -.observes.-> D
+    USAGE --> SKF
+    SKF -.creates new skills.-> D
+
+    STAGE2 -.pre-wires.-> D
+
+    classDef human fill:#50c878,stroke:#1e5631,color:#fff,stroke-width:2px
+    classDef det fill:#f1c40f,stroke:#7d6608,color:#000,stroke-width:2px
+    classDef phaseNew fill:#9b59b6,stroke:#000,color:#fff,stroke-width:4px
+```
 
 ---
 
