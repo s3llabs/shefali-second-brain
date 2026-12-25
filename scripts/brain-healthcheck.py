@@ -53,8 +53,9 @@ def ingest_cursor_age(vault):
         last_runs = [r for r in last_runs if r]
         if not last_runs:
             return None
-        latest = max(datetime.datetime.fromisoformat(r.rstrip("Z")) for r in last_runs)
-        return (datetime.datetime.utcnow() - latest).days
+        latest = max(datetime.datetime.fromisoformat(r.replace("Z", "+00:00")) for r in last_runs)
+        now = datetime.datetime.now(datetime.timezone.utc)
+        return (now - latest).days
     except (json.JSONDecodeError, ValueError, KeyError):
         return None
 

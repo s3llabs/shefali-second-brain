@@ -31,6 +31,7 @@ SKIP_DIRS = {".git", ".obsidian", "node_modules", ".trash", ".claude", "scripts"
 
 # Terms too common to be meaningful patterns
 STOPWORDS = {
+    # articles / conjunctions / prepositions
     "the", "and", "for", "that", "this", "with", "are", "not", "have", "been",
     "from", "they", "what", "when", "will", "would", "could", "should", "their",
     "there", "which", "about", "into", "than", "then", "she", "her", "him",
@@ -39,11 +40,35 @@ STOPWORDS = {
     "time", "said", "going", "need", "want", "think", "know", "make", "get",
     "use", "see", "way", "out", "new", "good", "much", "very", "even", "back",
     "these", "those", "them", "its", "been", "being", "did", "does", "doing",
+    # system metadata terms
     "source", "transcript", "ingest", "wispr", "fluidvoice", "classifier",
     "confidence", "privacy", "gated", "tags", "duration",
+    # ultra-common spoken filler (voice transcripts are heavy with these)
+    "right", "okay", "yeah", "like", "just", "actually", "basically", "really",
+    "because", "where", "every", "everything", "something", "anything", "nothing",
+    "people", "things", "stuff", "think", "going", "gonna", "gotta", "kinda",
+    "wanna", "maybe", "really", "pretty", "quite", "still", "already", "always",
+    "never", "often", "then", "than", "here", "there", "when", "while", "since",
+    "until", "after", "before", "during", "about", "above", "below", "between",
+    "create", "change", "remove", "update", "added", "adding", "build", "built",
+    "click", "open", "close", "start", "stop", "first", "second", "third",
+    "other", "another", "every", "each", "both", "between", "through", "across",
+    "around", "along", "without", "within", "inside", "outside", "under", "over",
+    "again", "often", "might", "could", "should", "would", "which", "whose",
+    "where", "there", "their", "these", "those", "being", "having", "doing",
+    "making", "taking", "giving", "getting", "putting", "coming", "going",
+    "looking", "trying", "using", "saying", "seeing", "knowing", "thinking",
+    # common in voice/code dictation
+    "section", "perfect", "important", "context", "whatever", "changes",
+    "question", "questions", "created", "problem", "problems", "actually",
+    "understand", "understanding", "information", "becoming", "character",
+    "whatever", "someone", "anyone", "everyone", "somewhere", "anywhere",
+    "however", "whenever", "whatever", "wherever", "without", "between",
+    "through", "because", "probably", "usually", "already", "another",
+    "nothing", "something", "anything", "everything", "everyone", "someone",
 }
 
-MIN_TERM_LENGTH = 4
+MIN_TERM_LENGTH = 7
 MIN_OCCURRENCES = 3
 
 
