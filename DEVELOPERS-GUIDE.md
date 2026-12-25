@@ -105,10 +105,14 @@ flowchart TB
     %% Shefali-specific capture skills
     BR[[braindump<br/>quick capture + route]]:::prob
     CD[[coaching-debrief<br/>confidential session note]]:::prob
+    AI[[assessment-interpret<br/>MBTI / DISC / OKR]]:::prob
     PN[[pattern-namer<br/>capture new frame]]:::prob
     WR[[workshop-retro<br/>before/after metrics]]:::prob
     LD[[linkedin-drafter<br/>her voice, long-form]]:::prob
     FE[[framework-evolve<br/>HUMAN safeguards]]:::prob
+    EI[[engagement-intake<br/>new Mānava client]]:::prob
+    CS[[cohort-session-log<br/>CCA-F 15-person]]:::prob
+    PX[[playbook-extract<br/>engagement to reusable]]:::prob
 
     %% Scheduled skills
     DB[[daily-brief<br/>+ client prep]]:::prob
@@ -120,33 +124,42 @@ flowchart TB
     DM{Dialogue mode?}:::prob
     ARG[[argue-other-side]]:::prob
     FRM[[HUMAN-interrogator]]:::prob
-    WRT[[writing-partner]]:::prob
+    WRT[[writing-partner<br/>+ case-cite from library]]:::prob
     TT[[time-travel<br/>past thinking]]:::prob
+    EP[[engagement-prep<br/>pre-client brief]]:::prob
 
-    %% Retrieval
+    %% Retrieval + lens
     GB[(gbrain<br/>semantic index)]:::prob
+    HC{{healthcare / medtech<br/>default lens filter}}:::det
 
     %% Privacy gate - DETERMINISTIC
     PG{{privacy gate<br/>ACL + anonymize}}:::det
 
-    %% Vault - Shefali-shaped
+    %% Vault - Shefali-shaped (expanded from bio)
     V0[(00-inbox)]:::det
     V1[(01-daily<br/>briefs + journal)]:::det
     V2W[(02-personal/writing<br/>LinkedIn drafts)]:::det
     V3W[(03-professional/workshops)]:::det
     V3C[(03-professional/coaching<br/>🔒 PRIVATE)]:::det
-    V4M[(04-projects/manava<br/>consulting)]:::det
+    V3A[(03-professional/assessments<br/>🔒 MBTI / DISC / OKR)]:::det
+    V4M[(04-projects/manava<br/>engagements 🔒)]:::det
+    V4MP[(04-projects/manava/playbooks<br/>reusable)]:::det
     V4H[(04-projects/human-field-guide)]:::det
-    V4T[(04-projects/trust-app)]:::det
-    V4CO[(04-projects/cca-f-cohort)]:::det
+    V4T[(04-projects/trust-app<br/>Claude Code + Supabase)]:::det
+    V4CO[(04-projects/cca-f-cohort<br/>15-person)]:::det
     V5F[(05-knowledge/frameworks<br/>HUMAN + scorecards)]:::det
     V5P[(05-knowledge/patterns<br/>named frames)]:::det
-    V5PE[(05-knowledge/people<br/>client + cohort profiles)]:::det
+    V5PE[(05-knowledge/people<br/>coachee + cohort profiles)]:::det
+    V5CL[(05-knowledge/case-library<br/>iRhythm, 1Med, Kaiser,<br/>Nike, Taco Bell -<br/>anonymized evidence)]:::det
+    V5R[(05-knowledge/research<br/>bicultural leaders,<br/>AI adoption)]:::det
+
+    %% External platforms she uses
+    MAKE[(Make platform<br/>AI automations)]:::det
 
     %% Deterministic validators + storage
     BL{{brain-lint}}:::det
     BH{{BRAIN-HEALTHCHECK}}:::det
-    MT{{metrics tracker<br/>hrs saved, leaders coached}}:::det
+    MT{{metrics tracker<br/>hrs saved, leaders coached,<br/>retention delta}}:::det
     GIT[(Git + iCloud)]:::det
 
     %% === FLOWS ===
@@ -158,19 +171,26 @@ flowchart TB
     %% Capture routing
     DEC -->|quick thought| BR
     DEC -->|coaching session| CD
+    DEC -->|assessment result| AI
     DEC -->|named new frame| PN
     DEC -->|workshop ran| WR
     DEC -->|post idea| LD
     DEC -->|framework update| FE
+    DEC -->|new Mānava client| EI
+    DEC -->|cohort session| CS
+    DEC -->|engagement complete| PX
     DEC -->|question| DM
     DEC -->|scheduled| DB
     DEC -->|scheduled| WC
     DEC -->|scheduled| HV
 
-    %% Coaching → privacy gate
+    %% Private flows via gate
     CD --> PG
+    AI --> PG
     PG -->|raw session| V3C
+    PG -->|raw assessment| V3A
     PG -->|anonymized pattern| V5P
+    PG -->|anonymized case| V5CL
 
     BR --> V0
     BR --> V1
@@ -179,16 +199,33 @@ flowchart TB
     WR --> MT
     LD --> V2W
     FE --> V5F
+    EI --> V4M
+    EI --> V5PE
+    CS --> V4CO
+    PX --> V4MP
+    PX --> V5CL
+
+    %% Mānava engagements can configure Make automations
+    V4M -.deploys.-> MAKE
 
     %% Dialogue modes
     DM --> ARG
     DM --> FRM
     DM --> WRT
     DM --> TT
+    DM --> EP
     ARG --> GB
     FRM --> V5F
-    WRT --> V2W
+    WRT --> GB
+    WRT --> V5CL
     TT --> GB
+    EP --> V4M
+    EP --> V5CL
+    EP --> V5PE
+
+    %% Healthcare lens applied on ambiguous retrievals
+    GB --> HC
+    HC -->|filtered retrieval| D
 
     %% Index
     GB -.indexes.-> V0
@@ -196,20 +233,24 @@ flowchart TB
     GB -.indexes.-> V2W
     GB -.indexes.-> V3W
     GB -.indexes.-> V3C
+    GB -.indexes.-> V3A
     GB -.indexes.-> V4M
+    GB -.indexes.-> V4MP
     GB -.indexes.-> V4H
     GB -.indexes.-> V4T
     GB -.indexes.-> V4CO
     GB -.indexes.-> V5F
     GB -.indexes.-> V5P
     GB -.indexes.-> V5PE
-    GB -->|cited retrieval| D
+    GB -.indexes.-> V5CL
+    GB -.indexes.-> V5R
 
     %% Consolidation
     HV --> KC
     KC --> V5F
     KC --> V5P
     KC --> V5PE
+    KC --> V5CL
     DB --> V1
     WC --> V1
 
@@ -219,18 +260,24 @@ flowchart TB
     V2W --> GIT
     V3W --> GIT
     V3C --> GIT
+    V3A --> GIT
     V4M --> GIT
+    V4MP --> GIT
     V4H --> GIT
     V4T --> GIT
     V4CO --> GIT
     V5F --> GIT
     V5P --> GIT
     V5PE --> GIT
+    V5CL --> GIT
+    V5R --> GIT
 
     %% Health loop
     V3C --> BL
+    V3A --> BL
     V5F --> BL
     V5P --> BL
+    V5CL --> BL
     BL --> BH
     MT --> BH
     BH --> REV
@@ -239,28 +286,91 @@ flowchart TB
     %% Proactive push back to Shefali
     D ==>|morning brief + client prep| S
     D ==>|writing prompts from patterns| S
-    D ==>|cohort nudges| S
+    D ==>|cohort nudges CCA-F| S
     D ==>|pattern-emergence alerts| S
+    D ==>|engagement checkpoint Mānava| S
+    D ==>|case-library gap alerts| S
 
     classDef human fill:#50c878,stroke:#1e5631,color:#fff,stroke-width:2px
     classDef prob fill:#9b59b6,stroke:#4a2d5c,color:#fff,stroke-width:2px
     classDef det fill:#f1c40f,stroke:#7d6608,color:#000,stroke-width:2px
 ```
 
-### What changed vs generic COG
+### What changed vs generic COG (v2, bio-informed)
 
 | Addition | Why it matters for Shefali |
 |----------|---------------------------|
-| **Privacy gate (yellow hexagon)** | Coaching sessions are confidential. Deterministic ACL + anonymization before any pattern reaches public knowledge zones. |
+| **Privacy gate (yellow hexagon)** | Coaching sessions + MBTI/DISC/OKR assessment data are confidential. Deterministic ACL + anonymization before any pattern or case reaches public knowledge zones. |
 | **`coaching-debrief` skill** | Dedicated capture flow; routes raw to `03-professional/coaching` (🔒), anonymized pattern to `05-knowledge/patterns`. |
-| **`pattern-namer` skill** | First-class capture for named frames ("skill-relevance anxiety"). Her IP is in the naming. |
-| **`linkedin-drafter` skill** | Voice captures → long-form drafts in her voice. She publishes regularly. |
+| **`assessment-interpret` skill** | MBTI, DISC, OKR cert makes her an assessment-driven coach. Captures assessment results under privacy gate, surfaces patterns across coachees. |
+| **`pattern-namer` skill** | First-class capture for named frames ("skill-relevance anxiety", "compliance without belief"). Her IP is in the naming. |
+| **`linkedin-drafter` skill** | Voice captures → long-form drafts in her voice. Writes weekly. Uses case library for evidence. |
 | **`framework-evolve` skill** | HUMAN safeguards version over time with evidence links. |
-| **`workshop-retro` + metrics tracker** | Before/after numbers (hours saved, adoption) tracked deterministically. Evidence beats vanity. |
-| **4 dialogue modes** | Argue-other-side (debate partner), HUMAN-interrogator (framework lens), writing-partner (her voice), time-travel (past thinking). |
-| **Vault folders reshaped** | `writing/`, `coaching/` (private), `frameworks/`, `patterns/`, `manava/`, `human-field-guide/`, `trust-app/`, `cca-f-cohort/`. |
-| **Client + cohort context nodes** | External humans feed context that shapes capture and prep. |
-| **Proactive pushes tailored** | Client-prep briefs, writing prompts from coaching patterns, cohort nudges, pattern-emergence alerts. |
+| **`workshop-retro` + metrics tracker** | Before/after numbers (hours saved, adoption, retention delta) tracked deterministically. Evidence beats vanity. |
+| **`engagement-intake` skill** | Mānava engagements have 8-month shape. Intake creates folder, baseline metrics, HUMAN scorecard, client profile all in one pass. |
+| **`cohort-session-log` skill** | CCA-F 15-person cohort runs weekly. Session logs feed back into cohort profile + reusable study materials. |
+| **`playbook-extract` skill** | Successful engagement → anonymized playbook in `04-projects/manava/playbooks/`. This is how iRhythm/One Medical/Kaiser stories become reusable without burning confidentiality. |
+| **Case library (`05-knowledge/case-library/`)** | Anonymized record of past engagements (iRhythm hypergrowth, One Medical+Iora merger, Kaiser physician leadership, Nike/Taco Bell OD). Primary evidence source for her writing + pitching. |
+| **Research folder (`05-knowledge/research/`)** | Thesis on bicultural leaders + ongoing AI adoption research. Durable, not daily. |
+| **Healthcare / medtech lens filter (deterministic)** | On ambiguous retrievals, prefer healthcare / medtech cases first. Matches her home turf. |
+| **Make platform node** | AI automation workflows she builds for Mānava clients live in Make (not in-brain). Vault captures spec + metrics; Make holds the runtime. |
+| **5 dialogue modes** | Argue-other-side, HUMAN-interrogator, writing-partner (now case-cites), time-travel, **engagement-prep** (new: pre-client brief from engagement + patterns + cases). |
+| **Vault folders reshaped** | `writing/`, `coaching/` (🔒), `assessments/` (🔒), `workshops/`, `manava/` (🔒) + `manava/playbooks/`, `human-field-guide/`, `trust-app/`, `cca-f-cohort/`, `frameworks/`, `patterns/`, `people/`, `case-library/`, `research/`. |
+| **Proactive pushes expanded** | Morning client-prep, writing prompts from patterns, CCA-F cohort nudges, pattern-emergence alerts, **Mānava engagement checkpoint** (new, mid-engagement), **case-library gap alerts** (new: "you referenced iRhythm 3× but no case note yet"). |
+
+### Mānava Engagement Lifecycle (sub-diagram)
+
+The main diagram shows ambient flows. Mānava engagements are a specific 8-month workflow that deserves its own view.
+
+```mermaid
+flowchart LR
+    C([Mānava client<br/>mid-market, healthcare/medtech]):::human
+    S([Shefali]):::human
+
+    EI[[engagement-intake]]:::prob
+    DISC{{discovery<br/>workshops 1-2}}:::det
+    MAP[[workflow-map<br/>40+ workflows]]:::prob
+    DESIGN[[AI workflow design]]:::prob
+    MAKE_P[(Make platform<br/>automation runtime)]:::det
+    RETRO[[workshop-retro]]:::prob
+    PX2[[playbook-extract]]:::prob
+
+    V4ME[(04-projects/manava/<br/>engagements/CLIENT 🔒)]:::det
+    V4MPB[(04-projects/manava/playbooks)]:::det
+    V5CLE[(05-knowledge/case-library<br/>anonymized)]:::det
+    V5PEE[(05-knowledge/people<br/>client stakeholders)]:::det
+    MT2{{metrics tracker<br/>hrs saved + retention}}:::det
+
+    C -->|signs SOW| S
+    S --> EI
+    EI --> V4ME
+    EI --> V5PEE
+
+    V4ME --> DISC
+    DISC --> MAP
+    MAP --> V4ME
+    MAP --> DESIGN
+    DESIGN --> MAKE_P
+    MAKE_P -.hrs saved data.-> MT2
+    MT2 --> RETRO
+    RETRO --> V4ME
+
+    V4ME --> PX2
+    PX2 -->|anonymized, no client names| V4MPB
+    PX2 -->|anonymized pattern + outcome| V5CLE
+
+    V5CLE -.feeds LinkedIn + pitches.-> S
+
+    classDef human fill:#50c878,stroke:#1e5631,color:#fff,stroke-width:2px
+    classDef prob fill:#9b59b6,stroke:#4a2d5c,color:#fff,stroke-width:2px
+    classDef det fill:#f1c40f,stroke:#7d6608,color:#000,stroke-width:2px
+```
+
+**Key properties of the Mānava flow:**
+- Client folder is 🔒 confidential end-to-end. Never indexed into public retrieval surfaces by Duet.
+- Only two outputs escape confidentiality: (1) **playbook** (reusable, anonymized), (2) **case-library entry** (pattern + measured outcome, anonymized).
+- Make platform holds the runtime; vault holds spec + metrics. Clean separation.
+- Metrics tracker captures the quantified outcome (hours saved, retention delta, adoption rate) that becomes evidence for future Mānava pitches + LinkedIn posts.
 
 ---
 
