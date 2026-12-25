@@ -77,6 +77,8 @@ PROJECT_ROUTES = {
 
 def recent_files(vault, days, folders=None):
     cutoff = datetime.datetime.now() - datetime.timedelta(days=days)
+    seen_source_ids = set()
+    source_id_re = re.compile(r"^source_id:\s*(.+)$", re.MULTILINE)
     found = []
     for folder in (folders or SCAN_FOLDERS):
         fp = os.path.join(vault, folder)
@@ -84,7 +86,8 @@ def recent_files(vault, days, folders=None):
             continue
         for root, dirs, files in os.walk(fp):
             dirs[:] = [d for d in dirs if d not in SKIP_DIRS]
-            for fname in files:
+            # shorter names first so base file wins over -2/-3 duplicates
+            for fname in sorted(files, key=lambda f: (len(f), f)):
                 if not fname.endswith(".md"):
                     continue
                 path = os.path.join(root, fname)
@@ -93,6 +96,12 @@ def recent_files(vault, days, folders=None):
                     if mtime >= cutoff:
                         with open(path, encoding="utf-8", errors="ignore") as f:
                             content = f.read()
+                        sid_m = source_id_re.search(content[:300])
+                        if sid_m:
+                            sid = sid_m.group(1).strip()
+                            if sid in seen_source_ids:
+                                continue
+                            seen_source_ids.add(sid)
                         found.append({
                             "path": os.path.relpath(path, vault),
                             "mtime": mtime,
