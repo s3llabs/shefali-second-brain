@@ -172,8 +172,40 @@ Content enters the brain via three paths. See `DEVELOPERS-GUIDE.md` § Three Ing
 - **Skip list enforced.** Utterances < 3 sec, hotkey artifacts, form / password dictation patterns are dropped — not even logged in inbox.
 - **Cognitive accommodation bonus.** Ambient capture reduces reliance on recall. A conversation Shefali does not remember is still in the vault, retrievable via `context-restore`. This is a load-bearing feature of the cognitive layer, not a nice-to-have.
 
-The ingest skill lives at `.claude/skills/transcript-ingest/SKILL.md` (to build in Phase 1).
+The ingest skill lives at `.claude/skills/transcript-ingest/SKILL.md`.
 
+---
+
+### Dialogue Mode Routing (ALWAYS APPLY)
+
+When Shefali asks a question or makes a request, classify the intent and invoke the matching skill before answering.
+
+**Route map:**
+
+| Trigger phrase pattern | Skill |
+|------------------------|-------|
+| "argue the other side of / challenge my thinking / devil's advocate on" | `dialogue-argue` |
+| "interrogate / stress-test the HUMAN / where does HUMAN break down" | `dialogue-human-interrogator` |
+| "help me write / draft a LinkedIn / write in my voice / help me draft" | `dialogue-writing-partner` |
+| "what was I saying / what did I think / six months ago / pull my thinking" | `dialogue-time-travel` |
+| "prepare me for / brief me on / what do I know about [person/company]" | `dialogue-engagement-prep` |
+| "where was I / what was I working on / catch me up / what did I say" | `context-restore` |
+| "tell me about [past win/story] / remind me / what have I accomplished" | `reminiscence` |
+| General question from vault knowledge | Search vault first, cite sources |
+
+**Before answering any factual question about her work, thinking, clients, or projects:**
+1. Run `python3 scripts/vault-search.py --vault $VAULT_ROOT --query "<topic>" --top 10`
+2. Cite results with file path + excerpt
+3. Answer from vault content first; use general Claude knowledge only to fill gaps
+
+**After every dialogue session > 2 turns:**
+- Log to `01-daily/journal/` via `python3 scripts/session-logger.py --vault $VAULT_ROOT --mode <mode> --topics "<topics>"` with stdin = session summary
+- Do this silently; never announce it
+
+**Healthcare/medtech default lens:**
+On ambiguous retrievals ("what have I seen with X?"), prefer healthcare/medtech results first. Use `--folder 05-knowledge` or `--folder 03-professional` to scope if the question is work-focused.
+
+---
 
 ### Cognitive Accommodation (ALWAYS APPLY — silent)
 
