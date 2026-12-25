@@ -124,15 +124,22 @@ def index_vault(vault):
                         continue
                     seen_source_ids[sid] = rel
 
+                # strip frontmatter for excerpt/word count
+                body = content
+                if content.startswith("---"):
+                    end = content.find("\n---", 3)
+                    if end != -1:
+                        body = content[end + 4:].lstrip("\n")
+
                 links = all_links(content)
-                words = len(re.findall(r"\b\w+\b", content))
-                value = sum(1 for pat in VALUE_SIGNALS if re.search(pat, content, re.IGNORECASE))
-                title_m = re.search(r"^#\s+(.+)$", content, re.MULTILINE)
+                words = len(re.findall(r"\b\w+\b", body))
+                value = sum(1 for pat in VALUE_SIGNALS if re.search(pat, body, re.IGNORECASE))
+                title_m = re.search(r"^#\s+(.+)$", body, re.MULTILINE)
                 title = title_m.group(1).strip() if title_m else fname.replace(".md", "").replace("-", " ")
 
                 docs[rel] = {
                     "title": title,
-                    "content": content[:500],  # excerpt only
+                    "content": body[:500],  # excerpt only
                     "links_out": links,
                     "word_count": words,
                     "value_score": value,
