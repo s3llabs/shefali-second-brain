@@ -18,6 +18,70 @@ Claude Duet is the face. The COG vault is the memory.
 
 ---
 
+## 1.5 North Star — "As Natural as Breathing"
+
+The USP, non-negotiable.
+
+> **Recording, ingesting, interacting with the brain feels as natural as breathing. Plug-and-play. Background by default. Max 1-2 intentional daily actions.**
+
+Any design decision that violates this gets redesigned. See `CLAUDE.md` § North Star for the 10 enforced rules.
+
+### Shefali's Daily Surface (the whole thing, from her POV)
+
+```mermaid
+flowchart LR
+    MORN([☀️ Morning<br/>Shefali wakes]):::human
+    EVE([🌙 Evening<br/>end of day]):::human
+
+    D1[/Duet pushes<br/>morning brief/]:::prob
+    ACK[[acknowledge<br/>yes / redirect / not today]]:::phaseNew
+    BRAIN[[5-min voice braindump<br/>Wispr / FluidVoice]]:::phaseNew
+
+    AMB[(🤫 Ambient background<br/>meeting transcripts,<br/>coaching captures,<br/>pattern detection,<br/>Mānava checkpoints,<br/>pre-meeting briefs,<br/>brain-lint, harvest,<br/>consolidation,<br/>case extraction,<br/>playbook generation,<br/>people updates)]:::det
+
+    MORN --> D1
+    D1 --> ACK
+    ACK -.one tap or one sentence.-> AMB
+    EVE --> BRAIN
+    BRAIN -.silent routing.-> AMB
+    AMB ==>|runs itself<br/>cron + event-driven| AMB
+
+    classDef human fill:#50c878,stroke:#1e5631,color:#fff,stroke-width:2px
+    classDef prob fill:#9b59b6,stroke:#4a2d5c,color:#fff,stroke-width:2px
+    classDef det fill:#f1c40f,stroke:#7d6608,color:#000,stroke-width:2px
+    classDef phaseNew fill:#9b59b6,stroke:#000,color:#fff,stroke-width:4px
+```
+
+**That is the whole user experience.** Two intentional moments. Everything else is ambient.
+
+### Plug-and-Play Install (target state)
+
+```
+./setup.sh
+```
+
+This single command:
+1. Prompts for vault path (defaults to repo)
+2. Installs launchd job for nightly `transcript-ingest` (02:00 local)
+3. Seeds `COGNITIVE-STAGE.md` to Stage 1
+4. Authenticates Duet integration (OAuth once)
+5. Installs mermaid + markdown preview VS Code extensions (if present)
+6. Verifies Wispr Flow + FluidVoice DBs are readable
+7. Runs initial backfill of transcription history
+8. Indexes vault via gbrain
+9. Schedules morning brief + Friday retro in Duet
+10. Prints: "Done. Two things for you: morning reply to Duet, evening voice dump. Everything else is on."
+
+No 12-step onboarding. No config.yaml to hand-edit. One command.
+
+### Interrupt Budget
+
+- **Target ≤ 3 Duet pushes per day** in a normal week.
+- Pre-meeting briefs appear in the already-open Duet thread; they do not ping.
+- Ambiguous ingest items batch into tomorrow's morning brief; they never interrupt the current day.
+
+---
+
 ## 2. Core Insight
 
 Duet = nervous system (proactive push, continuous messaging, 15k+ app integrations).
@@ -86,6 +150,78 @@ The brain must serve this specific operator, not a generic knowledge worker.
 | `[( )]` | Cylinder | Data store (vault folder, index) |
 | `{{ }}` | Hexagon | Preparation / validation |
 | `[ ]` | Rectangle | Generic process |
+
+### Three Ingestion Surfaces
+
+Content enters the brain via **three paths**. No single ingest point.
+
+```mermaid
+flowchart LR
+    S([Shefali]):::human
+
+    %% Path 1
+    D[/Claude Duet<br/>active + proactive/]:::prob
+    %% Path 3 sources
+    WF[(Wispr Flow DB<br/>flow.sqlite)]:::det
+    FV[(FluidVoice DB<br/>TranscriptionHistory.sqlite3<br/>+ Meetings/)]:::det
+
+    CRON{{nightly cron<br/>launchd 02:00 local}}:::det
+    TI[[transcript-ingest<br/>diff + classify + route]]:::prob
+    PG{{privacy gate}}:::det
+
+    VAULT[(Vault<br/>public + private zones)]:::det
+
+    %% Path 1 - active via Duet
+    S ==>|path 1: active capture<br/>speak / type to Duet| D
+    D --> VAULT
+
+    %% Path 2 - proactive via Duet
+    D ==>|path 2: proactive prompt<br/>brief / alert / nudge| S
+    S ==>|reply to Duet| D
+
+    %% Path 3 - ambient transcription
+    S -.always-on<br/>dictation + meetings.-> WF
+    S -.always-on<br/>dictation + meetings.-> FV
+
+    CRON --> TI
+    TI -.reads diff.-> WF
+    TI -.reads diff.-> FV
+    TI --> PG
+    PG --> VAULT
+
+    classDef human fill:#50c878,stroke:#1e5631,color:#fff,stroke-width:2px
+    classDef prob fill:#9b59b6,stroke:#4a2d5c,color:#fff,stroke-width:2px
+    classDef det fill:#f1c40f,stroke:#7d6608,color:#000,stroke-width:2px
+```
+
+| Path | Source | Trigger | Routing |
+|------|--------|---------|---------|
+| **1. Active via Duet** | Shefali speaks / types to Duet | User-initiated | Skill router (braindump + specialized skills) |
+| **2. Proactive via Duet** | Duet reaches out (brief, alert, cohort nudge) | Scheduled / event-driven | Reply captured same as path 1 |
+| **3. Ambient transcription** | Wispr Flow + FluidVoice databases | Nightly cron (launchd, 02:00 local) | `transcript-ingest` → classify → privacy gate → vault |
+
+**Path 3 principles:**
+- **Zero questions asked** by default. Routing is deterministic from content signals (duration, speaker count, calendar correlation, keyword triggers for coachee names, project mentions).
+- **Silent.** No daily "I ingested 7 transcripts" notification unless something looks ambiguous.
+- **Privacy-first.** Any transcript containing a known coachee / Mānava client name auto-routes via privacy gate → confidential zones. Never public.
+- **Diff-safe.** Skill tracks last-read cursor per DB; never re-ingests, never misses a tail entry.
+- **Cognitive accommodation bonus.** Ambient capture reduces reliance on recall — a conversation she doesn't remember is still in the vault, retrievable via `context-restore`.
+
+**Classification heuristics (for `transcript-ingest`):**
+
+| Signal | Route |
+|--------|-------|
+| Duration > 20 min + calendar meeting match | `03-professional/meetings/` or linked `04-projects/[slug]/meetings/` |
+| Coachee name match (from `05-knowledge/people/`) | `03-professional/coaching/` 🔒 via privacy gate |
+| Mānava client name match | `04-projects/manava/engagements/[client]/` 🔒 |
+| Long first-person monologue (LinkedIn draft tone) | `02-personal/writing/` |
+| Reflective / journal tone | `02-personal/braindumps/` or `01-daily/journal/` |
+| Project keyword hit (HUMAN, trust-app, CCA-F, specific framework) | `04-projects/[slug]/braindumps/` |
+| Short utterance < 3 sec or hotkey artifact | **skip** |
+| Form / password dictation pattern | **skip** |
+| Ambiguous | `00-inbox/` for later review |
+
+---
 
 ### Architecture at a Glance (layered overview)
 
@@ -757,9 +893,10 @@ flowchart LR
 - [ ] Wire `coaching-debrief` → privacy gate → coaching/ or anonymized patterns/
 - [ ] Wire `pattern-namer`, `workshop-retro`, `linkedin-drafter`, `framework-evolve`
 - [ ] Wire `engagement-intake`, `cohort-session-log`, `assessment-interpret`
+- [ ] Build `transcript-ingest` skill (reads Wispr Flow + FluidVoice SQLite DBs, classifies, routes via privacy gate)
 - [ ] Verify auto-routing across all vault directories
 
-**Done when:** Shefali brain-dumps to Duet and finds it correctly filed without touching a file.
+**Done when:** Shefali brain-dumps to Duet and finds it correctly filed without touching a file. `transcript-ingest` runs manually end-to-end against both DBs successfully.
 
 ```mermaid
 flowchart LR
@@ -776,6 +913,10 @@ flowchart LR
     FE[[framework-evolve]]:::phaseNew
     EI[[engagement-intake]]:::phaseNew
     CS[[cohort-session-log]]:::phaseNew
+    TI[[transcript-ingest<br/>Wispr + FluidVoice]]:::phaseNew
+
+    WF[(Wispr Flow DB)]:::det
+    FV[(FluidVoice DB)]:::det
 
     PG{{privacy gate}}:::phaseNew
 
@@ -806,6 +947,12 @@ flowchart LR
     FE --> PUB
     EI --> PRIV
     CS --> PUB
+
+    %% Path 3 ambient ingest (manual trigger in Phase 1, scheduled in Phase 3)
+    WF -.diff read.-> TI
+    FV -.diff read.-> TI
+    TI --> PG
+    TI --> PUB
 
     classDef human fill:#50c878,stroke:#1e5631,color:#fff,stroke-width:2px
     classDef det fill:#f1c40f,stroke:#7d6608,color:#000,stroke-width:2px
@@ -892,13 +1039,15 @@ flowchart LR
 - [ ] Wire pattern-emergence detection (recurring themes → named-frame candidate)
 - [ ] Wire Mānava engagement checkpoint (mid-engagement)
 - [ ] Wire case-library gap alerts
+- [ ] **Schedule nightly `transcript-ingest` via launchd** (02:00 local), reads Wispr Flow + FluidVoice DBs, routes silently
 - [ ] Tune push frequency — signal not noise
 
-**Done when:** Shefali wakes up to a brief she didn't ask for but finds useful. Pre-meeting briefs just appear.
+**Done when:** Shefali wakes up to a brief she didn't ask for but finds useful. Pre-meeting briefs just appear. Previous day's meetings + dictations are already filed when she wakes up.
 
 ```mermaid
 flowchart LR
     SCHED[[Duet Scheduler]]:::phaseNew
+    LAUNCHD[[launchd cron<br/>02:00 nightly]]:::phaseNew
     D[/Claude Duet/]:::prob
 
     DB[[daily-brief]]:::phaseNew
@@ -910,6 +1059,10 @@ flowchart LR
     PE[[pattern-emergence]]:::phaseNew
     MC[[Mānava checkpoint]]:::phaseNew
     CLG[[case-library gap]]:::phaseNew
+    TI[[transcript-ingest<br/>silent routing]]:::phaseNew
+
+    WF[(Wispr Flow DB)]:::det
+    FV[(FluidVoice DB)]:::det
 
     STAGE[(COGNITIVE-STAGE.md)]:::det
     V2RT[(02-personal/routines)]:::det
@@ -927,6 +1080,11 @@ flowchart LR
     SCHED --> WC
     SCHED --> REM
     CAL -.10 min before.-> PMB
+
+    LAUNCHD --> TI
+    WF -.diff.-> TI
+    FV -.diff.-> TI
+    TI -.silent file,<br/>ambiguous → inbox.-> V5PE
 
     STAGE -.calibrates.-> PMB
     STAGE -.calibrates.-> RA

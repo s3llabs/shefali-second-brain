@@ -2,6 +2,32 @@
 
 > Opt-in verification harness: `WORKFLOW.md` · Universal surface: `AGENTS.md` · Architecture: `DEVELOPERS-GUIDE.md`
 
+## North Star (ALWAYS APPLY, every design decision)
+
+> **The brain must feel as natural as breathing.**
+
+Recording, ingesting, interacting — none of it should feel like a tool with a workflow. It runs in the background. Setup is plug-and-play (one install, no config checklist). Daily operation requires **at most 1-2 intentional actions** from Shefali. Everything else is ambient.
+
+**Design rules enforced by this North Star:**
+
+1. **Default-on everything.** Transcription ingest, proactive push, consolidation, brain-lint — all run by default. No opt-in menus.
+2. **Setup = one command.** A single `./setup.sh` (to build) installs launchd job, seeds config, indexes vault, authenticates integrations. No 12-step onboarding.
+3. **The two daily actions (max).** These are the only things that need her active attention:
+   - **Morning:** acknowledge Duet's proactive brief (yes / redirect / "not today")
+   - **Evening:** 5-min voice braindump via Wispr Flow or FluidVoice (routed silently)
+   Everything else — meeting transcripts, coaching session captures, pattern emergence, case extraction, playbook generation, people updates, LinkedIn draft prep — happens **ambient**, no action required.
+4. **Capture surface is always already open.** Hotkey dictation (Wispr / Fluid), continuous meeting transcription, Duet messaging thread. She never navigates somewhere to capture.
+5. **Zero-question routing by default.** `transcript-ingest`, `braindump`, `coaching-debrief` all classify deterministically and file silently. Ambiguous items land in `00-inbox/` for later — never a confirmation prompt.
+6. **Interrupt budget is near-zero.** Duet's proactive push is calibrated to be useful, not noisy. Target: ≤ 3 pushes/day in a normal week. Pre-meeting briefs just appear; they do not announce themselves.
+7. **Setup drift forbidden.** Any new skill that requires manual activation on each use is a design bug. Fix it or kill it.
+8. **No daily remembering.** The brain never says "don't forget to…". If something needs doing, the brain does it or schedules it.
+9. **Voice-first input, voice-first output** (Stage 2+ scales this up). Reading / typing never required at capture time.
+10. **Background health invisible.** Brain-lint, BRAIN-HEALTHCHECK, metrics tracking run on cron. They never notify her unless something actually requires human judgment.
+
+**Test for any new feature:** *"Does this add a step Shefali has to remember?"* If yes → redesign. If unavoidable → fold into one of the two daily actions.
+
+---
+
 ## Operator Context (ALWAYS APPLY)
 
 This brain belongs to **Shefali Khandhar Mody, MSOD**. Every capture, dialogue, and consolidation serves her workflow. Not a generic knowledge worker.
@@ -101,6 +127,27 @@ Catching an invisible dynamic in real time. Watching a non-technical expert buil
 9. **Reject the identity-under-siege framing in her tooling.** She's taught that AI threatens expertise identity. The brain must feel like time handed back, not a replacement. Proactive pushes should increase her leverage, not generate noise.
 
 10. **Her language, not generic LLM language.** No "unlock", no "empower", no "game-changing". When in doubt, say less, more directly.
+
+### Ingestion Policy (3 surfaces, zero-question default)
+
+Content enters the brain via three paths. See `DEVELOPERS-GUIDE.md` § Three Ingestion Surfaces for the diagram + classification table.
+
+1. **Active via Duet** — Shefali speaks / types; Duet routes via skill router.
+2. **Proactive via Duet** — Duet surfaces (brief / alert / nudge); her reply captured same as path 1.
+3. **Ambient transcription** — Wispr Flow (`~/Library/Application Support/Wispr Flow/flow.sqlite`) + FluidVoice (`~/Library/Application Support/FluidVoice/TranscriptionHistory.sqlite3` + `Meetings/`). Nightly launchd cron at 02:00 local runs `transcript-ingest`.
+
+**Rules for path 3 (`transcript-ingest`):**
+
+- **Zero questions asked** on default routing. Classification is deterministic from content signals (duration, speaker count, calendar match, coachee / client name hits, project keyword hits, tone).
+- **Privacy auto-enforced.** Any transcript containing a coachee name (from `05-knowledge/people/`) or Mānava client name (from `04-projects/manava/engagements/`) routes through privacy gate → confidential zones. Never public.
+- **Silent operation.** No "I ingested N transcripts" notification unless something is ambiguous. Ambiguous items land in `00-inbox/` for later review.
+- **Diff-safe.** Skill tracks last-read cursor per DB in `00-inbox/.transcript-ingest-state.json`. Never re-ingest, never miss tail entries.
+- **Metadata preserved.** Every ingested note carries frontmatter: `source_tool` (wispr-flow / fluidvoice), `source_timestamp`, `duration_sec`, `confidence` (high / medium / low), `classifier_route` (which rule matched).
+- **Skip list enforced.** Utterances < 3 sec, hotkey artifacts, form / password dictation patterns are dropped — not even logged in inbox.
+- **Cognitive accommodation bonus.** Ambient capture reduces reliance on recall. A conversation Shefali does not remember is still in the vault, retrievable via `context-restore`. This is a load-bearing feature of the cognitive layer, not a nice-to-have.
+
+The ingest skill lives at `.claude/skills/transcript-ingest/SKILL.md` (to build in Phase 1).
+
 
 ### Cognitive Accommodation (ALWAYS APPLY — silent)
 
