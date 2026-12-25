@@ -91,12 +91,17 @@ launchctl load ~/Library/LaunchAgents/com.shefali.transcript-ingest.plist
 
 `scripts/ingest.py` — Python 3, stdlib + sqlite3 only. Reads cursors, classifies, writes markdown with frontmatter, updates state, logs.
 
-## Open Questions (to resolve in Phase 1 build)
+## Verified Schemas (Phase 1)
 
-1. Exact Wispr Flow table schema (check via `sqlite3 flow.sqlite ".schema"` — depends on current version)
-2. FluidVoice schema (same)
-3. Calendar MCP availability for meeting-match (Composio `google-calendar` or similar)
-4. Coachee-name ingestion: initial seed from `05-knowledge/people/` filenames + aliases list
+**Wispr Flow `History`** — key columns: `transcriptEntityId` (UUID PK), `formattedText`, `editedText`, `timestamp` (DATETIME), `duration` (FLOAT sec), `numWords`, `app`, `isArchived`, `status`.
+
+**Wispr Flow `Meetings`** — key columns: `id` (UUID PK), `title`, `createdAt`, `modifiedAt`, `notes`, `summary`, `participantNames`, `recordedMs`, `isDeleted`, `finalized`.
+
+**FluidVoice `history`** — `id` (UUID PK), `payload` (BLOB = UTF-8 JSON). JSON keys: `id`, `timestamp` (macOS CoreData float: seconds since 2001-01-01), `rawText`, `processedText`, `characterCount`, `appName`, `wasAIProcessed`.
+
+**Calendar MCP** — not yet wired; meeting rule falls back to `duration > 1200s`. Phase 3 adds Composio Google Calendar match.
+
+**Coachee names** — loaded from `05-knowledge/people/*.md` files tagged `#coachee`. Seed that folder to activate coaching route.
 
 ## Related
 
