@@ -29,51 +29,67 @@ Shefali interacts with one unified intelligence. Under the hood, Duet routes inp
 
 ## 3. Framework Architecture Diagram
 
+### Legend
+
+| Color | Meaning | Examples |
+|-------|---------|----------|
+| 🟢 **Green** | Human in the loop | Shefali capture, review, approve |
+| 🟣 **Purple** | Probabilistic system | Claude Duet, LLM-driven skills, semantic search |
+| 🟡 **Yellow** | Deterministic system | File vault, git, brain-lint scripts, scoring |
+
+### Flowchart symbols (classic)
+
+| Symbol | Shape | Meaning |
+|--------|-------|---------|
+| `([ ])` | Oval / terminator | Start / end / human actor |
+| `[/ /]` | Parallelogram | Input / output (interface) |
+| `{ }` | Diamond | Decision |
+| `[[ ]]` | Subroutine | Predefined process (skill) |
+| `[( )]` | Cylinder | Data store (vault folder, index) |
+| `{{ }}` | Hexagon | Preparation / validation |
+| `[ ]` | Rectangle | Generic process |
+
+### Diagram
+
 ```mermaid
-graph TB
-    S[Shefali]
+flowchart TB
+    S([Shefali<br/>human]):::human
 
-    subgraph INTERFACE["Interface Layer"]
-        D[Claude Duet<br/>proactive push + messaging]
-    end
+    D[/Claude Duet<br/>proactive messaging interface/]:::prob
 
-    subgraph ROUTER["Skill Router"]
-        BR[braindump<br/>capture + route]
-        DB[daily-brief<br/>morning push]
-        WC[weekly-checkin<br/>Friday review]
-        HV[harvest<br/>raw to distilled]
-        KC[knowledge-consolidation<br/>patterns + booklets]
-        DR[dream<br/>reflection]
-    end
+    DEC{What type of<br/>input?}:::prob
 
-    subgraph SEARCH["Retrieval Layer"]
-        GB[gbrain<br/>semantic search index]
-    end
+    BR[[braindump<br/>classify + route]]:::prob
+    DB[[daily-brief<br/>morning synthesis]]:::prob
+    WC[[weekly-checkin<br/>Friday review]]:::prob
+    HV[[harvest<br/>raw to distilled]]:::prob
+    KC[[knowledge-consolidation<br/>patterns + booklets]]:::prob
+    DR[[dream<br/>reflection]]:::prob
+    SK[[skillify<br/>evolve skills]]:::prob
 
-    subgraph VAULT["Vault (.md files + git)"]
-        V0[00-inbox<br/>MY-PROFILE, MY-INTERESTS]
-        V1[01-daily<br/>briefs, checkins, journal]
-        V2[02-personal<br/>braindumps]
-        V3[03-professional<br/>braindumps, watchlist]
-        V4[04-projects<br/>per-project folders]
-        V5[05-knowledge<br/>people, patterns, booklets]
-        V6[06-templates]
-    end
+    GB[(gbrain<br/>semantic index)]:::prob
 
-    subgraph IMPROVE["Self-Improvement Loop"]
-        BL[brain-lint<br/>orphans, stale notes]
-        BH[BRAIN-HEALTHCHECK<br/>weekly score]
-        SK[skillify<br/>evolve skills from usage]
-    end
+    V0[(00-inbox)]:::det
+    V1[(01-daily)]:::det
+    V2[(02-personal)]:::det
+    V3[(03-professional)]:::det
+    V4[(04-projects)]:::det
+    V5[(05-knowledge)]:::det
+    V6[(06-templates)]:::det
+    GIT[(Git<br/>version control)]:::det
+
+    BL{{brain-lint<br/>orphans + stale}}:::det
+    BH{{BRAIN-HEALTHCHECK<br/>weekly score}}:::det
+
+    REV([Shefali<br/>review + approve]):::human
 
     S -->|voice / text| D
-    D -->|morning brief, alerts| S
-
-    D -->|capture| BR
-    D -->|question| GB
-    D -->|scheduled| DB
-    D -->|scheduled| WC
-    D -->|scheduled| HV
+    D --> DEC
+    DEC -->|capture| BR
+    DEC -->|question| GB
+    DEC -->|scheduled| DB
+    DEC -->|scheduled| WC
+    DEC -->|scheduled| HV
 
     BR --> V0
     BR --> V1
@@ -81,30 +97,42 @@ graph TB
     BR --> V3
     BR --> V4
 
-    GB -.indexes.-> VAULT
+    GB -.indexes.-> V0
+    GB -.indexes.-> V1
+    GB -.indexes.-> V2
+    GB -.indexes.-> V3
+    GB -.indexes.-> V4
+    GB -.indexes.-> V5
     GB -->|cited retrieval| D
 
     HV --> KC
     KC --> V5
     DR --> V1
     DR --> V5
+    DB --> V1
+    WC --> V1
 
-    VAULT --> BL
+    V0 --> GIT
+    V1 --> GIT
+    V2 --> GIT
+    V3 --> GIT
+    V4 --> GIT
+    V5 --> GIT
+    V6 --> GIT
+
+    V1 --> BL
+    V5 --> BL
     BL --> BH
-    BH --> SK
-    SK -.updates.-> ROUTER
+    BH --> REV
+    REV -->|approve| SK
+    SK -.updates.-> BR
+    SK -.updates.-> DB
 
-    classDef interface fill:#4a90e2,stroke:#2e5c8a,color:#fff
-    classDef router fill:#7b61ff,stroke:#4a3ea8,color:#fff
-    classDef search fill:#f5a623,stroke:#a06d13,color:#fff
-    classDef vault fill:#50c878,stroke:#2d7a45,color:#fff
-    classDef improve fill:#e94560,stroke:#8a2a3a,color:#fff
+    D ==>|morning brief, alerts| S
 
-    class D interface
-    class BR,DB,WC,HV,KC,DR router
-    class GB search
-    class V0,V1,V2,V3,V4,V5,V6 vault
-    class BL,BH,SK improve
+    classDef human fill:#50c878,stroke:#1e5631,color:#fff,stroke-width:2px
+    classDef prob fill:#9b59b6,stroke:#4a2d5c,color:#fff,stroke-width:2px
+    classDef det fill:#f1c40f,stroke:#7d6608,color:#000,stroke-width:2px
 ```
 
 ---
