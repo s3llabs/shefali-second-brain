@@ -12,28 +12,25 @@
 .DS_Store
 Thumbs.db
 
-# Personal Content — NOT ignored by default
-# The update script (cog-update.sh) uses file-by-file extraction, not git merge,
-# so there is no risk of merge conflicts with your personal content.
-# Users who fork COG to a private repo can freely track their content via git.
-#
-# If you are using the PUBLIC upstream repo directly (not a fork), uncomment
-# the lines below to keep your personal content out of git:
-#
-# 00-inbox/*
-# !00-inbox/.gitkeep
-# 01-daily/*
-# !01-daily/.gitkeep
-# 02-personal/*
-# !02-personal/.gitkeep
-# 03-professional/*
-# !03-professional/.gitkeep
-# 04-projects/*
-# !04-projects/.gitkeep
-# 05-knowledge/*
-# !05-knowledge/.gitkeep
-# 06-templates/*
-# !06-templates/.gitkeep
+# Personal vault content — excluded from git
+# Transcripts, notes, journal entries, and all user-generated content
+# are private and must not be committed to version control.
+00-inbox/*
+!00-inbox/.gitkeep
+01-daily/*
+!01-daily/.gitkeep
+!01-daily/briefs/.gitkeep
+!01-daily/ingest-log/.gitkeep
+02-personal/*
+!02-personal/.gitkeep
+03-professional/*
+!03-professional/.gitkeep
+04-projects/*
+!04-projects/.gitkeep
+05-knowledge/*
+!05-knowledge/.gitkeep
+06-templates/*
+!06-templates/.gitkeep
 
 # IDE
 .vscode/

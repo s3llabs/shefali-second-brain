@@ -104,6 +104,31 @@ def unique_path(path):
     return f"{base}-{n}{ext}"
 
 
+def build_ingested_ids(vault):
+    """Scan vault for all source_ids already written. Used to skip re-ingest on backfill."""
+    ids = set()
+    id_re = re.compile(r"^source_id:\s*(.+)$", re.MULTILINE)
+    scan_dirs = ["00-inbox", "01-daily", "02-personal", "03-professional", "04-projects"]
+    for d in scan_dirs:
+        fp = os.path.join(vault, d)
+        if not os.path.isdir(fp):
+            continue
+        for root, dirs, files in os.walk(fp):
+            dirs[:] = [dd for dd in dirs if dd not in {".git", ".obsidian", "node_modules"}]
+            for fname in files:
+                if not fname.endswith(".md"):
+                    continue
+                try:
+                    with open(os.path.join(root, fname), encoding="utf-8", errors="ignore") as f:
+                        head = f.read(500)
+                    m = id_re.search(head)
+                    if m:
+                        ids.add(m.group(1).strip())
+                except OSError:
+                    pass
+    return ids
+
+
 # ─── state ────────────────────────────────────────────────────────────────────
 
 def _default_state():
@@ -292,7 +317,7 @@ def _open_ro(db_path):
     return sqlite3.connect(uri, uri=True)
 
 
-def ingest_wispr_history(vault, state, coachees, manava_clients, dry_run):
+def ingest_wispr_history(vault, state, coachees, manava_clients, dry_run, ingested_ids=None):
     if not os.path.isfile(WISPR_DB):
         return [], "Wispr Flow database not found"
 
@@ -337,6 +362,10 @@ def ingest_wispr_history(vault, state, coachees, manava_clients, dry_run):
             new_last_ts = ts_str
             continue
 
+        if ingested_ids and str(row_id) in ingested_ids:
+            new_last_ts = ts_str
+            continue
+
         try:
             ts = parse_wispr_ts(ts_str)
         except ValueError:
@@ -361,7 +390,7 @@ def ingest_wispr_history(vault, state, coachees, manava_clients, dry_run):
     return written, None
 
 
-def ingest_wispr_meetings(vault, state, coachees, manava_clients, dry_run):
+def ingest_wispr_meetings(vault, state, coachees, manava_clients, dry_run, ingested_ids=None):
     if not os.path.isfile(WISPR_DB):
         return [], None
 
@@ -399,6 +428,8 @@ def ingest_wispr_meetings(vault, state, coachees, manava_clients, dry_run):
 
     for row_id, title, ts_str, notes, summary, participants, recorded_ms in rows:
         if row_id in seen_ids:
+            continue
+        if ingested_ids and str(row_id) in ingested_ids:
             continue
 
         text = (notes or summary or "").strip()
@@ -444,7 +475,7 @@ def ingest_wispr_meetings(vault, state, coachees, manava_clients, dry_run):
     return written, None
 
 
-def ingest_fluidvoice(vault, state, coachees, manava_clients, dry_run):
+def ingest_fluidvoice(vault, state, coachees, manava_clients, dry_run, ingested_ids=None):
     if not os.path.isfile(FLUIDVOICE_DB):
         return [], None
 
@@ -470,6 +501,10 @@ def ingest_fluidvoice(vault, state, coachees, manava_clients, dry_run):
 
         ts_cd = payload.get("timestamp", 0)
         if last_ts_float is not None and ts_cd <= last_ts_float:
+            continue
+
+        if ingested_ids and str(row_id) in ingested_ids:
+            max_ts = max(max_ts or 0, ts_cd)
             continue
 
         text = (payload.get("processedText") or payload.get("rawText") or "").strip()
@@ -572,11 +607,13 @@ def main(argv=None):
 
     state = load_state(vault)
 
+    ingested_ids: set = set()
     if args.backfill:
         state["wispr_history"]["last_timestamp"] = None
         state["fluidvoice"]["last_timestamp"] = None
         state["wispr_meetings"]["seen_ids"] = []
         state["wispr_meetings"]["last_modifiedAt"] = None
+        ingested_ids = build_ingested_ids(vault)
 
     coachees = load_coachee_names(vault)
     manava_clients = load_manava_clients(vault)
@@ -585,9 +622,9 @@ def main(argv=None):
     errors = []
 
     for label, fn in [
-        ("wispr-history", lambda: ingest_wispr_history(vault, state, coachees, manava_clients, args.dry_run)),
-        ("wispr-meetings", lambda: ingest_wispr_meetings(vault, state, coachees, manava_clients, args.dry_run)),
-        ("fluidvoice", lambda: ingest_fluidvoice(vault, state, coachees, manava_clients, args.dry_run)),
+        ("wispr-history", lambda: ingest_wispr_history(vault, state, coachees, manava_clients, args.dry_run, ingested_ids)),
+        ("wispr-meetings", lambda: ingest_wispr_meetings(vault, state, coachees, manava_clients, args.dry_run, ingested_ids)),
+        ("fluidvoice", lambda: ingest_fluidvoice(vault, state, coachees, manava_clients, args.dry_run, ingested_ids)),
     ]:
         written, err = fn()
         all_written[label] = written
