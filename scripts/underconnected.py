@@ -90,15 +90,21 @@ def is_private(rel_path):
 
 
 def index_vault(vault):
-    """Return {rel_path: {content, links_out, word_count, value_score}}."""
+    """Return {rel_path: {content, links_out, word_count, value_score}}.
+    Deduplicates by source_id frontmatter — keeps earliest (base) file per ID.
+    """
     docs = {}
+    seen_source_ids = {}  # source_id -> rel_path of first-seen file
+    source_id_re = re.compile(r"^source_id:\s*(.+)$", re.MULTILINE)
+
     for folder in SCAN_FOLDERS:
         fp = os.path.join(vault, folder)
         if not os.path.isdir(fp):
             continue
         for root, dirs, files in os.walk(fp):
             dirs[:] = [d for d in dirs if d not in SKIP_DIRS]
-            for fname in files:
+            # sort: shorter names first so base file wins over -2, -3 duplicates
+            for fname in sorted(files, key=lambda f: (len(f), f)):
                 if not fname.endswith(".md"):
                     continue
                 path = os.path.join(root, fname)
@@ -110,6 +116,13 @@ def index_vault(vault):
                         content = f.read()
                 except OSError:
                     continue
+
+                sid_m = source_id_re.search(content[:300])
+                if sid_m:
+                    sid = sid_m.group(1).strip()
+                    if sid in seen_source_ids:
+                        continue
+                    seen_source_ids[sid] = rel
 
                 links = all_links(content)
                 words = len(re.findall(r"\b\w+\b", content))

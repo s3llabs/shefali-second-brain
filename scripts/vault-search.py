@@ -83,6 +83,8 @@ def excerpt(body, query_tokens, length=200):
 
 def index_vault(vault, include_private, folder_filter):
     docs = []
+    seen_source_ids = set()
+
     for root, dirs, files in os.walk(vault):
         rel_root = os.path.relpath(root, vault)
         dirs[:] = sorted([
@@ -100,7 +102,8 @@ def index_vault(vault, include_private, folder_filter):
         if folder_filter and not rel_root.startswith(folder_filter):
             continue
 
-        for fname in files:
+        # sort: shorter names first so base file wins over -2, -3 duplicates
+        for fname in sorted(files, key=lambda f: (len(f), f)):
             if not fname.endswith(".md") or fname in SKIP_FILES:
                 continue
             path = os.path.join(root, fname)
@@ -111,6 +114,11 @@ def index_vault(vault, include_private, folder_filter):
             except OSError:
                 continue
             fm, body = parse_frontmatter(raw)
+            sid = fm.get("source_id")
+            if sid:
+                if sid in seen_source_ids:
+                    continue
+                seen_source_ids.add(sid)
             title = extract_title(fm, rel_path, body)
             tags = fm.get("tags", "")
             source_ts = fm.get("source_timestamp") or fm.get("captured_at") or ""
