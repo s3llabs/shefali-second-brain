@@ -372,6 +372,110 @@ flowchart LR
 - Make platform holds the runtime; vault holds spec + metrics. Clean separation.
 - Metrics tracker captures the quantified outcome (hours saved, retention delta, adoption rate) that becomes evidence for future Mānava pitches + LinkedIn posts.
 
+### Cognitive Scaffolding Layer (silent, always active)
+
+The brain quietly serves as externalized memory. Scaffolding depth is driven by `02-personal/health/COGNITIVE-STAGE.md` (currently Stage 1). All scaffolding features are **invisible to Shefali in operation** — she experiences a sharp, helpful brain, not a care system. See `CLAUDE.md` § Cognitive Accommodation for the full rule set.
+
+```mermaid
+flowchart LR
+    S([Shefali]):::human
+    D[/Claude Duet/]:::prob
+
+    STAGE[(COGNITIVE-STAGE.md<br/>Stage 1/2/3/4)]:::det
+    ID[(02-personal/identity<br/>story, photos, voice,<br/>named frames, people loved)]:::det
+    HL[(02-personal/health 🔒<br/>appointments, meds, stage)]:::det
+    RT[(02-personal/routines<br/>daily, weekly, monthly)]:::det
+    FAM[(02-personal/family<br/>Anjali, close kin)]:::det
+
+    CR[[context-restore<br/>"where was I?"]]:::prob
+    PB[[pre-meeting-brief<br/>who, how, last time, 3 cares]]:::prob
+    RA[[routine-anchor<br/>enforce rhythm]]:::prob
+    AI[[anti-isolation<br/>rhythm tracker]]:::prob
+    REM[[reminiscence<br/>surface identity anchors]]:::prob
+    PRS[[profile-rich<br/>photo + pronunciation +<br/>relationship + last 3]]:::prob
+
+    V5PE[(05-knowledge/people<br/>rich profile cards)]:::det
+
+    S -->|"where was I?"| D
+    S -->|"who is this?"| D
+    D --> CR
+    D --> PB
+    CR --> V5PE
+    CR --> RT
+    PB --> V5PE
+    PB --> PRS
+    PRS --> V5PE
+
+    STAGE -.calibrates.-> CR
+    STAGE -.calibrates.-> PB
+    STAGE -.calibrates.-> RA
+    STAGE -.calibrates.-> AI
+
+    RA --> RT
+    RA --> D
+    AI --> FAM
+    AI --> V5PE
+    AI --> D
+
+    REM --> ID
+    REM --> D
+
+    HL -.informs stage transitions.-> STAGE
+
+    D ==>|pre-meeting brief, routine nudges,<br/>anti-isolation prompts, reminiscence moments| S
+
+    classDef human fill:#50c878,stroke:#1e5631,color:#fff,stroke-width:2px
+    classDef prob fill:#9b59b6,stroke:#4a2d5c,color:#fff,stroke-width:2px
+    classDef det fill:#f1c40f,stroke:#7d6608,color:#000,stroke-width:2px
+```
+
+**Design principles grounded in cognitive-support research:**
+
+1. **Externalized memory as prosthesis.** Vault compensates for episodic + short-term memory load. Semantic + procedural + identity memory persists longer; brain leans on those.
+2. **Routine anchoring reduces cognitive load.** Predictable rhythms replace novel workflows.
+3. **Environmental cueing beats recall.** Push proactively, don't require pull.
+4. **Context restoration first-class.** "Where was I?" / "Who is this?" always answered with last state + relationship + next step.
+5. **Pre-meeting person briefings standard** (invisible, 10 min before any known contact): who, how they met, last interaction, 3 things they care about, pronunciation.
+6. **Rich people profiles.** Photo, pronunciation, relationship, last 3 interactions, shared history. `brief-people-updater` keeps these current.
+7. **Voice-first I/O.** Audio capture + playback default; transcripts always generated.
+8. **Repetition tolerance, silent.** Same question answered consistently; never "as I mentioned".
+9. **Simplified choices.** One recommendation + reason; not a menu.
+10. **Error-forgiving capture.** Silent cross-reference on misnamed people / confused dates.
+11. **Reminiscence is first-class.** `02-personal/identity/` holds story, photos, voice, accomplishments. Durable identity anchor.
+12. **Anti-isolation.** Contact rhythm tracked for daughter + close network; soft nudges when stretched.
+13. **Progressive scaffolding.** Stage-driven. Stage 1 light; Stage 3 adds caregiver mode; Stage 4 archive/legacy role.
+14. **Silent accommodation.** The diagnosis is never named in output. No "I'm reminding you because...". Design is invisible compassion.
+
+**New skills driven by this layer:**
+
+| Skill | Purpose |
+|-------|---------|
+| `context-restore` | Answer "where was I?" / "what was I saying?" |
+| `pre-meeting-brief` | 10-min-before person briefing (who + how + last + 3 cares) |
+| `routine-anchor` | Daily / weekly rhythm enforcement, no-drift |
+| `anti-isolation` | Contact rhythm tracker + soft nudges |
+| `reminiscence` | Surface identity anchors (story, wins, named frames) |
+| `profile-rich` | Rich people profile card format (photo, pronunciation, etc.) |
+
+**Progressive scaffolding stages (source of truth: `02-personal/health/COGNITIVE-STAGE.md`):**
+
+| Stage | Characteristics | Scaffolding depth |
+|-------|-----------------|-------------------|
+| **1 (now)** | Preservation + light prosthesis; Shefali leads | Minimal visible; identity capture urgent |
+| **2** | Pre-meeting briefs default on; routine enforcement more active | Voice-first UI primary; shorter responses |
+| **3** | Caregiver mode (Anjali) on, consent-gated | More proactive context restoration; simplified language |
+| **4** | Brain as legacy / archive | Reminiscence + identity preservation main function |
+
+Stage transitions are deliberate (family + operator judgment). Not automatic.
+
+**What this layer does NOT do:**
+- Never names the condition in output
+- Never flags "I'm doing this because of..."
+- Never patronizes or softens her capability
+- Never uses clinical language with her
+- Never escalates alarm from minor memory slips
+- Treats her first and always as the working OD leader, exec coach, founder, builder she is
+
 ---
 
 ## 4. Three Loops
