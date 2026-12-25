@@ -182,7 +182,7 @@ The sections below describe COG the framework (upstream, generic). Retained for 
 
 [Quick Start](#quick-start) | [Skills](#skills) | [Features](#features-at-a-glance) | [FAQ](#faq) | [SETUP.md](SETUP.md)
 
-> Works with [Claude Code](https://claude.ai/download) &bull; Antigravity &bull; [Cursor](https://cursor.com/) &bull; [Kiro](https://kiro.dev/) &bull; [Gemini CLI](https://github.com/google-gemini/gemini-cli) &bull; [OpenAI Codex](https://github.com/openai/codex) &bull; any AI that reads markdown
+> Built for [Claude Code](https://claude.ai/download) + [Claude Duet](https://claude.com/product/claude-duet). Single-surface Claude-only.
 >
 > Inspired by [Garry Tan's gstack](https://github.com/garrytan/gstack) and [gbrain](https://github.com/garrytan/gbrain)
 
@@ -208,52 +208,20 @@ git clone https://github.com/huytieu/COG-second-brain.git
 cd COG-second-brain
 ```
 
-**2. Run onboarding in your agent:**
+**2. Run onboarding in Claude Code:**
 
-| Agent | Command | How it finds skills |
-|---|---|---|
-| Claude Code | `code .` → "Run onboarding" | `.claude/skills/` |
-| Antigravity | Open folder → "Run onboarding" | `.agents/skills/` + `.agents/rules/cog.md` |
-| Cursor | Open folder → "Run onboarding" | `.cursor-plugin/` + `.cursorrules` |
-| Kiro | Open folder → "setup COG" | `.kiro/powers/` |
-| Gemini CLI | `gemini` → `/onboarding` | `GEMINI.md` + `.gemini/commands/` |
-| OpenAI Codex | `codex` → "Run onboarding" | `AGENTS.md` |
-| Other agents | Point at `AGENTS.md` → "Run onboarding" | `AGENTS.md` |
+```
+code .
+```
+Then say: `Run onboarding`. Claude Code reads `.claude/skills/onboarding/SKILL.md` and personalizes the vault.
 
-**Or install the skills as a Claude Code plugin:**
+**Or install as a Claude Code plugin:**
 ```bash
-claude plugin marketplace add huytieu/COG-second-brain
+claude plugin marketplace add s3llabs/shefali-second-brain
 claude plugin install cog-second-brain@cog-second-brain
 ```
 
-**Or add the nine core skills to Codex:**
-```bash
-codex plugin marketplace add huytieu/COG-second-brain
-codex plugin add cog-second-brain@cog-second-brain
-```
-
-**Or install via [skills.sh](https://skills.sh):**
-```bash
-npx skills add huytieu/COG-second-brain
-```
-
-Done - COG is personalized and ready in ~2 minutes. See [SETUP.md](SETUP.md) for optional config (Git sync, iCloud, Obsidian Tasks, etc.).
-
-## Agent Support Matrix
-
-COG ships a **full Claude Code surface**, a **full Antigravity surface**, plus **core native surfaces** for Kiro and Gemini CLI, with `AGENTS.md` as the universal fallback for Codex and other markdown-reading agents.
-
-| Surface | Current support | Notes |
-|---|---|---|
-| Claude Code | 49 native skills + 10 agents (6 workers + 4 verifiers) | Full first-class surface |
-| Antigravity | 49 skills + 10 agents (pointer-stub format) | Full surface - thin stubs in `.agents/` delegate to the `.claude/` playbooks, which stay authoritative |
-| [Agent Plugins](https://agent-plugins.org) standard | Root `plugin.json` + `skills/` (49 skills) | Spec 1.0.0 conformant; any standard-aware client loads COG as a plugin |
-| Cursor | Plugin manifest + rules | `.cursor-plugin/plugin.json` + `.cursorrules` |
-| Kiro | 7 native powers | Core workflows today |
-| Gemini CLI | 7 native commands | Core workflows today |
-| `AGENTS.md` | 49 documented commands | Universal fallback for Codex and other agents |
-
-Before publishing or updating framework files, run `./scripts/validate-agent-surface.sh` to catch drift between manifests, docs, and shipped files. See [docs/AGENT-SUPPORT.md](docs/AGENT-SUPPORT.md) for the detailed support matrix and contributor rules.
+Done — ready in ~2 minutes. See [SETUP.md](SETUP.md) for optional config (Git sync, iCloud, Obsidian Tasks).
 
 ## Skills
 
@@ -439,29 +407,27 @@ graph TD
 |---|---|---|
 | **Self-Evolving** - Learns your patterns, auto-organizes content, builds frameworks | **Self-Maintaining** - `/dream` files captures, adds back-links, and reports orphans and unverified quotes; you keep or undo each change | **Verification-First** - Sources required, 7-day freshness, confidence levels on all analysis |
 | **Privacy-First** - Local `.md` files, strict domain separation, no external servers | **Multi-Device** - iCloud sync to iPhone/iPad/Mac; Git for version history | **Obsidian Tasks** - `📅 YYYY-MM-DD` emoji format works with Tasks plugin dashboards |
-| **Garry Tan Inspired** - gstack specialist sessions + gbrain knowledge patterns | **Multi-Platform** - Listed on [skills.sh](https://skills.sh), [agentskill.sh](https://agentskill.sh), [cursor.directory](https://cursor.directory) | **Worker Agents** - Sonnet handles I/O, Opus handles thinking |
+| **Garry Tan Inspired** - gstack specialist sessions + gbrain knowledge patterns | **Claude-Only Surface** - built for Claude Code + Claude Duet, single stack | **Worker Agents** - Sonnet handles I/O, Opus handles thinking |
 | **Runtime Trust** - memory hygiene sweeps re-verify stored facts against the live environment | **Post-Condition Checks** - mutating skills observe the artifact before reporting success | **Skill Distillation** - [explore once, execute cheap](docs/SKILL-DISTILLATION.md) with small models |
-| **V-Model Closed Loop** - every criterion has a task on the left and an evidence row on the right | **Risk Lanes** - ceremony scales with blast radius | **Cross-Vendor Review** - Codex, Gemini, or any CLI you name checks Claude's work, and each verdict names its reviewer |
+| **V-Model Closed Loop** - every criterion has a task on the left and an evidence row on the right | **Risk Lanes** - ceremony scales with blast radius | **Fresh-Eyes Review** - a separate read-only Claude subagent verifies external mutations |
 
 ## Your Vault
 
 ```
-COG-second-brain/
-├── .claude/skills/          # Claude Code skills (49)
+shefali-second-brain/
+├── .claude/skills/          # Claude Code skills (49+)
 ├── .claude/agents/          # Worker and verifier agent definitions (10)
 ├── .claude/roles/           # Role packs (7) - personalized recommendations
-├── .agents/                 # Antigravity (agy CLI + IDE) - pointer stubs to .claude/
-├── .kiro/powers/            # Kiro powers
-├── .gemini/commands/        # Gemini CLI commands
-├── AGENTS.md                # Universal agent docs
-├── CLAUDE.md                # Framework instructions
-├── 00-inbox/                # Config files and unsorted captures (see RESOLVER.md)
+├── .claude-plugin/          # Claude Code plugin manifest
+├── plugins/                 # Claude Code plugin bundle (core 9 skills)
+├── CLAUDE.md                # Framework instructions + operator context
+├── DEVELOPERS-GUIDE.md      # Architecture + build plan
+├── 00-inbox/                # Profile, interests, unsorted captures
 ├── 01-daily/                # Briefs & check-ins
-├── 02-personal/             # Personal braindumps (private)
-├── 03-professional/         # Professional braindumps & strategy
-├── 04-projects/             # Per-project tracking
-├── 05-knowledge/            # Consolidated insights & patterns
-│   └── people/              # People CRM profiles
+├── 02-personal/             # Personal braindumps (includes identity/health/routines/family)
+├── 03-professional/         # Workshops, coaching 🔒, assessments 🔒
+├── 04-projects/             # manava/, human-field-guide/, trust-app/, cca-f-cohort/
+├── 05-knowledge/            # patterns, frameworks, people, case-library, research
 └── 06-templates/            # Document templates
 ```
 
@@ -482,37 +448,12 @@ vault_path: "D:/Second Brain/vault"
 - Create the folder before you start the agent. If the folder is missing or unreadable, the agent stops and tells you. It never writes into the repository in its place.
 - To change the location later, edit the line. Run `/onboarding` and ask to move the vault if your existing notes should go with it.
 
-**Give your agent access to the folder.** Agents only read and write inside folders you allow:
+**Give Claude Code access to the folder.** Claude Code only reads and writes inside folders you allow:
 
-| Agent | How |
-|-------|-----|
-| Claude Code | `permissions.additionalDirectories` in `.claude/settings.local.json` (onboarding adds it after you confirm), or `/add-dir "<path>"` in a session |
-| Codex | `codex --add-dir "<path>"`, or `writable_roots` under `[sandbox_workspace_write]` in `~/.codex/config.toml` |
-| Gemini CLI | `gemini --include-directories "<path>"` |
-| Kiro / Cursor | Add the folder to the workspace |
+- `permissions.additionalDirectories` in `.claude/settings.local.json` (onboarding adds it after you confirm)
+- Or `/add-dir "<path>"` in a running session
 
-**Example: Codex.** Start Codex in the repository folder. Do not start it in the notes folder. Codex loads `AGENTS.md` only from the folder it starts in, and that file carries the `vault_path` rule. Then add the notes folder:
-
-```powershell
-cd D:\source\repos\COG-second-brain
-codex --add-dir "D:/Second Brain/vault"
-```
-
-To skip the flag on every run, set the folder once in `~/.codex/config.toml`:
-
-```toml
-sandbox_mode = "workspace-write"
-approval_policy = "on-request"
-
-[sandbox_workspace_write]
-writable_roots = ["D:/Second Brain/vault"]
-network_access = false
-```
-
-- `--add-dir` and `writable_roots` only grant write access in the `workspace-write` sandbox. In `read-only` mode Codex can read the notes but not save them.
-- Use the path as Codex sees it, in both `cog.local.yaml` and the Codex flag or config. Native Windows Codex uses `D:/Second Brain/vault`; Codex inside WSL uses `/mnt/d/Second Brain/vault`.
-- Check that your Codex version lists `--add-dir` in `codex --help`.
-- To test, run `/braindump test`. The file must appear under the notes folder, and `git status` in the repository must show nothing new.
+To test, run `/braindump test`. The file must appear under the notes folder, and `git status` in the repository must show nothing new.
 
 `cog.local.yaml` is ignored by Git and `cog-update.sh` never overwrites it. Notes in an external folder are outside this repository, so a `git add -A` here cannot commit them. For history of the notes, run `git init` in the notes folder. Details: [SETUP.md § Keep Your Notes in Another Folder](SETUP.md#keep-your-notes-in-another-folder).
 
@@ -556,7 +497,7 @@ Yes. Everything is local markdown files. The AI agent's API is only called when 
 
 <details><summary><strong>Can I customize or add skills?</strong></summary>
 
-Yes - edit any `SKILL.md` / `POWER.md` / `AGENTS.md` file. See [SETUP.md](SETUP.md) for details on creating new skills.
+Yes — edit any `SKILL.md` file under `.claude/skills/`. See [SETUP.md](SETUP.md) for details on creating new skills.
 </details>
 
 <details><summary><strong>Will updating overwrite my customizations?</strong></summary>
@@ -571,7 +512,6 @@ Git is optional but recommended for version history. COG works fine with just iC
 
 ## Roadmap
 
-- [x] ~~Gemini CLI + OpenAI Codex support~~ (shipped in v3.1)
 - [x] ~~Upstream update system~~ (shipped in v3.2)
 - [x] ~~Role packs & integration discovery~~ (shipped in v3.3)
 - [x] ~~PM workflow skills & auto-research~~ (shipped in v3.4)
@@ -594,7 +534,7 @@ Git is optional but recommended for version history. COG works fine with just iC
 
 ## Acknowledgments & Inspiration
 
-Built with [Claude Code](https://claude.ai/code), [Cursor](https://cursor.com/), [Kiro](https://kiro.dev/), [Gemini CLI](https://github.com/google-gemini/gemini-cli), [OpenAI Codex](https://github.com/openai/codex), and [Obsidian](https://obsidian.md/).
+Built with [Claude Code](https://claude.ai/code), [Claude Duet](https://claude.com/product/claude-duet), and [Obsidian](https://obsidian.md/).
 
 **Key inspirations:**
 - [**Garry Tan's gstack**](https://github.com/garrytan/gstack) - specialist sessions, clear operating gears, repo-local skill distribution. COG's worker agent architecture and model routing borrow directly from gstack's explicit mode separation.

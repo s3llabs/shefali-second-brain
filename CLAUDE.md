@@ -1,6 +1,6 @@
 # Shefali's Second Brain - Framework Instructions
 
-> Opt-in verification harness: `WORKFLOW.md` · Universal surface: `AGENTS.md` · Architecture: `DEVELOPERS-GUIDE.md`
+> Opt-in verification harness: `WORKFLOW.md` · Architecture: `DEVELOPERS-GUIDE.md`
 
 ## North Star (ALWAYS APPLY, every design decision)
 
@@ -563,13 +563,12 @@ The numbered folders below live under `vault_path` (see § Vault Location). The 
 - `COMPETITIVE-WATCHLIST.md` - Companies/people being tracked
 
 ### Framework files (updated via `cog-update.sh` or `/update-cog`)
-- `.claude/skills/`: Claude Code skills (49 skills)
+- `.claude/skills/` - Claude Code skills (49+)
 - `.claude/agents/` - Worker and verifier agent definitions (10 agents)
 - `.claude/roles/` - Role packs for personalized recommendations
 - `.claude/lib/` - Harness helper scripts (`checkpoint.sh`, `lane-classify.sh`)
-- `.kiro/powers/` - Kiro powers
-- `.gemini/commands/` - Gemini CLI commands
-- `AGENTS.md` - Universal agent documentation
+- `.claude-plugin/` - Claude Code plugin manifest
+- `plugins/` - Claude Code plugin bundle (core 9 skills)
 
 ### Knowledge system (`05-knowledge/`)
 - `people/` - People CRM profiles (progressive, evidence-based)

@@ -1304,7 +1304,7 @@ shefali-second-brain/
 │   └── timeline/
 ├── 06-templates/          # Note templates
 ├── .claude/               # Skills, agents, hooks (Claude Code surface)
-├── .agents/               # Antigravity surface
+├── .claude-plugin/        # Claude Code plugin manifest
 ├── skills/                # Canonical skill library
 └── scripts/               # brain-lint, context-bill, validators
 ```
