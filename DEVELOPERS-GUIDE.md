@@ -27,6 +27,44 @@ Shefali interacts with one unified intelligence. Under the hood, Duet routes inp
 
 ---
 
+## 2.5 About Shefali (brain-shaping context)
+
+The brain must serve this specific operator, not a generic knowledge worker.
+
+**Role stack:**
+- Founder/Principal, Mānava Talent Partners (consulting practice)
+- 20+ yrs Learning, Talent & Org Development leader
+- Built 3 corporate universities (iRhythm, One Medical, Kaiser Permanente)
+- Executive coach: 55+ leaders 1-on-1, Stanford CEC
+- MSOD Pepperdine, CCA-F in progress, leads 15-person Claude cert cohort
+- Healthcare / medtech domain expert
+- Hands-on builder with Claude Code + Anthropic API (shipping a team-trust app)
+
+**Signature frameworks + outputs she creates:**
+- HUMAN framework (Handoffs, Understanding, Mandate, Adoption, Numbers) — 15 safeguards
+- HUMAN Field Guide (published), one-page scorecard
+- Workshop playbooks (6 cross-functional → 30 hrs/employee/month saved at 800-person healthco)
+- Pattern-naming: "skill-relevance anxiety", "compliance without belief" — she coins named frames
+- Long-form LinkedIn thinking (observation → named pattern → actionable step)
+
+**Voice + thinking style:**
+- Direct ("the directness stayed" — Sydney → SoCal)
+- Says the quiet part out loud
+- Observational → pattern → frame
+- Anti-jargon, concrete evidence (hours saved, people counts, workflows mapped)
+- Confidently self-aware ("I'm still working out what it means for me too")
+
+**Brain implications (what COG must handle):**
+1. **Privacy lane for coaching.** Executive coaching = confidential. Needs ACL-gated folder + anonymization before any pattern surfaces to public knowledge.
+2. **Pattern library is core, not peripheral.** She lives by named frames. `05-knowledge/patterns` is first-class.
+3. **Writing partner mode.** Voice captures → LinkedIn drafts in her voice. She publishes regularly.
+4. **Framework evolution tracking.** HUMAN safeguards version over time; brain tracks changes + evidence.
+5. **Client + cohort context.** 55+ coachees + 15-person CCA-F cohort need dedicated context files.
+6. **Metrics are non-decorative.** Workshop before/after numbers (hours saved, adoption rates) are evidence, not vanity.
+7. **Healthcare/medtech domain lens.** Default retrieval filter when pattern or case retrieval is ambiguous.
+
+---
+
 ## 3. Framework Architecture Diagram
 
 ### Legend
@@ -49,91 +87,180 @@ Shefali interacts with one unified intelligence. Under the hood, Duet routes inp
 | `{{ }}` | Hexagon | Preparation / validation |
 | `[ ]` | Rectangle | Generic process |
 
-### Diagram
+### Diagram (customized for Shefali)
 
 ```mermaid
 flowchart TB
-    S([Shefali<br/>human]):::human
-
-    D[/Claude Duet<br/>proactive messaging interface/]:::prob
-
-    DEC{What type of<br/>input?}:::prob
-
-    BR[[braindump<br/>classify + route]]:::prob
-    DB[[daily-brief<br/>morning synthesis]]:::prob
-    WC[[weekly-checkin<br/>Friday review]]:::prob
-    HV[[harvest<br/>raw to distilled]]:::prob
-    KC[[knowledge-consolidation<br/>patterns + booklets]]:::prob
-    DR[[dream<br/>reflection]]:::prob
-    SK[[skillify<br/>evolve skills]]:::prob
-
-    GB[(gbrain<br/>semantic index)]:::prob
-
-    V0[(00-inbox)]:::det
-    V1[(01-daily)]:::det
-    V2[(02-personal)]:::det
-    V3[(03-professional)]:::det
-    V4[(04-projects)]:::det
-    V5[(05-knowledge)]:::det
-    V6[(06-templates)]:::det
-    GIT[(Git<br/>version control)]:::det
-
-    BL{{brain-lint<br/>orphans + stale}}:::det
-    BH{{BRAIN-HEALTHCHECK<br/>weekly score}}:::det
-
+    %% Human
+    S([Shefali<br/>OD leader + coach + builder]):::human
+    CLIENT([Coaching clients /<br/>CCA-F cohort / workshop attendees]):::human
     REV([Shefali<br/>review + approve]):::human
 
+    %% Interface
+    D[/Claude Duet<br/>proactive messaging + push/]:::prob
+
+    %% Capture decision
+    DEC{Input type?}:::prob
+
+    %% Shefali-specific capture skills
+    BR[[braindump<br/>quick capture + route]]:::prob
+    CD[[coaching-debrief<br/>confidential session note]]:::prob
+    PN[[pattern-namer<br/>capture new frame]]:::prob
+    WR[[workshop-retro<br/>before/after metrics]]:::prob
+    LD[[linkedin-drafter<br/>her voice, long-form]]:::prob
+    FE[[framework-evolve<br/>HUMAN safeguards]]:::prob
+
+    %% Scheduled skills
+    DB[[daily-brief<br/>+ client prep]]:::prob
+    WC[[weekly-checkin]]:::prob
+    HV[[harvest]]:::prob
+    KC[[knowledge-consolidation]]:::prob
+
+    %% Dialogue modes
+    DM{Dialogue mode?}:::prob
+    ARG[[argue-other-side]]:::prob
+    FRM[[HUMAN-interrogator]]:::prob
+    WRT[[writing-partner]]:::prob
+    TT[[time-travel<br/>past thinking]]:::prob
+
+    %% Retrieval
+    GB[(gbrain<br/>semantic index)]:::prob
+
+    %% Privacy gate - DETERMINISTIC
+    PG{{privacy gate<br/>ACL + anonymize}}:::det
+
+    %% Vault - Shefali-shaped
+    V0[(00-inbox)]:::det
+    V1[(01-daily<br/>briefs + journal)]:::det
+    V2W[(02-personal/writing<br/>LinkedIn drafts)]:::det
+    V3W[(03-professional/workshops)]:::det
+    V3C[(03-professional/coaching<br/>🔒 PRIVATE)]:::det
+    V4M[(04-projects/manava<br/>consulting)]:::det
+    V4H[(04-projects/human-field-guide)]:::det
+    V4T[(04-projects/trust-app)]:::det
+    V4CO[(04-projects/cca-f-cohort)]:::det
+    V5F[(05-knowledge/frameworks<br/>HUMAN + scorecards)]:::det
+    V5P[(05-knowledge/patterns<br/>named frames)]:::det
+    V5PE[(05-knowledge/people<br/>client + cohort profiles)]:::det
+
+    %% Deterministic validators + storage
+    BL{{brain-lint}}:::det
+    BH{{BRAIN-HEALTHCHECK}}:::det
+    MT{{metrics tracker<br/>hrs saved, leaders coached}}:::det
+    GIT[(Git + iCloud)]:::det
+
+    %% === FLOWS ===
+
+    CLIENT -.context.-> S
     S -->|voice / text| D
     D --> DEC
-    DEC -->|capture| BR
-    DEC -->|question| GB
+
+    %% Capture routing
+    DEC -->|quick thought| BR
+    DEC -->|coaching session| CD
+    DEC -->|named new frame| PN
+    DEC -->|workshop ran| WR
+    DEC -->|post idea| LD
+    DEC -->|framework update| FE
+    DEC -->|question| DM
     DEC -->|scheduled| DB
     DEC -->|scheduled| WC
     DEC -->|scheduled| HV
 
+    %% Coaching → privacy gate
+    CD --> PG
+    PG -->|raw session| V3C
+    PG -->|anonymized pattern| V5P
+
     BR --> V0
     BR --> V1
-    BR --> V2
-    BR --> V3
-    BR --> V4
+    PN --> V5P
+    WR --> V3W
+    WR --> MT
+    LD --> V2W
+    FE --> V5F
 
+    %% Dialogue modes
+    DM --> ARG
+    DM --> FRM
+    DM --> WRT
+    DM --> TT
+    ARG --> GB
+    FRM --> V5F
+    WRT --> V2W
+    TT --> GB
+
+    %% Index
     GB -.indexes.-> V0
     GB -.indexes.-> V1
-    GB -.indexes.-> V2
-    GB -.indexes.-> V3
-    GB -.indexes.-> V4
-    GB -.indexes.-> V5
+    GB -.indexes.-> V2W
+    GB -.indexes.-> V3W
+    GB -.indexes.-> V3C
+    GB -.indexes.-> V4M
+    GB -.indexes.-> V4H
+    GB -.indexes.-> V4T
+    GB -.indexes.-> V4CO
+    GB -.indexes.-> V5F
+    GB -.indexes.-> V5P
+    GB -.indexes.-> V5PE
     GB -->|cited retrieval| D
 
+    %% Consolidation
     HV --> KC
-    KC --> V5
-    DR --> V1
-    DR --> V5
+    KC --> V5F
+    KC --> V5P
+    KC --> V5PE
     DB --> V1
     WC --> V1
 
+    %% Storage
     V0 --> GIT
     V1 --> GIT
-    V2 --> GIT
-    V3 --> GIT
-    V4 --> GIT
-    V5 --> GIT
-    V6 --> GIT
+    V2W --> GIT
+    V3W --> GIT
+    V3C --> GIT
+    V4M --> GIT
+    V4H --> GIT
+    V4T --> GIT
+    V4CO --> GIT
+    V5F --> GIT
+    V5P --> GIT
+    V5PE --> GIT
 
-    V1 --> BL
-    V5 --> BL
+    %% Health loop
+    V3C --> BL
+    V5F --> BL
+    V5P --> BL
     BL --> BH
+    MT --> BH
     BH --> REV
-    REV -->|approve| SK
-    SK -.updates.-> BR
-    SK -.updates.-> DB
+    REV -->|approve consolidation| KC
 
-    D ==>|morning brief, alerts| S
+    %% Proactive push back to Shefali
+    D ==>|morning brief + client prep| S
+    D ==>|writing prompts from patterns| S
+    D ==>|cohort nudges| S
+    D ==>|pattern-emergence alerts| S
 
     classDef human fill:#50c878,stroke:#1e5631,color:#fff,stroke-width:2px
     classDef prob fill:#9b59b6,stroke:#4a2d5c,color:#fff,stroke-width:2px
     classDef det fill:#f1c40f,stroke:#7d6608,color:#000,stroke-width:2px
 ```
+
+### What changed vs generic COG
+
+| Addition | Why it matters for Shefali |
+|----------|---------------------------|
+| **Privacy gate (yellow hexagon)** | Coaching sessions are confidential. Deterministic ACL + anonymization before any pattern reaches public knowledge zones. |
+| **`coaching-debrief` skill** | Dedicated capture flow; routes raw to `03-professional/coaching` (🔒), anonymized pattern to `05-knowledge/patterns`. |
+| **`pattern-namer` skill** | First-class capture for named frames ("skill-relevance anxiety"). Her IP is in the naming. |
+| **`linkedin-drafter` skill** | Voice captures → long-form drafts in her voice. She publishes regularly. |
+| **`framework-evolve` skill** | HUMAN safeguards version over time with evidence links. |
+| **`workshop-retro` + metrics tracker** | Before/after numbers (hours saved, adoption) tracked deterministically. Evidence beats vanity. |
+| **4 dialogue modes** | Argue-other-side (debate partner), HUMAN-interrogator (framework lens), writing-partner (her voice), time-travel (past thinking). |
+| **Vault folders reshaped** | `writing/`, `coaching/` (private), `frameworks/`, `patterns/`, `manava/`, `human-field-guide/`, `trust-app/`, `cca-f-cohort/`. |
+| **Client + cohort context nodes** | External humans feed context that shapes capture and prep. |
+| **Proactive pushes tailored** | Client-prep briefs, writing prompts from coaching patterns, cohort nudges, pattern-emergence alerts. |
 
 ---
 
