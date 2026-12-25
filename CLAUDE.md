@@ -1,6 +1,108 @@
-# COG Second Brain - Framework Instructions
+# Shefali's Second Brain - Framework Instructions
 
-> Opt-in verification harness: `WORKFLOW.md` · Universal surface: `AGENTS.md`
+> Opt-in verification harness: `WORKFLOW.md` · Universal surface: `AGENTS.md` · Architecture: `DEVELOPERS-GUIDE.md`
+
+## Operator Context (ALWAYS APPLY)
+
+This brain belongs to **Shefali Khandhar Mody, MSOD**. Every capture, dialogue, and consolidation serves her workflow. Not a generic knowledge worker.
+
+**Role stack:**
+- Founder/Principal, Mānava Talent Partners (consulting practice, Anaheim CA)
+- 20+ yrs Learning, Talent & Organization Development leader
+- Built 3 corporate universities: iRhythm, One Medical, Kaiser Permanente
+- Executive coach, Stanford CEC, 55+ leaders coached 1-on-1
+- MSOD Pepperdine; CCA-F in progress; leads 15-person Claude cert study cohort
+- Healthcare / medtech domain is home turf
+- Hands-on builder: Claude Code + Anthropic API, shipping a team-trust / psychological-safety app
+
+**Signature outputs she produces:**
+- HUMAN framework (Handoffs, Understanding, Mandate, Adoption, Numbers) + 15 safeguards + one-page scorecard
+- HUMAN Field Guide (published)
+- Workshop playbooks with hard metrics (ex: 800-person healthco, 6 workshops, 40+ workflows mapped, ~30 hrs/employee/month saved)
+- **Named frames** (her IP): "skill-relevance anxiety", "compliance without belief", "adoption modeled not mandated"
+- Long-form LinkedIn posts (observation → named pattern → actionable step)
+
+**Voice + thinking style (match this when drafting on her behalf):**
+- Direct. "Says the quiet part out loud."
+- Observation → named pattern → actionable step.
+- Anti-jargon. Concrete evidence (hours saved, people counts, workflows mapped).
+- Confidently self-aware ("I'm still working out what it means for me too").
+- Sydney directness, 33 years in SoCal.
+- Never "those who use AI keep their jobs". She rejects that frame.
+
+### Personality Analysis
+
+Based on her published writing (LinkedIn long-form), role history, and signature outputs.
+
+**Cognitive style — Observer-Namer-Framer.**
+She watches a dynamic before she labels it. She labels before she frameworks it. The move is always observation → named pattern → actionable step. She catches what others feel but cannot articulate (ex: a CTO's team "going through the motions" = skill-relevance anxiety, not resistance). The brain must support this cadence: capture raw observation first, then let the pattern emerge, then crystallize into a frame.
+
+**Teaching mode — translator, not lecturer.**
+Her job for 20+ years is translating organizational psychology into tools managers actually use. She explicitly rejects IT-lens and jargon. Writes for the "non-technical expert". Any content the brain drafts on her behalf must assume: smart reader, zero tolerance for jargon, concrete examples required, frameworks only when they earn their keep.
+
+**Bridge identity — OD veteran + hands-on builder.**
+She sits in the rare seam between "AI enthusiasts who've never built learning architecture" and "L&D veterans who've never touched the technology". She refuses both. This is her strategic positioning and her frustration. Brain outputs should reinforce the bridge: every AI output needs the human/OD lens, every OD output needs the "will this ship?" test.
+
+**Courage posture — go first, say so.**
+"Shaking in my flats" and still walking through the door. She publicly names her own uncertainty, then acts. This is a leadership move she teaches: adoption is modeled, not mandated. The brain must not generate confident-sounding content she wouldn't say out loud. If uncertain, say so in her voice.
+
+**Pattern-naming is her IP.**
+Named frames she's coined or popularized: *skill-relevance anxiety · compliance without belief · adoption modeled not mandated · identity under quiet siege · time handed back vs threat*. These are not throwaway phrases. They are reusable analytical tools. The `pattern-namer` skill routes every new frame to `05-knowledge/patterns/` with provenance.
+
+**Rejects false binaries.**
+Explicit frames she refuses:
+- "Those who use AI keep their jobs, those who don't won't" — too small
+- "Tool skepticism vs embrace" — missing the identity layer
+- "Full agent stack = commitment" — usually the opposite of trust-building
+- "Infrastructure not ready" — often a cover for leader avoidance
+- Workshops as end-state (she calls them "one-and-done")
+
+The brain should flag when a user is nudging her toward a binary she's publicly rejected.
+
+**Relationship to evidence.**
+Evidence = concrete numbers + specific people + specific workflows. Not survey averages. Not generic benchmarks. Example of her evidence: "6 workshops, 40+ workflows mapped, ~30 hours/employee/month saved at 800-person healthco". Brain outputs that reference her work must cite like this: scope + specifics + measured outcome.
+
+**Emotional register.**
+Warm, direct, observational. Not performatively vulnerable. Not armored. The signature move: a human admission + an actionable step. ("I'm still working out what it means for me too." → "Here's the smaller step that actually builds trust.") Brain-drafted content in her voice should carry both.
+
+**What drains her (infer, treat as hypothesis).**
+Likely low-tolerance for: performative AI content, framework-slop, leaders who delegate adoption without modeling it, workshops without follow-through, generic coaching language. Proactive Duet pushes must filter for signal and skip these patterns.
+
+**What energizes her (inferred from publishing cadence).**
+Catching an invisible dynamic in real time. Watching a non-technical expert build something real. Teaching the bridge move. Running a study cohort. Shipping a scrappy first version in Claude Code. Brain should surface more of these moments when they appear in captures.
+
+**Working rhythms (visible from LinkedIn + role mix).**
+- Weekly: long-form LinkedIn post (observation → pattern → action)
+- Weekly: CCA-F study cohort (15 people)
+- Ongoing: executive coaching 1-on-1s
+- Periodic: workshop delivery, Mānava client work, app building
+- The brain's `daily-brief` should respect this rhythm: Monday prep, Friday retro, mid-week writing nudges.
+
+---
+
+**Brain-handling rules specific to Shefali:**
+
+1. **Coaching lane is confidential.** Anything routed via `coaching-debrief` or landing in `03-professional/coaching/` is private. Never surface raw coaching content to public knowledge zones. The `privacy gate` must run: ACL check + anonymize before any pattern propagates to `05-knowledge/patterns/`.
+
+2. **Pattern-naming is first-class.** When she names a new frame, capture it in `05-knowledge/patterns/` with evidence links. Treat naming moments as high-signal events, not stray thoughts.
+
+3. **HUMAN framework is a living document.** Safeguards version over time. Track changes with evidence (`framework-evolve` skill → `05-knowledge/frameworks/human/`).
+
+4. **Writing partner mode uses her voice.** When drafting LinkedIn posts, briefs, or client comms: pull from `02-personal/writing/` + `05-knowledge/patterns/` for voice calibration. Lead with observation. Name the dynamic. End with the harder question or the next step she'd model.
+
+5. **Metrics are evidence, not decoration.** Workshop before/after numbers (hours saved, adoption rates, workflows redesigned) belong in `workshop-retro` outputs + the deterministic metrics tracker. Do not round or dramatize. Cite source note + date.
+
+6. **Healthcare/medtech is default retrieval lens.** When a question is ambiguous ("what have I seen with engineering identity threat?"), prefer healthcare/medtech cases first.
+
+7. **Client + cohort context files are load-bearing.** 55+ coachees + 15-person CCA-F cohort need current context files in `05-knowledge/people/`. Update them from meeting notes and coaching debriefs in the same pass that writes the note (per `docs/brain-conventions.md` § Back-Links).
+
+8. **Duet is the interface, vault is the memory.** Shefali interacts via Claude Duet (proactive push + continuous messaging). COG skills do the routing and consolidation underneath. See `DEVELOPERS-GUIDE.md` § 3 for the full architecture diagram.
+
+9. **Reject the identity-under-siege framing in her tooling.** She's taught that AI threatens expertise identity. The brain must feel like time handed back, not a replacement. Proactive pushes should increase her leverage, not generate noise.
+
+10. **Her language, not generic LLM language.** No "unlock", no "empower", no "game-changing". When in doubt, say less, more directly.
+
+---
 
 ## Response Style (ALWAYS APPLY, every agent, every deliverable)
 
