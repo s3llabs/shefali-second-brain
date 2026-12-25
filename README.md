@@ -18,71 +18,93 @@ You now have **two things** to do each day. Everything else happens on its own.
 
 ---
 
+## Your Tools
+
+Three apps do the work. All installed by `setup.sh`.
+
+| Tool | What it is | What you use it for |
+|------|------------|---------------------|
+| 🟣 **Claude Duet** | A messaging app from Anthropic. Chat thread, always open on your phone + Mac. | Reading briefs. Asking questions. Getting pre-meeting reminders. |
+| 🎙️ **Wispr Flow** | A dictation tool. Press a hotkey, speak, it types for you. | Quick thoughts throughout the day. Evening voice dump. |
+| 🎙️ **FluidVoice** | A meeting transcription tool. Runs quietly during calls. | Meetings, coaching calls, workshops. Captured automatically. |
+
+**You never open a folder. You never touch a file.** The three tools above are the only things you interact with.
+
+---
+
 ## How You Use It
 
 ```mermaid
 flowchart TB
-    MORN([☀️ Morning<br/>A short brief is waiting.<br/>Three things worth knowing today.]):::human
-    ACK([You reply:<br/>yes · not today · change this]):::human
+    SHE([👤 Shefali<br/>on iPhone or Mac]):::human
 
-    DAY([💬 During your day<br/>You talk, meet, coach, write, think out loud.<br/>Nothing extra to do.]):::human
-    LISTEN[🤫 The brain listens quietly in the background.<br/>Nothing escapes. Nothing leaks.]:::bg
+    MORN[/🟣 Claude Duet<br/>sends you a brief<br/>“3 things worth knowing today”/]:::duet
+    ACK([👤 You reply in Duet:<br/>yes · not today · change this]):::human
 
-    ASK([❓ Need something?<br/>Ask Claude, in words.<br/>“Who is this?” · “Where was I?” ·<br/>“Help me write about yesterday.”]):::human
-    ANS[/💡 Claude answers from your own notes,<br/>not from a stranger's brain./]:::brain
+    DAY([👤 Your workday begins<br/>coaching · meetings · workshops · writing]):::human
 
-    PRE[/📞 Before a meeting<br/>A short brief appears.<br/>Who they are · what you last discussed ·<br/>what matters to them./]:::brain
+    FV[🎙️ FluidVoice<br/>captures your meetings<br/>in the background]:::mic
+    WF[🎙️ Wispr Flow<br/>captures your quick thoughts<br/>when you press the hotkey]:::mic
 
-    EVE([🌙 Evening<br/>Five minutes of voice.<br/>One observation from today./]):::human
+    PRE[/🟣 Claude Duet<br/>pops a pre-meeting brief<br/>10 min before any call/]:::duet
 
-    NIGHT[🛏️ Overnight<br/>The brain organises itself.<br/>Patterns surface. Notes connect.]:::bg
+    ASK([👤 Need something?<br/>Open Claude Duet.<br/>Type or speak.]):::human
+    ANS[/🟣 Claude Duet answers<br/>from YOUR own notes,<br/>not from the internet/]:::duet
 
-    TOM([☀️ Tomorrow<br/>Starts with a sharper brain,<br/>not an empty one.]):::human
+    EVE([👤 Evening ritual<br/>Press Wispr Flow hotkey.<br/>Speak for 5 minutes.]):::human
+    WF2[🎙️ Wispr Flow<br/>captures your evening dump]:::mic
 
+    NIGHT[🛏️ 2 AM — your Mac runs a quiet job.<br/>Yesterday's recordings → filed into the brain.<br/>Patterns surface. Notes connect.<br/>You never see this happen.]:::bg
+
+    TOM[/🟣 Tomorrow's brief is ready<br/>when you wake up/]:::duet
+
+    SHE --> MORN
     MORN --> ACK
     ACK --> DAY
-    DAY -.ambient.-> LISTEN
+    DAY -.ambient.-> FV
+    DAY -.when you hit hotkey.-> WF
+    DAY --> PRE
+    PRE --> DAY
     DAY --> ASK
     ASK --> ANS
     ANS --> DAY
-    DAY --> PRE
-    PRE --> DAY
     DAY --> EVE
-    EVE --> NIGHT
+    EVE --> WF2
+    WF2 --> NIGHT
     NIGHT --> TOM
-    TOM --> MORN
+    TOM --> SHE
 
     classDef human fill:#50c878,stroke:#1e5631,color:#fff,stroke-width:2px
-    classDef brain fill:#9b59b6,stroke:#4a2d5c,color:#fff,stroke-width:2px
+    classDef duet fill:#9b59b6,stroke:#4a2d5c,color:#fff,stroke-width:2px
+    classDef mic fill:#e74c3c,stroke:#8a2a3a,color:#fff,stroke-width:2px
     classDef bg fill:#f1c40f,stroke:#7d6608,color:#000,stroke-width:2px
 ```
 
-### The two things you do
+### The two things you do every day
 
-| When | What you do | How long |
-|------|-------------|----------|
-| ☀️ **Morning** | Read the brief. Reply once. | ~5 seconds |
-| 🌙 **Evening** | Speak for 5 minutes about your day. | 5 minutes |
+| When | What you do | Where | How long |
+|------|-------------|-------|----------|
+| ☀️ **Morning** | Read the brief. Reply once. | 🟣 Claude Duet | ~5 seconds |
+| 🌙 **Evening** | Press Wispr hotkey. Speak about your day. | 🎙️ Wispr Flow | 5 minutes |
 
-That's it. Everything else is optional or happens on its own.
+That's it.
 
-### What you can ask anytime
+### What you can ask Claude Duet, anytime
 
-- *"Who is this person?"* — Claude reminds you.
-- *"Where was I?"* — Claude brings back your last thought on it.
-- *"Help me write a post about yesterday."* — Claude drafts it in your voice.
-- *"Argue the other side."* — Claude challenges you, from your own notes.
-- *"What was I saying about X six months ago?"* — Claude time-travels.
+Just open the Duet thread. Type or speak:
 
-Just ask. In words.
+- *"Who is Priya again?"* — Duet reminds you.
+- *"Where was I on the Mānava proposal?"* — Duet brings back your last thought.
+- *"Help me write a LinkedIn post about yesterday's coaching session."* — Duet drafts it in your voice.
+- *"Argue the other side of my HUMAN framework."* — Duet challenges you from your own notes.
+- *"What was I saying about identity threat six months ago?"* — Duet time-travels.
 
-### What the brain never does
+### What stays private
 
-- 🔒 **Coaching sessions stay private.** Nothing from a coaching call ever becomes a public note.
-- 🔒 **Client work stays private.** Your Mānava client folders are yours alone.
-- 🤫 **No noise.** Three gentle nudges per day at most. No pings during meetings.
-- 🙂 **No lectures.** Claude is a companion, not a coach-of-you.
+🔒 **Coaching sessions** — never leave the private folder. Never a public note.
+🔒 **Mānava client work** — your client folders are yours alone.
+🤫 **Three gentle pushes per day at most.** No pings during meetings.
 
 ---
 
-*Built on [Claude Code](https://claude.ai/code) + [Claude Duet](https://claude.com/product/claude-duet). For the architecture behind the scenes, see [`DEVELOPERS-GUIDE.md`](DEVELOPERS-GUIDE.md).*
+*Built on [Claude Code](https://claude.ai/code) + [Claude Duet](https://claude.com/product/claude-duet) + [Wispr Flow](https://wisprflow.ai) + [FluidVoice](https://fluidvoice.com). Architecture in [`DEVELOPERS-GUIDE.md`](DEVELOPERS-GUIDE.md).*
