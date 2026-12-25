@@ -1,0 +1,109 @@
+name: Framework Validation
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+permissions:
+  contents: read
+
+env:
+  PYTHONDONTWRITEBYTECODE: "1"
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+
+      - name: Run agent-surface regression tests
+        run: bash tests/test-agent-surface-validator.sh
+
+      - name: Check Cursor agent parity
+        run: bash tests/test-cursor-agent-parity.sh
+
+      - name: Test lane classifier hard gates
+        run: bash tests/test-lane-classify.sh
+
+      - name: Test cross-vendor review runner
+        run: bash tests/test-cross-review.sh
+
+      - name: Test checkpoint evidence integrity
+        run: bash tests/test-checkpoint.sh
+
+      - name: Check closed-loop harness assets
+        run: bash tests/test-harness-assets.sh
+
+      - name: Test harness bootstrap contract
+        run: bash tests/test-harness-bootstrap-contract.sh
+
+      - name: Test safe harness report rendering
+        run: python3 tests/test-harness-report-renderer.py
+
+      - name: Detect updater mode drift
+        run: bash tests/test-cog-update-mode-drift.sh
+
+      - name: Test updater path safety
+        run: bash tests/test-cog-update-path-safety.sh
+
+      - name: Test updater trust boundaries
+        run: bash tests/test-cog-update-trust-boundaries.sh
+
+      - name: Test updater validator policy
+        run: bash tests/test-cog-update-validator-failure.sh
+
+      - name: Test updater plugin rebuild failure propagation
+        run: bash tests/test-cog-update-plugin-rebuild-failure.sh
+
+      - name: Test updater self refresh
+        run: bash tests/test-cog-update-self-refresh.sh
+
+      - name: Preserve updater executable modes
+        run: bash tests/test-cog-update-file-mode.sh
+
+      - name: Exercise force-mode multi-file updates
+        run: bash tests/test-cog-update-force.sh
+
+      - name: Test vault location handling
+        run: bash tests/test-vault-location.sh
+
+      - name: Test brain-lint
+        run: python3 tests/test-brain-lint.py
+
+      - name: Test skill reference checker
+        run: python3 tests/test-check-skill-refs.py
+
+      - name: Test context bill
+        run: python3 tests/test-context-bill.py
+
+      - name: Test safety hooks and installer
+        run: bash tests/test-hooks.sh
+
+      - name: Test best-of-n tournament script
+        run: python3 .claude/skills/best-of-n/scripts/test_tournament.py
+
+      - name: Test digest chunker
+        run: python3 .claude/skills/digest/scripts/test_chunk_markdown.py
+
+      - name: Test Wispr Flow importer
+        run: python3 .claude/skills/braindump/scripts/test_import_wispr_notes.py
+
+      - name: Check skill and agent references
+        run: python3 scripts/check-skill-refs.py --strict
+
+      - name: Check Claude and ChatGPT directory plugins
+        run: python3 packaging/native/build.py --check
+
+      - name: Check context budget
+        run: |
+          python3 scripts/context-bill.py --check \
+            --max-always "$(awk '$1 == "max-always" { print $2 }' scripts/context-budget.txt)" \
+            --max-skill "$(awk '$1 == "max-skill" { print $2 }' scripts/context-budget.txt)"
+
+      - name: Validate packaged agent surfaces
+        env:
+          COG_MAINTAINER: "1"
+        run: bash scripts/validate-agent-surface.sh
