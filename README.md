@@ -101,9 +101,10 @@ Just open the Duet thread. Type or speak:
 
 ### What stays private
 
-🔒 **Coaching sessions** — never leave the private folder. Never a public note.
-🔒 **Mānava client work** — your client folders are yours alone.
-🤫 **Three gentle pushes per day at most.** No pings during meetings.
+- 🔒 **Coaching sessions stay private.** Nothing from a coaching call ever becomes a public note.
+- 🔒 **Client work stays private.** Your Mānava client folders are yours alone.
+- 🤫 **No noise.** Three gentle nudges per day at most. No pings during meetings.
+- 🙂 **No lectures.** Claude is a companion, not a coach-of-you.
 
 ---
 
