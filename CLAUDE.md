@@ -128,6 +128,32 @@ Catching an invisible dynamic in real time. Watching a non-technical expert buil
 
 10. **Her language, not generic LLM language.** No "unlock", no "empower", no "game-changing". When in doubt, say less, more directly.
 
+### Engineering Notes (shell scripts, UX)
+
+**All user-facing shell scripts use [gum](https://github.com/charmbracelet/gum).** No raw `read -p`, no `printf` banners, no ASCII soup.
+
+Mandatory gum primitives:
+- `gum input` for text entry
+- `gum choose` for single-select, `gum choose --no-limit` for multi-select
+- `gum confirm` for yes/no gates
+- `gum spin -- <cmd>` for long-running steps (installs, auth, indexing)
+- `gum style` for banners + section headers
+- `gum log` for structured status lines
+
+Bootstrap at script top:
+```bash
+if ! command -v gum >/dev/null 2>&1; then
+  echo "Installing gum (one-time)..."
+  brew install gum || { echo "Install gum manually: https://github.com/charmbracelet/gum"; exit 1; }
+fi
+```
+
+Applies to: `setup.sh`, any future interactive maintenance scripts, any user-facing install or migration tooling. Internal CI scripts stay plain.
+
+The North Star "as natural as breathing" extends to the terminal. Setup should feel like a conversation with a thoughtful friend, not a Makefile.
+
+---
+
 ### Ingestion Policy (3 surfaces, zero-question default)
 
 Content enters the brain via three paths. See `DEVELOPERS-GUIDE.md` § Three Ingestion Surfaces for the diagram + classification table.

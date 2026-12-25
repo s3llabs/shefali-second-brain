@@ -80,6 +80,8 @@ This single command:
 
 No 12-step onboarding. No config.yaml to hand-edit. One command.
 
+**Built with [gum](https://github.com/charmbracelet/gum)** (charmbracelet). All prompts, spinners, confirms, and status output go through gum for a friendly tactile terminal experience — no raw `read -p`, no ASCII soup. Script bootstraps gum on first run if missing (`brew install gum` on macOS). See § Engineering Notes in `CLAUDE.md` for the full style contract.
+
 ### Interrupt Budget
 
 - **Target ≤ 3 Duet pushes per day** in a normal week.
