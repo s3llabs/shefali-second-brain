@@ -237,23 +237,23 @@ High-level view of the full system. Per-phase build diagrams are in § 6 (one di
 flowchart TB
     S([Shefali]):::human
 
-    subgraph INTERFACE["Interface Layer"]
+    subgraph INTERFACE[“Interface Layer”]
         D[/Claude Duet<br/>proactive push + messaging/]:::prob
     end
 
-    subgraph SKILLS["Skill Layer (probabilistic)"]
+    subgraph SKILLS[“Skill Layer (probabilistic)”]
         CAP[Capture skills<br/>braindump, coaching-debrief,<br/>pattern-namer, linkedin-drafter,<br/>workshop-retro, framework-evolve,<br/>engagement-intake, cohort-log,<br/>playbook-extract, assessment-interpret]:::prob
         DIAL[Dialogue modes<br/>argue, HUMAN-interrogator,<br/>writing-partner, time-travel,<br/>engagement-prep, context-restore,<br/>reminiscence]:::prob
         COG[Cognitive scaffolding<br/>pre-meeting-brief, routine-anchor,<br/>anti-isolation, profile-rich]:::prob
         SCHED[Scheduled skills<br/>daily-brief, weekly-checkin,<br/>harvest, knowledge-consolidation]:::prob
     end
 
-    subgraph RETRIEVE["Retrieval Layer"]
+    subgraph RETRIEVE[“Retrieval Layer”]
         GB[(gbrain<br/>semantic index)]:::prob
         HC{{healthcare / medtech lens}}:::det
     end
 
-    subgraph GOV["Governance (deterministic)"]
+    subgraph GOV[“Governance (deterministic)”]
         PG{{privacy gate<br/>ACL + anonymize}}:::det
         STAGE[(COGNITIVE-STAGE.md<br/>Stage 1/2/3/4)]:::det
         MT{{metrics tracker}}:::det
@@ -261,7 +261,7 @@ flowchart TB
         BH{{BRAIN-HEALTHCHECK}}:::det
     end
 
-    subgraph VAULT["Vault (markdown + git + iCloud)"]
+    subgraph VAULT[“Vault (markdown + git + iCloud)”]
         PUB[Public zones<br/>inbox, daily, writing, workshops,<br/>knowledge frameworks/patterns/<br/>people/case-library/research,<br/>projects: HUMAN-FG, trust-app,<br/>cca-f-cohort, manava/playbooks]:::det
         PRIV[🔒 Private zones<br/>coaching, assessments,<br/>manava/engagements,<br/>health, identity, family]:::det
     end
@@ -654,7 +654,7 @@ flowchart LR
     RT[(02-personal/routines<br/>daily, weekly, monthly)]:::det
     FAM[(02-personal/family<br/>Anjali, close kin)]:::det
 
-    CR[[context-restore<br/>"where was I?"]]:::prob
+    CR[[context-restore<br/>“where was I?”]]:::prob
     PB[[pre-meeting-brief<br/>who, how, last time, 3 cares]]:::prob
     RA[[routine-anchor<br/>enforce rhythm]]:::prob
     AI[[anti-isolation<br/>rhythm tracker]]:::prob

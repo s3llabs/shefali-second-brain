@@ -15,7 +15,7 @@ flowchart LR
     S([Shefali runs<br/>./setup.sh]):::human
     PROMPT{{One prompt:<br/>vault path?}}:::det
     INSTALL[[installs launchd job<br/>auths Duet<br/>indexes vault<br/>backfills transcripts<br/>seeds Stage 1]]:::prob
-    DONE([Done.<br/>"Two things for you:<br/>morning ack + evening dump"]):::human
+    DONE([Done.<br/>“Two things for you:<br/>morning ack + evening dump”]):::human
 
     S --> PROMPT
     PROMPT --> INSTALL
@@ -37,13 +37,13 @@ Time flows top → bottom. 🟢 Green = Shefali's intentional action. 🟣 Purpl
 ```mermaid
 flowchart TB
     T0[☀️ 07:00<br/>wake]:::time
-    MB[/Duet morning brief<br/>"3 things today:<br/>• meeting w/ Mānava client X at 10<br/>• CCA-F cohort at 3<br/>• pattern worth naming from yesterday"/]:::prob
+    MB[/Duet morning brief<br/>“3 things today:<br/>• meeting w/ Mānava client X at 10<br/>• CCA-F cohort at 3<br/>• pattern worth naming from yesterday”/]:::prob
     ACK([one-tap ack<br/>yes / redirect]):::human
 
     T1[09:00<br/>coaching call]:::time
     COACH([talks to coachee<br/>60 min]):::human
     WFA[(Wispr Flow +<br/>FluidVoice<br/>ambient capture)]:::det
-    PMB[/pre-meeting brief<br/>appears 10 min before<br/>"Sarah, 3 cares, last 2 sessions"/]:::prob
+    PMB[/pre-meeting brief<br/>appears 10 min before<br/>“Sarah, 3 cares, last 2 sessions”/]:::prob
 
     T2[11:30<br/>random thought]:::time
     HK([hotkey voice dictation<br/>20 sec]):::human
@@ -56,15 +56,15 @@ flowchart TB
     COHORT([teaches cohort<br/>captured ambient]):::human
 
     T5[16:30<br/>needs context]:::time
-    Q([asks Duet:<br/>"what did I promise Priya?"]):::human
-    CR[/context-restore<br/>"last Thu session, you said<br/>you'd send the manager scorecard"/]:::prob
+    Q([asks Duet:<br/>“what did I promise Priya?”]):::human
+    CR[/context-restore<br/>“last Thu session, you said<br/>you'd send the manager scorecard”/]:::prob
 
     T6[18:00<br/>writing time]:::time
-    W([asks Duet:<br/>"draft a LinkedIn post about<br/>yesterday's coaching session"]):::human
+    W([asks Duet:<br/>“draft a LinkedIn post about<br/>yesterday's coaching session”]):::human
     WRT[/writing-partner mode<br/>pulls anonymized pattern<br/>drafts in her voice/]:::prob
 
     T7[🌙 22:00<br/>end of day]:::time
-    DUMP([5-min voice braindump<br/>"today's observation,<br/>something I noticed"]):::human
+    DUMP([5-min voice braindump<br/>“today's observation,<br/>something I noticed”]):::human
 
     T8[02:00<br/>overnight]:::time
     CRON{{launchd cron<br/>transcript-ingest}}:::det
@@ -123,7 +123,7 @@ flowchart TB
 flowchart LR
     MON([Monday<br/>Duet pushes<br/>week-ahead brief]):::prob
     TUE_THU([Tue-Thu<br/>normal days +<br/>mid-week writing nudge]):::human
-    FRI([Friday<br/>weekly retro<br/>"here's what you built,<br/>named, helped with"]):::prob
+    FRI([Friday<br/>weekly retro<br/>“here's what you built,<br/>named, helped with”]):::prob
     SAT_SUN([Sat-Sun<br/>brain quiet<br/>except overnight cron]):::human
 
     MON --> TUE_THU --> FRI --> SAT_SUN
