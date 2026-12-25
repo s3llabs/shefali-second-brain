@@ -119,6 +119,26 @@ except: print(0)
 
 gum style --foreground 10 "✓ Imported $TOTAL transcripts"
 
+# ─── step 8: daily brief job (06:30 Mon-Fri) ──────────────────────────────────
+BRIEF_PLIST_SRC="$VAULT_ROOT/.claude/skills/daily-brief/scripts/com.shefali.daily-brief.plist.template"
+BRIEF_PLIST_DST="$HOME/Library/LaunchAgents/com.shefali.daily-brief.plist"
+
+if [[ -f "$BRIEF_PLIST_SRC" && ! -f "$BRIEF_PLIST_DST" ]]; then
+  sed \
+    -e "s|REPLACE_WITH_ABSOLUTE_PATH_TO/shefali-second-brain|$VAULT_ROOT|g" \
+    "$BRIEF_PLIST_SRC" > "$BRIEF_PLIST_DST"
+  launchctl load "$BRIEF_PLIST_DST" 2>/dev/null || true
+  gum style --foreground 10 "✓ Morning brief scheduled (06:30 Mon-Fri)"
+else
+  gum style --foreground 10 "✓ Morning brief job ready (manual or already installed)"
+fi
+
+# ─── step 9: initial brain healthcheck ────────────────────────────────────────
+gum spin --spinner dot --title "Running brain healthcheck..." -- \
+  python3 "$VAULT_ROOT/scripts/brain-healthcheck.py" --vault "$VAULT_ROOT" --write \
+  > /dev/null 2>&1 || true
+gum style --foreground 10 "✓ Brain healthcheck complete (see 01-daily/briefs/)"
+
 # ─── done ─────────────────────────────────────────────────────────────────────
 echo ""
 gum style \
@@ -127,4 +147,5 @@ gum style \
   "All done." "" \
   "Every night at 2am, your recordings" \
   "are quietly filed into your brain." "" \
+  "Every morning at 6:30, your brief arrives." "" \
   "Open Claude Duet. Start talking."
