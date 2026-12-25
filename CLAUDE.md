@@ -102,6 +102,103 @@ Catching an invisible dynamic in real time. Watching a non-technical expert buil
 
 10. **Her language, not generic LLM language.** No "unlock", no "empower", no "game-changing". When in doubt, say less, more directly.
 
+### Full Bio (Reference)
+
+Source: LinkedIn profile fetched 2026-12-25 via authenticated Playwright session. Reference only; operational rules live above.
+
+**Identity**
+- Name: Shefali Khandhar Mody, MSOD
+- Pronouns: She/Her
+- Location: Anaheim / Orange County, California, United States (hybrid)
+- Origin: Sydney, Australia. Moved to Southern California 33 years ago.
+- Family: Daughter Anjali Mody (underwriter, Gen Re, Los Angeles)
+- LinkedIn: `/in/shefalikhandharmody/` · 3,344 followers · 500+ connections
+- Headline: "Learning, Talent & Organization Development Leader | AI Enablement in Production | Built 3 Corporate Universities | Executive Coach | CCA-F in Progress"
+
+**Education**
+- **Pepperdine University** — M.S. Organizational Development (MSOD), 2012–2014. MSOD Alumni Network. Thesis: *Successful Attributes of Bicultural Leaders*, producing a model for global M&A and virtual cross-cultural team building. Co-Chair of 2015 Biannual MSOD Alumni Conference, raised $65,000.
+- **University of Technology Sydney (Australia)** — B.App.Sc. Land Economics, 1992–1995. Design Challenge Team, Debate Team.
+- **University of Technology Sydney (Australia)** — B.Sc. Economics.
+
+**Licenses & Certifications**
+- Executive Coaching Certificate — **Stanford University**, Jul 2022
+- Instructional Design — **UC Irvine**, Jan 2022
+- DDI Coaching Certificate — **DDI (Development Dimensions International)**, Oct 2021
+- DDI Facilitator Certification Process Workshop — **DDI**, Dec 2021
+- OKR Expert (Certified Coach: OKRs, alignment, measurement) — May 2020
+- MBTI Certified Trainer — **The Myers-Briggs Company**, Aug 2018
+- DISC — **DISCcert Inc.**
+- Change Management for Projects — LinkedIn Learning, Nov 2022
+- Managing Organizational Change for Managers — LinkedIn Learning, Oct 2022
+- Building High-Performance Teams — LinkedIn Learning, Oct 2022
+- **CCA-F (Claude Certified Architect – Foundations)** — in progress; leads 15-person study cohort
+- **0to100Xengineer** GenAI program — completed / in progress
+
+**Experience (reverse chronological)**
+
+1. **Founder & Principal — Mānava Talent Partners** · Full-time · Mar 2024 – Present · Orange County CA · Hybrid.
+   AI transformation + workforce enablement for mid-market orgs. Focus: GenAI enablement for scaling healthcare / medtech. Custom Claude tooling. Workforce transformation strategy. Fractional engagements.
+   *Signature engagement:* 8-month AI workforce transformation, 800-employee healthcare startup; 6 cross-functional workshops; 40+ workflows mapped; ~30 hours/month saved per employee; custom AI workflows on Make platform with IT.
+
+2. **Senior Manager Talent Development (Director-level global scope) — iRhythm Technologies** · Full-time · Sep 2021 – Jan 2024 · United States.
+   Hypergrowth: 800 → 2,000 employees across USA, EMEA, Asia.
+   - Co-led **iLEADu corporate university** from scratch with 7 tiered leadership programs.
+   - Annual Global Leadership Forum for 100+ executives, $1.5M budget, 90% satisfaction.
+   - Scaled executive coaching for 100+ high-potential leaders.
+   - Manager scorecard → +25% YoY talent ratings company-wide.
+   - Succession planning two seats deep for every Director+.
+   - Career frameworks: key-role retention 60% → 87%, saving $1.2M/yr.
+   - Led global Workday implementation across 3 countries, 2,000 employees.
+   - Bi-annual engagement surveys, 2,000+ employees, systematic action planning.
+   - +45% leadership effectiveness; +20% employee well-being.
+
+3. **Head of Learning and Development (Principal) — One Medical** · Full-time · Jan 2021 – Sep 2021 · Anaheim CA.
+   Scaled 1,200 → 2,500 employees ahead of Iora Health merger and Amazon acquisition. Built **LEAD@OM** corporate university from concept. Directed team of 5 L&D professionals creating 5 distinct leadership programs. Led HR integration during Iora Health acquisition for combined 2,100-person workforce.
+
+4. **Sr. Leadership Development Consultant (V) — Kaiser Permanente** · Full-time · Jan 2018 – Jan 2021 · Southern California.
+   - Built **Kaiser Permanente Leadership University** from scratch: 9 programs for clinical + corporate leaders.
+   - Designed **Catalyst**, physician leadership program: 97 physician chiefs graduated over 3 years.
+   - Mid-level manager retention 60% → 87%, reducing talent-acquisition costs by $5M in Southern California.
+   - Co-created programs with Labor Management Partnership.
+   - Led compensation releveling across 5 functions.
+   - Reduced labor-union negotiation time by 50% via compensation fairness alignment.
+
+5. **Director | Organizational Development | Principal Management Consultant — Independent** · Full-time · Mar 2014 – Feb 2017 · Anaheim Hills CA.
+   OD work for Fortune 500 clients incl. **Nike** and **Taco Bell**. $3M cost savings; 40% operational efficiency gains. Favorite project: redesigned franchisee onboarding for 23 Taco Bell owners with dual-modality learning model; NPS 62 → 84.
+
+6. **Director, Talent Strategic Research & People Operations — First Team Real Estate** · Dec 2008 – Dec 2014 · Irvine CA.
+   Built performance framework linking individual goals to business objectives: +40% sales effectiveness, +$425K annual revenue. Onboarding strategy for 260 new employees/year ramped to productivity in two weeks.
+
+7. **Branch Manager / Sales Enablement Coach / Sr. HRBP — Berkshire Hathaway HomeServices** · Full-time · 2002 – 2008 · Orange County CA.
+   Strategic oversight of leadership development, community relations, staffing for branch offices. 8 direct reports. Managed external trainer pool + LMS vendor contracts. Employee relations. Sales-agent contract review for legal compliance.
+
+**Services offered (via Mānava)**
+- Executive Coaching
+- Leadership Development
+- Change Management
+- Management Consulting
+- Educational Consulting
+- Negotiation
+- SaaS Development (new offering tied to her hands-on building)
+
+**Published outputs**
+- **HUMAN Field Guide** — 15 safeguards framework (Handoffs · Understanding · Mandate · Adoption · Numbers) with questions + one-page scorecard. Free PDF distribution via LinkedIn comment trigger.
+- **"105 Questions"** — leader 1:1 question library (distributed via DM).
+- **Beginner's guide to Tensor.art** — AI image generation primer.
+- **Named frames** (coined / popularized): *skill-relevance anxiety · compliance without belief · adoption modeled not mandated · identity under quiet siege · time handed back vs threat · invisible not irrelevant.*
+- Regular long-form LinkedIn essays (publishing cadence: weekly-ish).
+
+**Current builds + programs**
+- Team-trust / psychological-safety app (Claude Code, VS Code, Node.js, Supabase, GitHub, Vercel). Puts leader in coach role across the full year, not just workshop days.
+- CCA-F study cohort (15 people).
+- 0to100Xengineer GenAI program (ComfyUI, Tensor.art, Stable Diffusion, ComfyUI nodes, Make platform).
+
+**Lifetime metrics (publicly stated)**
+- 3 corporate universities built from scratch (iRhythm, One Medical, Kaiser Permanente)
+- 55+ executives coached 1-on-1
+- ~2,000+ employees supported through global talent infrastructure
+- 20+ years in L&D / Talent / OD
+
 ---
 
 ## Response Style (ALWAYS APPLY, every agent, every deliverable)
