@@ -128,6 +128,14 @@ flowchart TB
     TT[[time-travel<br/>past thinking]]:::prob
     EP[[engagement-prep<br/>pre-client brief]]:::prob
 
+    %% Cognitive scaffolding skills (silent, stage-calibrated)
+    CR[[context-restore<br/>where was I?]]:::prob
+    PMB[[pre-meeting-brief<br/>who + how + last + 3 cares]]:::prob
+    RA[[routine-anchor<br/>enforce rhythm]]:::prob
+    ISO[[anti-isolation<br/>contact rhythm nudges]]:::prob
+    REM[[reminiscence<br/>surface identity anchors]]:::prob
+    PRS[[profile-rich<br/>photo + pronunciation +<br/>relationship + last 3]]:::prob
+
     %% Retrieval + lens
     GB[(gbrain<br/>semantic index)]:::prob
     HC{{healthcare / medtech<br/>default lens filter}}:::det
@@ -135,10 +143,17 @@ flowchart TB
     %% Privacy gate - DETERMINISTIC
     PG{{privacy gate<br/>ACL + anonymize}}:::det
 
-    %% Vault - Shefali-shaped (expanded from bio)
+    %% Stage governance (deterministic, drives cognitive skill depth)
+    STAGE[(COGNITIVE-STAGE.md<br/>Stage 1/2/3/4)]:::det
+
+    %% Vault - Shefali-shaped (expanded from bio + cognitive layer)
     V0[(00-inbox)]:::det
     V1[(01-daily<br/>briefs + journal)]:::det
-    V2W[(02-personal/writing<br/>LinkedIn drafts)]:::det
+    V2W[(02-personal/writing<br/>LinkedIn drafts +<br/>voice continuity)]:::det
+    V2ID[(02-personal/identity<br/>story, photos, voice,<br/>named frames, people loved)]:::det
+    V2HL[(02-personal/health<br/>🔒 strict private<br/>meds, appts, stage)]:::det
+    V2RT[(02-personal/routines<br/>daily / weekly / monthly)]:::det
+    V2FAM[(02-personal/family<br/>Anjali + close kin)]:::det
     V3W[(03-professional/workshops)]:::det
     V3C[(03-professional/coaching<br/>🔒 PRIVATE)]:::det
     V3A[(03-professional/assessments<br/>🔒 MBTI / DISC / OKR)]:::det
@@ -214,6 +229,8 @@ flowchart TB
     DM --> WRT
     DM --> TT
     DM --> EP
+    DM --> CR
+    DM --> REM
     ARG --> GB
     FRM --> V5F
     WRT --> GB
@@ -223,14 +240,46 @@ flowchart TB
     EP --> V5CL
     EP --> V5PE
 
+    %% Cognitive scaffolding flows (silent)
+    CR --> V5PE
+    CR --> V2RT
+    CR --> V1
+    PMB --> V5PE
+    PMB --> PRS
+    PRS --> V5PE
+    RA --> V2RT
+    RA --> D
+    ISO --> V2FAM
+    ISO --> V5PE
+    ISO --> D
+    REM --> V2ID
+    REM --> D
+
+    %% Stage governs cognitive skill depth
+    STAGE -.calibrates.-> CR
+    STAGE -.calibrates.-> PMB
+    STAGE -.calibrates.-> RA
+    STAGE -.calibrates.-> ISO
+    STAGE -.calibrates.-> REM
+    V2HL -.informs stage transitions.-> STAGE
+
+    %% Voice continuity (silent longitudinal signal)
+    V2W -.voice drift signal.-> STAGE
+
     %% Healthcare lens applied on ambiguous retrievals
     GB --> HC
     HC -->|filtered retrieval| D
 
-    %% Index
+    %% Pre-meeting brief auto-triggers before known-contact meetings
+    D -.scheduled before meeting.-> PMB
+
+    %% Index (note: V2HL and V3C/V3A/V4M are 🔒 — excluded from public retrieval)
     GB -.indexes.-> V0
     GB -.indexes.-> V1
     GB -.indexes.-> V2W
+    GB -.indexes.-> V2ID
+    GB -.indexes.-> V2RT
+    GB -.indexes.-> V2FAM
     GB -.indexes.-> V3W
     GB -.indexes.-> V3C
     GB -.indexes.-> V3A
@@ -258,6 +307,10 @@ flowchart TB
     V0 --> GIT
     V1 --> GIT
     V2W --> GIT
+    V2ID --> GIT
+    V2HL --> GIT
+    V2RT --> GIT
+    V2FAM --> GIT
     V3W --> GIT
     V3C --> GIT
     V3A --> GIT
@@ -290,13 +343,17 @@ flowchart TB
     D ==>|pattern-emergence alerts| S
     D ==>|engagement checkpoint Mānava| S
     D ==>|case-library gap alerts| S
+    D ==>|pre-meeting person briefs| S
+    D ==>|routine anchor nudges| S
+    D ==>|anti-isolation prompts| S
+    D ==>|reminiscence moments| S
 
     classDef human fill:#50c878,stroke:#1e5631,color:#fff,stroke-width:2px
     classDef prob fill:#9b59b6,stroke:#4a2d5c,color:#fff,stroke-width:2px
     classDef det fill:#f1c40f,stroke:#7d6608,color:#000,stroke-width:2px
 ```
 
-### What changed vs generic COG (v2, bio-informed)
+### What changed vs generic COG (v3, bio + cognitive layer)
 
 | Addition | Why it matters for Shefali |
 |----------|---------------------------|
@@ -316,7 +373,12 @@ flowchart TB
 | **Make platform node** | AI automation workflows she builds for Mānava clients live in Make (not in-brain). Vault captures spec + metrics; Make holds the runtime. |
 | **5 dialogue modes** | Argue-other-side, HUMAN-interrogator, writing-partner (now case-cites), time-travel, **engagement-prep** (new: pre-client brief from engagement + patterns + cases). |
 | **Vault folders reshaped** | `writing/`, `coaching/` (🔒), `assessments/` (🔒), `workshops/`, `manava/` (🔒) + `manava/playbooks/`, `human-field-guide/`, `trust-app/`, `cca-f-cohort/`, `frameworks/`, `patterns/`, `people/`, `case-library/`, `research/`. |
-| **Proactive pushes expanded** | Morning client-prep, writing prompts from patterns, CCA-F cohort nudges, pattern-emergence alerts, **Mānava engagement checkpoint** (new, mid-engagement), **case-library gap alerts** (new: "you referenced iRhythm 3× but no case note yet"). |
+| **Cognitive scaffolding skills** | 6 silent skills: `context-restore` ("where was I?"), `pre-meeting-brief` (10-min-before person briefing), `routine-anchor` (rhythm enforcement), `anti-isolation` (contact rhythm nudges), `reminiscence` (identity anchors), `profile-rich` (photo + pronunciation + relationship + last 3). |
+| **Cognitive vault zones** | `02-personal/identity/` (reminiscence source), `02-personal/health/` (🔒 strict), `02-personal/routines/` (daily/weekly/monthly), `02-personal/family/` (Anjali + kin, anti-isolation anchor). |
+| **Stage governance (deterministic)** | `COGNITIVE-STAGE.md` (Stage 1/2/3/4) calibrates every cognitive skill's depth. Stage transitions deliberate, never automatic. |
+| **Voice continuity tracking** | `02-personal/writing/` doubles as longitudinal cognitive signal (silent). Informs stage transitions, never surfaced to Shefali. |
+| **Proactive pushes expanded** | Morning client-prep, writing prompts, CCA-F cohort nudges, pattern-emergence alerts, Mānava engagement checkpoint, case-library gap alerts, **pre-meeting person briefs** (silent, 10 min before any known contact), **routine anchor nudges**, **anti-isolation prompts**, **reminiscence moments**. |
+| **Silence as design** | The cognitive layer is invisible. Brain never names the accommodation, never flags reasoning, never patronizes. Shefali's experience: a sharp brain with great memory. See `CLAUDE.md` § Cognitive Accommodation. |
 
 ### Mānava Engagement Lifecycle (sub-diagram)
 
