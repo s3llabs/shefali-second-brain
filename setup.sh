@@ -119,6 +119,24 @@ except: print(0)
 
 gum style --foreground 10 "✓ Imported $TOTAL transcripts"
 
+# ─── step 7b: import all existing Claude session history ──────────────────────
+HISTORY_IMPORT="$VAULT_ROOT/scripts/claude-history-import.py"
+gum style --foreground 212 "Importing your existing Claude conversation history..."
+gum spin --spinner dot --title "Scanning Claude sessions across all projects..." -- \
+  python3 "$HISTORY_IMPORT" --vault "$VAULT_ROOT" \
+  > "$LOG_DIR/setup-claude-history.json" 2>&1 || true
+
+IMPORTED=$(python3 -c "
+import json
+try:
+  with open('$LOG_DIR/setup-claude-history.json') as f:
+    d = json.load(f)
+  print(d.get('imported', 0))
+except: print(0)
+" 2>/dev/null)
+
+gum style --foreground 10 "✓ Imported $IMPORTED Claude conversations into your vault"
+
 # ─── step 8: daily brief job (06:30 Mon-Fri) ──────────────────────────────────
 BRIEF_PLIST_SRC="$VAULT_ROOT/.claude/skills/daily-brief/scripts/com.shefali.daily-brief.plist.template"
 BRIEF_PLIST_DST="$HOME/Library/LaunchAgents/com.shefali.daily-brief.plist"
@@ -145,7 +163,8 @@ gum style \
   --foreground 212 --border-foreground 212 --border rounded \
   --align center --width 60 --margin "1 2" --padding "1 4" \
   "All done." "" \
-  "Every night at 2am, your recordings" \
-  "are quietly filed into your brain." "" \
+  "Your Claude conversation history is in the vault." \
+  "Your last 90 days of recordings are filed." "" \
+  "Every night at 2am, new recordings are added." \
   "Every morning at 6:30, your brief arrives." "" \
   "Open Claude Duet. Start talking."
