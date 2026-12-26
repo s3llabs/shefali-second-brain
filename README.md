@@ -4,15 +4,50 @@ Your thinking companion. Holds your memory. Speaks your language.
 
 ---
 
+## Before You Start — the one thing you must understand
+
+This brain runs on **Claude Code** — not the regular Claude chat you may already use.
+
+| App | What it is | Does the brain work here? |
+|-----|-----------|--------------------------|
+| **Claude.ai** (browser or desktop) | Regular Claude chat | ❌ No. Can't read your vault or run scripts. |
+| **Claude Code** (desktop app) | Claude with access to your Mac's files | ✅ Yes. This is the one. |
+
+Install Claude Code from [claude.ai/code](https://claude.ai/code). It looks similar to the regular Claude app but it can read and write files on your Mac, which is how the brain works.
+
+**What powers everything — CLAUDE.md**
+
+Inside this folder there is a file called `CLAUDE.md`. It is the brain's brain. It tells Claude:
+
+- Who you are (your full background, voice, role, working style)
+- How to route what you say (coaching notes → private; LinkedIn draft → writing folder; etc.)
+- To search your vault before answering any question about your work
+- To log every conversation silently, so you never lose context between sessions
+- How to handle everything privately and without asking you questions
+
+**None of this works unless CLAUDE.md is loaded.** CLAUDE.md loads automatically when you open Claude Code with this folder set as the project. That is the only setup step that matters.
+
+**All your second brain conversations must happen inside this project.** A new chat outside this project is just regular Claude — it knows nothing about your vault, your notes, or you.
+
+---
+
 ## Set Up (one command, 5 minutes)
 
-Open **Terminal**. Paste:
+**Step 1 — Run the installer.** Open **Terminal**. Paste:
 
-```
-./setup.sh
+```bash
+cd ~/shefali-second-brain && ./setup.sh
 ```
 
-Press **Enter**. Approve the one sign-in window that opens. Done.
+This installs the nightly recording import (runs at 2am), the morning brief (runs at 6:30am Mon–Fri), and imports your last 90 days of recordings.
+
+**Step 2 — Open Claude Code and add this folder as your project.**
+
+1. Open Claude Code (desktop app)
+2. Click **New Project** → **Open Folder** → select `shefali-second-brain`
+3. That's it. The brain is live. Every chat you start inside this project has the full brain loaded.
+
+**Step 3 — Pin the project.** Keep it at the top. Every second brain conversation starts here, not in a new chat.
 
 You now have **two things** to do each day. Everything else happens on its own.
 
@@ -108,4 +143,6 @@ Just open the Duet thread. Type or speak:
 
 ---
 
-*Built on [Claude Code](https://claude.ai/code) + [Claude Duet](https://claude.com/product/claude-duet) + [Wispr Flow](https://wisprflow.ai) + [FluidVoice](https://fluidvoice.com). Architecture in [`DEVELOPERS-GUIDE.md`](DEVELOPERS-GUIDE.md).*
+*Built on [Claude Code](https://claude.ai/code) + [Wispr Flow](https://wisprflow.ai) + [FluidVoice](https://fluidvoice.com). Architecture in [`DEVELOPERS-GUIDE.md`](DEVELOPERS-GUIDE.md).*
+
+> **Reminder:** All conversations with your brain happen inside the `shefali-second-brain` project in Claude Code. Never in a new chat. Never in the regular Claude app. Always here.
