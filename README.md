@@ -73,7 +73,7 @@ Three apps do the work. All installed by `setup.sh`.
 flowchart TB
     SHE([👤 Shefali<br/>on iPhone or Mac]):::human
 
-    MORN[/🟣 Claude Duet<br/>sends you a brief<br/>“3 things worth knowing today”/]:::duet
+    MORN[/🟣 Claude Duet<br/>sends you a brief<br/>”3 things worth knowing today”/]:::duet
     ACK([👤 You reply in Duet:<br/>yes · not today · change this]):::human
 
     DAY([👤 Your workday begins<br/>coaching · meetings · workshops · writing]):::human
@@ -86,10 +86,14 @@ flowchart TB
     ASK([👤 Need something?<br/>Open Claude Duet.<br/>Type or speak.]):::human
     ANS[/🟣 Claude Duet answers<br/>from YOUR own notes,<br/>not from the internet/]:::duet
 
+    OTHER([👤 Working in another<br/>Claude project<br/>e.g. Yaadein, Mānava]):::human
+    BPULL[/🧠 type “brain: topic”<br/>vault context loads<br/>into that chat/]:::duet
+    BPUSH[🧠 type “save to brain: ...”<br/>files to vault instantly<br/>no waiting/]:::bg
+
     EVE([👤 Evening ritual<br/>Press Wispr Flow hotkey.<br/>Speak for 5 minutes.]):::human
     WF2[🎙️ Wispr Flow<br/>captures your evening dump]:::mic
 
-    NIGHT[🛏️ 2 AM — your Mac runs a quiet job.<br/>Yesterday's recordings → filed into the brain.<br/>Patterns surface. Notes connect.<br/>You never see this happen.]:::bg
+    NIGHT[🛏️ 2 AM — your Mac runs a quiet job.<br/>Wispr dictations + FluidVoice meetings + Claude chats → filed into the brain.<br/>Patterns surface. Notes connect.<br/>You never see this happen.]:::bg
 
     TOM[/🟣 Tomorrow's brief is ready<br/>when you wake up/]:::duet
 
@@ -103,6 +107,11 @@ flowchart TB
     DAY --> ASK
     ASK --> ANS
     ANS --> DAY
+    DAY -.in another project.-> OTHER
+    OTHER --> BPULL
+    BPULL --> OTHER
+    OTHER --> BPUSH
+    BPUSH --> NIGHT
     DAY --> EVE
     EVE --> WF2
     WF2 --> NIGHT
@@ -124,15 +133,42 @@ flowchart TB
 
 That's it.
 
-### What you can ask Claude Duet, anytime
+### Ways to use the second brain
 
-Just open the Duet thread. Type or speak:
+**1. Morning brief — 5 seconds.**
+Your brief arrives in Claude Duet at 6:30 AM Mon–Fri. Read it. Reply once (yes / not today / change this). Done.
 
-- *"Who is Priya again?"* — Duet reminds you.
-- *"Where was I on the Mānava proposal?"* — Duet brings back your last thought.
-- *"Help me write a LinkedIn post about yesterday's coaching session."* — Duet drafts it in your voice.
-- *"Argue the other side of my HUMAN framework."* — Duet challenges you from your own notes.
-- *"What was I saying about identity threat six months ago?"* — Duet time-travels.
+**2. Evening voice dump — 5 minutes.**
+Press the Wispr Flow hotkey. Speak about your day. Everything you say gets filed into the vault tonight at 2 AM — no action needed.
+
+**3. Ask anything from your Duet project.**
+Open the second brain project in Claude Code. Type or speak:
+
+- *"Who is Priya again?"* — pulls her profile.
+- *"Where was I on the Mānava proposal?"* — surfaces your last thought on it.
+- *"Help me write a LinkedIn post about yesterday's coaching session."* — drafts in your voice.
+- *"Argue the other side of my HUMAN framework."* — challenges you from your own notes.
+- *"What was I saying about identity threat six months ago?"* — time-travels through your vault.
+
+**4. Work in another Claude project, with your brain.**
+You are in the Yaadein project. You remember your second brain has notes on the Yaad framework. Without leaving Yaadein:
+
+- Type `brain: Yaad framework` → vault context loads into this chat.
+- Think, work, refine with the full context of your Yaadein project already in the conversation.
+- Type `save to brain: [your updated thinking]` → files to the vault immediately. No waiting for 2 AM.
+
+This works in any Claude Code project — Yaadein, Mānava, trust-app, anything.
+
+**5. Passive capture — nothing to do.**
+Every day at 2 AM, your Mac automatically files:
+- All Wispr Flow dictations from the day → filed by topic
+- All FluidVoice meeting recordings → filed as meeting notes
+- All Claude Duet conversations → filed by what was discussed
+
+You can also trigger this yourself anytime — open Terminal, run:
+```bash
+python3 ~/shefali-second-brain/.claude/skills/transcript-ingest/scripts/ingest.py --vault ~/shefali-second-brain
+```
 
 ### What stays private
 
