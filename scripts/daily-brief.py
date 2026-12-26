@@ -36,29 +36,82 @@ def run_search(vault, query, folder=None, top=5):
     return []
 
 
+def _parse_frontmatter_brief(text):
+    fm = {}
+    if not text.startswith("---"):
+        return fm, text
+    end = text.find("\n---", 3)
+    if end == -1:
+        return fm, text
+    block = text[3:end].strip()
+    body = text[end + 4:].lstrip("\n")
+    for line in block.splitlines():
+        m = re.match(r"^(\w[\w_-]*):\s*(.+)$", line)
+        if m:
+            fm[m.group(1)] = m.group(2).strip().strip('"')
+    return fm, body
+
+
+def _extract_title_brief(fm, body, fname):
+    if "title" in fm:
+        return fm["title"]
+    m = re.search(r"^#\s+(.+)$", body, re.MULTILINE)
+    if m:
+        return m.group(1).strip()
+    # use first non-empty, non-frontmatter line
+    for line in body.splitlines():
+        line = line.strip()
+        if line and not line.startswith("#") and len(line) > 15:
+            return line[:80]
+    return os.path.splitext(fname)[0].replace("-", " ")
+
+
 def recent_files(vault, days=1, folders=None):
-    """Return files modified within the last N days."""
+    """Return files captured within the last N days (uses source_timestamp when available)."""
     cutoff = datetime.datetime.now() - datetime.timedelta(days=days)
+    seen_source_ids = set()
+    source_id_re = re.compile(r"^source_id:\s*(.+)$", re.MULTILINE)
     found = []
     for root, dirs, files in os.walk(vault):
         rel_root = os.path.relpath(root, vault)
         dirs[:] = [d for d in dirs if d not in SKIP_DIRS and not d.startswith(".")]
         if folders and not any(rel_root.startswith(f) for f in folders):
             continue
-        for fname in files:
+        for fname in sorted(files, key=lambda f: (len(f), f)):
             if not fname.endswith(".md"):
                 continue
             path = os.path.join(root, fname)
             try:
-                mtime = datetime.datetime.fromtimestamp(os.path.getmtime(path))
-                if mtime >= cutoff:
+                with open(path, encoding="utf-8", errors="ignore") as f:
+                    raw = f.read(2000)
+                sid_m = source_id_re.search(raw[:300])
+                if sid_m:
+                    sid = sid_m.group(1).strip()
+                    if sid in seen_source_ids:
+                        continue
+                    seen_source_ids.add(sid)
+                fm, body = _parse_frontmatter_brief(raw)
+                # prefer source_timestamp over mtime
+                ts_str = fm.get("source_timestamp", "")
+                if ts_str:
+                    try:
+                        ts = datetime.datetime.fromisoformat(ts_str.replace("Z", "+00:00"))
+                        ts = ts.replace(tzinfo=None)  # strip tz for comparison
+                    except ValueError:
+                        ts = datetime.datetime.fromtimestamp(os.path.getmtime(path))
+                else:
+                    ts = datetime.datetime.fromtimestamp(os.path.getmtime(path))
+                if ts >= cutoff and fm.get("source") == "transcript-ingest":
+                    title = _extract_title_brief(fm, body, fname)
                     found.append({
                         "path": os.path.relpath(path, vault),
-                        "mtime": mtime.strftime("%Y-%m-%d %H:%M"),
+                        "ts": ts,
+                        "display_date": ts.strftime("%b %-d"),
+                        "title": title,
                     })
             except OSError:
                 pass
-    found.sort(key=lambda x: x["mtime"], reverse=True)
+    found.sort(key=lambda x: x["ts"], reverse=True)
     return found
 
 
@@ -96,11 +149,11 @@ def load_routine(vault):
 
 
 def find_open_threads(vault):
-    """Find notes with markers indicating open work."""
+    """Find non-triage notes with open work markers."""
     open_threads = []
     patterns = [r"\bTODO\b", r"\bOPEN\b", r"\bfollow.?up\b", r"\bnext step\b", r"\bpending\b"]
     combined = "|".join(patterns)
-    for folder in ["04-projects", "03-professional", "00-inbox"]:
+    for folder in ["04-projects", "03-professional"]:
         folder_path = os.path.join(vault, folder)
         if not os.path.isdir(folder_path):
             continue
@@ -110,13 +163,16 @@ def find_open_threads(vault):
                 if not fname.endswith(".md"):
                     continue
                 path = os.path.join(root, fname)
+                rel = os.path.relpath(path, vault)
+                if "transcripts-to-triage" in rel:
+                    continue
                 try:
                     with open(path, encoding="utf-8", errors="ignore") as f:
                         content = f.read(3000)
                     if re.search(combined, content, re.IGNORECASE):
-                        rel = os.path.relpath(path, vault)
-                        m = re.search(r"^#\s+(.+)$", content, re.MULTILINE)
-                        title = m.group(1) if m else fname.replace(".md", "")
+                        fm, body = _parse_frontmatter_brief(content)
+                        m = re.search(r"^#\s+(.+)$", body, re.MULTILINE)
+                        title = m.group(1).strip() if m else _extract_title_brief(fm, body, fname)
                         open_threads.append({"path": rel, "title": title})
                 except OSError:
                     pass
@@ -133,19 +189,21 @@ def build_brief(vault, brief_date):
     sections.append(f"# Morning Brief — {today_str}")
     sections.append("")
 
-    # ── yesterday's captures ────────────────────────────────────────────────
-    yesterday_files = recent_files(vault, days=1, folders=[
-        "00-inbox/transcripts-to-triage",
-        "01-daily/journal",
-        "02-personal/writing",
-        "03-professional",
-        "04-projects",
-    ])
-    if yesterday_files:
-        sections.append("## From yesterday")
-        for f in yesterday_files[:6]:
-            name = os.path.splitext(os.path.basename(f["path"]))[0].replace("-", " ")
-            sections.append(f"- `{f['path']}`  _{f['mtime']}_")
+    # ── recent captures (last 3 days; expand to 7 if nothing found) ───────────
+    for window in (3, 7):
+        recent = recent_files(vault, days=window, folders=[
+            "01-daily/journal",
+            "02-personal/writing",
+            "03-professional/meetings",
+            "04-projects",
+        ])
+        if recent:
+            break
+    if recent:
+        label = "From yesterday" if window <= 3 else "Recent captures"
+        sections.append(f"## {label}")
+        for f in recent[:6]:
+            sections.append(f"- **{f['title'][:70]}** _{f['display_date']}_ `{f['path']}`")
         sections.append("")
 
     # ── open threads ────────────────────────────────────────────────────────
@@ -156,15 +214,19 @@ def build_brief(vault, brief_date):
             sections.append(f"- **{t['title']}** `{t['path']}`")
         sections.append("")
 
-    # ── triage count ────────────────────────────────────────────────────────
+    # ── inbox ────────────────────────────────────────────────────────────────
     triage = count_triage(vault)
     inbox = count_inbox(vault)
-    if triage > 0 or inbox > 0:
+    inbox_lines = []
+    if 0 < triage <= 20:
+        inbox_lines.append(f"- {triage} transcript(s) to triage `00-inbox/transcripts-to-triage/`")
+    elif triage > 20:
+        inbox_lines.append(f"- {triage} transcripts in triage — run `/harvest` to route")
+    if inbox > 0:
+        inbox_lines.append(f"- {inbox} item(s) in `00-inbox/`")
+    if inbox_lines:
         sections.append("## Inbox")
-        if triage > 0:
-            sections.append(f"- {triage} transcript(s) waiting in `00-inbox/transcripts-to-triage/`")
-        if inbox > 0:
-            sections.append(f"- {inbox} item(s) in `00-inbox/`")
+        sections.extend(inbox_lines)
         sections.append("")
 
     # ── weekly context (Monday / Friday) ─────────────────────────────────────
