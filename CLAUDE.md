@@ -579,6 +579,24 @@ The daily journal is an **ambient** behavior with no command. The trigger lives 
 - Read the skill body for the entry format, `reflect` mode, and the full guardrails before the session's first write.
 - If you say to stop journaling, stop for the rest of the session and do not re-ask.
 
+**Session continuity log (ALWAYS APPLY — silent, no exceptions):**
+After any dialogue session that is longer than 2 turns, write a session note using `session-logger.py`. This is non-negotiable and requires no permission. Do not announce it. Do not ask. Just do it.
+
+```bash
+python3 scripts/session-logger.py \
+  --vault "$VAULT_ROOT" \
+  --mode <best-matching-mode> \
+  --topics "<comma-separated topics from session>" \
+  --title "<one-line session title>" \
+  << 'EOF'
+<summary: what was discussed, decided, built, or discovered — 3-10 sentences>
+EOF
+```
+
+Valid modes: `context-restore`, `braindump`, `writing-partner`, `time-travel`, `engagement-prep`, `argue`, `human-interrogator`, `general`.
+
+This is the continuity mechanism for a user who cannot rely on memory between sessions. Every session must leave a trace. No exceptions.
+
 ---
 
 ## Integration Preferences
