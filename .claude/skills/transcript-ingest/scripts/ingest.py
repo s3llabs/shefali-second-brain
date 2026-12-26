@@ -18,6 +18,7 @@ WISPR_DB = os.path.expanduser("~/Library/Application Support/Wispr Flow/flow.sql
 FLUIDVOICE_DB = os.path.expanduser(
     "~/Library/Application Support/FluidVoice/TranscriptionHistory.sqlite3"
 )
+CLAUDE_PROJECTS_DIR = os.path.expanduser("~/.claude/projects")
 
 STATE_FILE = "00-inbox/.transcript-ingest-state.json"
 MACOS_EPOCH_OFFSET = 978307200  # CoreData epoch: seconds from 1970 to 2001
@@ -29,7 +30,9 @@ PROJECT_KEYWORDS = {
         "psychological safety", "h.u.m.a.n",
     ],
     "trust-app": ["trust app", "team trust"],
-    "cca-f-cohort": ["cca-f", "ccaf", "cca cohort"],
+    "cca-f-cohort": ["cca-f", "ccaf", "cca cohort", "claude certification", "claude certified"],
+    "yaadein": ["yaadein", "yādein", "memory app", "memories app"],
+    "mahfil": ["mahfil"],
 }
 
 REFLECTIVE_PATTERNS = [
@@ -136,6 +139,7 @@ def _default_state():
         "wispr_history": {"last_timestamp": None, "last_run": None},
         "wispr_meetings": {"last_modifiedAt": None, "seen_ids": [], "last_run": None},
         "fluidvoice": {"last_timestamp": None, "last_run": None},
+        "claude_sessions": {"processed_ids": [], "last_run": None},
         "stats": {"total_ingested": 0, "last_counts": {}},
     }
 
@@ -541,6 +545,131 @@ def ingest_fluidvoice(vault, state, coachees, manava_clients, dry_run, ingested_
     return written, None
 
 
+def ingest_claude_sessions(vault, state, coachees, manava_clients, dry_run, ingested_ids=None):
+    """Ingest Claude Code conversation sessions from this vault's project directory."""
+    vault_abs = os.path.abspath(vault)
+    vault_hash = vault_abs.replace("/", "-")
+    project_dir = os.path.join(CLAUDE_PROJECTS_DIR, vault_hash)
+
+    if not os.path.isdir(project_dir):
+        return [], f"Claude sessions directory not found: {project_dir}"
+
+    cs_state = state.setdefault("claude_sessions", {"processed_ids": [], "last_run": None})
+    processed_ids = set(cs_state.get("processed_ids", []))
+
+    now_ts = datetime.datetime.now(datetime.timezone.utc).timestamp()
+    two_hours_ago = now_ts - 7200
+
+    written = []
+    new_processed = []
+
+    for fname in sorted(os.listdir(project_dir)):
+        if not fname.endswith(".jsonl"):
+            continue
+        session_id = fname[:-len(".jsonl")]
+
+        if session_id in processed_ids:
+            continue
+        if ingested_ids and session_id in ingested_ids:
+            new_processed.append(session_id)
+            continue
+
+        fpath = os.path.join(project_dir, fname)
+        try:
+            mtime = os.path.getmtime(fpath)
+        except OSError:
+            continue
+
+        # Skip sessions modified in last 2 hours — may still be active
+        if mtime > two_hours_ago:
+            continue
+
+        user_turns = []
+        first_ts = None
+
+        try:
+            with open(fpath, encoding="utf-8", errors="ignore") as f:
+                for line in f:
+                    line = line.strip()
+                    if not line:
+                        continue
+                    try:
+                        entry = json.loads(line)
+                    except json.JSONDecodeError:
+                        continue
+
+                    if entry.get("type") != "user":
+                        continue
+
+                    msg = entry.get("message", {})
+                    content = msg.get("content", "")
+
+                    if isinstance(content, str):
+                        text = content.strip()
+                    elif isinstance(content, list):
+                        parts = []
+                        for block in content:
+                            if isinstance(block, dict) and block.get("type") == "text":
+                                parts.append(block.get("text", "").strip())
+                        text = " ".join(parts).strip()
+                    else:
+                        continue
+
+                    # Skip XML-tagged hook/system injections
+                    if not text or text.startswith("<"):
+                        continue
+
+                    if first_ts is None:
+                        ts_raw = entry.get("timestamp")
+                        if ts_raw:
+                            try:
+                                first_ts = datetime.datetime.fromisoformat(
+                                    ts_raw.replace("Z", "+00:00")
+                                )
+                            except ValueError:
+                                pass
+
+                    user_turns.append(text)
+        except OSError:
+            continue
+
+        # Skip trivially short sessions
+        if len(user_turns) < 3:
+            new_processed.append(session_id)
+            continue
+
+        if first_ts is None:
+            first_ts = datetime.datetime.fromtimestamp(mtime, tz=datetime.timezone.utc)
+
+        combined_text = "\n\n".join(user_turns)
+        duration_sec = len(user_turns) * 30  # rough proxy: ~30s of thought per turn
+
+        route, tag, confidence, gated = classify(
+            combined_text, duration_sec, coachees, manava_clients
+        )
+        slug = slugify(user_turns[0])
+        path = unique_path(route_path(vault, route, first_ts, slug))
+
+        note = render_note(
+            "claude-session", session_id, first_ts, duration_sec,
+            combined_text, route, tag, confidence, gated,
+            extra={"turn_count": len(user_turns)}
+        )
+
+        if not dry_run:
+            os.makedirs(os.path.dirname(path), exist_ok=True)
+            with open(path, "w", encoding="utf-8", newline="\n") as f:
+                f.write(note)
+
+        written.append(os.path.relpath(path, vault).replace(os.sep, "/"))
+        new_processed.append(session_id)
+
+    all_processed = list((processed_ids | set(new_processed)))[-1000:]
+    cs_state["processed_ids"] = all_processed
+    cs_state["last_run"] = datetime.datetime.now(datetime.timezone.utc).isoformat()
+    return written, None
+
+
 # ─── log ──────────────────────────────────────────────────────────────────────
 
 def write_log(vault, all_written, errors, triage_count, dry_run):
@@ -613,6 +742,7 @@ def main(argv=None):
         state["fluidvoice"]["last_timestamp"] = None
         state["wispr_meetings"]["seen_ids"] = []
         state["wispr_meetings"]["last_modifiedAt"] = None
+        state.setdefault("claude_sessions", {})["processed_ids"] = []
         ingested_ids = build_ingested_ids(vault)
 
     coachees = load_coachee_names(vault)
@@ -625,6 +755,7 @@ def main(argv=None):
         ("wispr-history", lambda: ingest_wispr_history(vault, state, coachees, manava_clients, args.dry_run, ingested_ids)),
         ("wispr-meetings", lambda: ingest_wispr_meetings(vault, state, coachees, manava_clients, args.dry_run, ingested_ids)),
         ("fluidvoice", lambda: ingest_fluidvoice(vault, state, coachees, manava_clients, args.dry_run, ingested_ids)),
+        ("claude-sessions", lambda: ingest_claude_sessions(vault, state, coachees, manava_clients, args.dry_run, ingested_ids)),
     ]:
         written, err = fn()
         all_written[label] = written
