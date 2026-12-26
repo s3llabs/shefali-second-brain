@@ -2,13 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Shefali's Second Brain</title>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap');
-
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
   :root {
     --purple: #7c4dcc;
     --purple-light: #f0eafb;
@@ -23,7 +20,6 @@
     --border: #e5e7eb;
     --bg: #fafafa;
   }
-
   body {
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
     background: var(--bg);
@@ -31,663 +27,604 @@
     font-size: 11pt;
     line-height: 1.55;
   }
-
-  /* ── slide container ── */
   .slide {
-    width: 210mm;
-    min-height: 148mm;
-    padding: 14mm 16mm;
+    width: 297mm;
+    min-height: 210mm;
+    padding: 14mm 18mm;
     page-break-after: always;
     display: flex;
     flex-direction: column;
-    justify-content: center;
+    justify-content: flex-start;
     background: white;
     border-bottom: 1px solid var(--border);
     position: relative;
     overflow: hidden;
   }
-
   .slide:last-child { page-break-after: avoid; border-bottom: none; }
 
-  /* ── cover ── */
+  /* cover */
   .slide-cover {
     background: linear-gradient(135deg, #1a1a2e 0%, #2d1b69 60%, #4a2d8c 100%);
     color: white;
     justify-content: flex-end;
-    padding-bottom: 16mm;
-    min-height: 148mm;
+    padding-bottom: 18mm;
   }
-  .slide-cover .eyebrow {
-    font-size: 8pt;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    color: rgba(255,255,255,0.55);
-    margin-bottom: 8px;
-  }
-  .slide-cover h1 {
-    font-size: 30pt;
-    font-weight: 800;
-    line-height: 1.1;
-    color: white;
-    margin-bottom: 10px;
-  }
-  .slide-cover .tagline {
-    font-size: 12pt;
-    color: rgba(255,255,255,0.7);
-    font-weight: 300;
-    max-width: 130mm;
-    line-height: 1.6;
-  }
-  .slide-cover .accent-bar {
-    width: 48px;
-    height: 4px;
-    background: #a78bfa;
-    border-radius: 2px;
-    margin-bottom: 16px;
-  }
-  .cover-deco {
-    position: absolute;
-    top: -20mm;
-    right: -10mm;
-    width: 90mm;
-    height: 90mm;
-    border-radius: 50%;
-    background: rgba(167,139,250,0.08);
-    pointer-events: none;
-  }
-  .cover-deco2 {
-    position: absolute;
-    top: 10mm;
-    right: 15mm;
-    width: 50mm;
-    height: 50mm;
-    border-radius: 50%;
-    background: rgba(167,139,250,0.06);
-    pointer-events: none;
-  }
+  .slide-cover .eyebrow { font-size: 8pt; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(255,255,255,0.5); margin-bottom: 10px; }
+  .slide-cover h1 { font-size: 36pt; font-weight: 800; line-height: 1.1; color: white; margin-bottom: 10px; }
+  .slide-cover .tagline { font-size: 13pt; color: rgba(255,255,255,0.65); font-weight: 300; line-height: 1.6; max-width: 150mm; }
+  .slide-cover .accent-bar { width: 48px; height: 4px; background: #a78bfa; border-radius: 2px; margin-bottom: 16px; }
+  .cover-deco { position: absolute; top: -25mm; right: -15mm; width: 110mm; height: 110mm; border-radius: 50%; background: rgba(167,139,250,0.07); pointer-events: none; }
+  .cover-deco2 { position: absolute; top: 15mm; right: 20mm; width: 60mm; height: 60mm; border-radius: 50%; background: rgba(167,139,250,0.05); pointer-events: none; }
 
-  /* ── slide header ── */
-  .slide-header {
-    display: flex;
-    align-items: flex-start;
-    gap: 10px;
-    margin-bottom: 10mm;
-  }
-  .slide-num {
-    font-size: 7.5pt;
-    font-weight: 700;
-    color: var(--purple);
-    background: var(--purple-light);
-    border-radius: 20px;
-    padding: 2px 9px;
-    letter-spacing: 0.05em;
-    white-space: nowrap;
-    margin-top: 2px;
-  }
-  .slide-title {
-    font-size: 17pt;
-    font-weight: 800;
-    color: var(--ink);
-    line-height: 1.15;
-  }
-  .slide-subtitle {
-    font-size: 10pt;
-    color: var(--muted);
-    margin-top: 2px;
-    font-weight: 400;
-  }
+  /* slide header */
+  .slide-header { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 9mm; }
+  .slide-num { font-size: 7.5pt; font-weight: 700; color: var(--purple); background: var(--purple-light); border-radius: 20px; padding: 2px 10px; letter-spacing: 0.05em; white-space: nowrap; margin-top: 3px; }
+  .slide-title { font-size: 19pt; font-weight: 800; color: var(--ink); line-height: 1.1; }
+  .slide-subtitle { font-size: 10pt; color: var(--muted); margin-top: 2px; }
 
-  /* ── card grid ── */
-  .cards {
-    display: grid;
-    gap: 6mm;
-  }
-  .cards-2 { grid-template-columns: 1fr 1fr; }
-  .cards-3 { grid-template-columns: 1fr 1fr 1fr; }
+  /* grids */
+  .g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; }
+  .g3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 5mm; }
+  .g4 { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 5mm; }
 
-  .card {
-    background: var(--bg);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 5mm 6mm;
-  }
-  .card-purple { background: var(--purple-light); border-color: #c4b0f0; }
-  .card-green  { background: var(--green-light);  border-color: #a7d9bb; }
-  .card-gold   { background: var(--gold-light);   border-color: #f0c86a; }
-  .card-red    { background: var(--red-light);    border-color: #f5b7b1; }
+  /* cards */
+  .card { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 5mm 6mm; }
+  .card-p { background: var(--purple-light); border-color: #c4b0f0; }
+  .card-g { background: var(--green-light); border-color: #a7d9bb; }
+  .card-o { background: var(--gold-light); border-color: #f0c86a; }
+  .card-r { background: var(--red-light); border-color: #f5b7b1; }
+  .card-icon { font-size: 18pt; line-height: 1; margin-bottom: 5px; }
+  .card-label { font-size: 7.5pt; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); margin-bottom: 3px; }
+  .card-title { font-size: 10.5pt; font-weight: 700; color: var(--ink); margin-bottom: 4px; }
+  .card p { font-size: 9pt; color: #374151; line-height: 1.5; }
 
-  .card-icon {
-    font-size: 18pt;
-    line-height: 1;
-    margin-bottom: 4px;
+  /* example boxes — the main pattern for this deck */
+  .ex-block { margin-bottom: 5mm; }
+  .ex-say {
+    display: flex; align-items: flex-start; gap: 3mm;
+    background: #1e1e2e; border-radius: 7px 7px 0 0;
+    padding: 3mm 5mm;
   }
-  .card-label {
-    font-size: 8pt;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    color: var(--muted);
-    margin-bottom: 3px;
+  .ex-say-label { font-size: 7pt; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: #6c7086; white-space: nowrap; padding-top: 1px; }
+  .ex-say span { font-size: 9.5pt; color: #cdd6f4; font-style: italic; line-height: 1.5; }
+  .ex-get {
+    display: flex; align-items: flex-start; gap: 3mm;
+    background: var(--green-light); border: 1px solid #a7d9bb; border-top: none;
+    border-radius: 0 0 7px 7px;
+    padding: 3mm 5mm;
   }
-  .card-title {
-    font-size: 11pt;
-    font-weight: 700;
-    color: var(--ink);
-    margin-bottom: 4px;
-  }
-  .card p {
-    font-size: 9.5pt;
-    color: #374151;
-    line-height: 1.5;
-  }
+  .ex-get-label { font-size: 7pt; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--green); white-space: nowrap; padding-top: 1px; }
+  .ex-get span { font-size: 9pt; color: #1a4731; line-height: 1.5; }
 
-  /* ── numbered steps ── */
-  .steps { display: flex; flex-direction: column; gap: 4mm; }
-  .step {
-    display: flex;
-    align-items: flex-start;
-    gap: 5mm;
-  }
-  .step-num {
-    min-width: 7mm;
-    height: 7mm;
-    border-radius: 50%;
-    background: var(--purple);
-    color: white;
-    font-size: 8pt;
-    font-weight: 700;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-    margin-top: 1px;
-  }
-  .step-body { flex: 1; }
-  .step-body strong {
-    font-size: 10.5pt;
-    font-weight: 700;
-    display: block;
-    margin-bottom: 1px;
-  }
-  .step-body p { font-size: 9.5pt; color: #374151; }
+  /* cheat-sheet table */
+  .cs-table { width: 100%; border-collapse: collapse; font-size: 9pt; }
+  .cs-table th { text-align: left; font-size: 7.5pt; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); padding: 2.5mm 3mm; border-bottom: 2px solid var(--border); }
+  .cs-table td { padding: 2.5mm 3mm; border-bottom: 1px solid #f3f4f6; vertical-align: top; }
+  .cs-table tr:last-child td { border-bottom: none; }
+  .cs-table td:first-child { font-weight: 600; color: var(--purple); white-space: nowrap; }
+  .cs-table td code { background: #1e1e2e; color: #cdd6f4; border: none; padding: 1px 5px; border-radius: 4px; font-size: 8.5pt; }
 
-  code {
-    font-family: 'SF Mono', 'Fira Code', 'Courier New', monospace;
-    background: #f3f4f6;
-    border: 1px solid #e5e7eb;
-    border-radius: 4px;
-    padding: 1px 5px;
-    font-size: 8.5pt;
-    color: #4b5563;
-  }
+  code { font-family: 'SF Mono', 'Fira Code', monospace; background: #f3f4f6; border: 1px solid #e5e7eb; border-radius: 4px; padding: 1px 5px; font-size: 8.5pt; color: #4b5563; }
 
-  pre {
-    background: #1e1e2e;
-    color: #cdd6f4;
-    border-radius: 6px;
-    padding: 5mm 6mm;
-    font-size: 8.5pt;
-    font-family: 'SF Mono', 'Fira Code', 'Courier New', monospace;
-    line-height: 1.6;
-    margin-top: 4mm;
-  }
+  /* callout */
+  .callout { display: flex; align-items: flex-start; gap: 4mm; background: var(--purple-light); border: 1px solid #c4b0f0; border-radius: 8px; padding: 4mm 5mm; margin-top: 5mm; }
+  .callout-g { background: var(--green-light); border-color: #a7d9bb; }
+  .callout-icon { font-size: 14pt; flex-shrink: 0; }
+  .callout p { font-size: 9.5pt; line-height: 1.5; }
 
-  /* ── pill tags ── */
+  /* steps */
+  .step { display: flex; align-items: flex-start; gap: 4mm; margin-bottom: 4mm; }
+  .step-num { min-width: 6.5mm; height: 6.5mm; border-radius: 50%; background: var(--purple); color: white; font-size: 7.5pt; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; }
+  .step-body strong { font-size: 10pt; font-weight: 700; display: block; margin-bottom: 2px; }
+  .step-body p { font-size: 9pt; color: #374151; }
+
+  /* tags */
   .tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 5px; }
-  .tag {
-    font-size: 8pt;
-    font-weight: 600;
-    padding: 2px 8px;
-    border-radius: 20px;
-    background: var(--purple-light);
-    color: var(--purple);
-  }
+  .tag { font-size: 7.5pt; font-weight: 600; padding: 2px 8px; border-radius: 20px; background: var(--purple-light); color: var(--purple); }
 
-  /* ── big two-column layout ── */
+  .divider { height: 1px; background: var(--border); margin: 4mm 0; }
   .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 8mm; align-items: start; }
 
-  /* ── table ── */
-  table { width: 100%; border-collapse: collapse; font-size: 9.5pt; }
-  th {
-    text-align: left;
-    font-weight: 700;
-    font-size: 8pt;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--muted);
-    padding: 3mm 3mm 2mm;
-    border-bottom: 2px solid var(--border);
+  /* footer */
+  .foot {
+    position: absolute; bottom: 6mm; left: 18mm; right: 18mm;
+    display: flex; justify-content: space-between;
+    font-size: 7.5pt; color: var(--muted);
   }
-  td {
-    padding: 2.5mm 3mm;
-    border-bottom: 1px solid #f3f4f6;
-    vertical-align: top;
-    color: #374151;
-  }
-  tr:last-child td { border-bottom: none; }
-  td strong { color: var(--ink); font-weight: 600; }
+  .foot-cover { color: rgba(255,255,255,0.3); }
 
-  /* ── divider ── */
-  .divider { height: 1px; background: var(--border); margin: 4mm 0; }
-
-  /* ── privacy callout ── */
-  .callout {
-    display: flex;
-    align-items: flex-start;
-    gap: 4mm;
-    background: var(--green-light);
-    border: 1px solid #a7d9bb;
-    border-radius: 8px;
-    padding: 4mm 5mm;
-    margin-top: 5mm;
-  }
-  .callout-icon { font-size: 14pt; flex-shrink: 0; }
-  .callout p { font-size: 9.5pt; color: #1a4731; line-height: 1.5; }
-
-  /* ── footer strip ── */
-  .slide-footer {
-    position: absolute;
-    bottom: 5mm;
-    left: 16mm;
-    right: 16mm;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    font-size: 7.5pt;
-    color: rgba(255,255,255,0.35);
-  }
-  .slide-footer-dark {
-    position: absolute;
-    bottom: 5mm;
-    left: 16mm;
-    right: 16mm;
-    display: flex;
-    justify-content: space-between;
-    font-size: 7.5pt;
-    color: var(--muted);
-  }
-
-  /* ── print ── */
-  @media print {
-    body { background: white; }
-    .slide { border-bottom: none; }
-  }
-  @page {
-    size: A4 landscape;
-    margin: 0;
-  }
+  @media print { body { background: white; } .slide { border-bottom: none; } }
+  @page { size: A4 landscape; margin: 0; }
 </style>
 </head>
 <body>
 
-<!-- ══════════════════════════════════════════════
-     SLIDE 1 — COVER
-════════════════════════════════════════════════ -->
+<!-- ══ SLIDE 1 — COVER ══ -->
 <div class="slide slide-cover">
   <div class="cover-deco"></div>
   <div class="cover-deco2"></div>
-  <div class="eyebrow">Personal AI System</div>
+  <div class="eyebrow">Personal AI System · Claude Code</div>
   <h1>Shefali's<br>Second Brain</h1>
   <div class="accent-bar"></div>
-  <p class="tagline">Your thinking companion.<br>Holds your memory. Speaks your language.</p>
-  <div class="slide-footer">
-    <span>Built on Claude Code · Wispr Flow · FluidVoice</span>
-    <span>Setup · Usage · Capabilities</span>
+  <p class="tagline">Your thinking companion. Holds your memory. Speaks your language.<br>Works in the background. Available on demand.</p>
+  <div class="foot foot-cover">
+    <span>Wispr Flow · FluidVoice · Claude Code</span>
+    <span>Setup · Daily use · Trigger phrases · Examples</span>
   </div>
 </div>
 
 
-<!-- ══════════════════════════════════════════════
-     SLIDE 2 — WHAT IS IT
-════════════════════════════════════════════════ -->
+<!-- ══ SLIDE 2 — WHAT IS IT ══ -->
 <div class="slide">
   <div class="slide-header">
     <span class="slide-num">01</span>
     <div>
-      <div class="slide-title">What is the second brain?</div>
-      <div class="slide-subtitle">A personal vault that listens, remembers, and thinks with you.</div>
+      <div class="slide-title">What is it?</div>
+      <div class="slide-subtitle">A vault that listens, remembers, and thinks with you — using your own words.</div>
     </div>
   </div>
 
-  <div class="cards cards-3">
-    <div class="card card-red">
+  <div class="g3" style="margin-bottom:6mm;">
+    <div class="card card-r">
       <div class="card-icon">🎙️</div>
       <div class="card-label">Capture</div>
       <div class="card-title">Voice in, everywhere</div>
-      <p>Wispr Flow catches your quick thoughts. FluidVoice records your meetings. You speak — it listens.</p>
+      <p>Wispr Flow catches your quick thoughts. FluidVoice records your meetings. You speak — it listens. No typing, no filing.</p>
     </div>
-    <div class="card card-gold">
+    <div class="card card-o">
       <div class="card-icon">🧠</div>
       <div class="card-label">Memory</div>
-      <div class="card-title">A vault that never forgets</div>
-      <p>Everything is classified and filed automatically — coaching notes, projects, writing drafts, journal entries.</p>
+      <div class="card-title">Never forgets</div>
+      <p>Everything is classified and filed automatically — coaching notes, project thinking, writing drafts, journal entries, meeting transcripts.</p>
     </div>
-    <div class="card card-purple">
+    <div class="card card-p">
       <div class="card-icon">🟣</div>
       <div class="card-label">Dialogue</div>
-      <div class="card-title">Claude knows your work</div>
-      <p>Ask it anything. It searches your vault first, answers from your own thinking, not the internet.</p>
+      <div class="card-title">Answers from your vault</div>
+      <p>Ask anything. It searches your notes first, answers in your voice, from your thinking — not the internet.</p>
     </div>
   </div>
 
-  <div class="callout" style="margin-top: 6mm;">
-    <div class="callout-icon">💡</div>
-    <p><strong>The core idea:</strong> your ideas, coaching sessions, meetings, and thinking are captured automatically. When you need any of it — to prep for a meeting, write a LinkedIn post, or recall a framework — it is all there, searchable, in your voice.</p>
+  <div class="callout callout-g">
+    <div class="callout-icon">⚠️</div>
+    <p><strong>One rule:</strong> the second brain only works inside the <code>shefali-second-brain</code> project in Claude Code. A new chat in the regular Claude app knows nothing about your vault. Open Claude Code, select this project, then start talking.</p>
   </div>
-  <div class="slide-footer-dark"><span></span><span>1 / 7</span></div>
+  <div class="foot"><span>Shefali's Second Brain</span><span>1 / 10</span></div>
 </div>
 
 
-<!-- ══════════════════════════════════════════════
-     SLIDE 3 — THE THREE TOOLS
-════════════════════════════════════════════════ -->
+<!-- ══ SLIDE 3 — HISTORY IMPORT (new) ══ -->
 <div class="slide">
   <div class="slide-header">
     <span class="slide-num">02</span>
     <div>
-      <div class="slide-title">Three tools, one system</div>
-      <div class="slide-subtitle">You interact with these. Everything else runs in the background.</div>
+      <div class="slide-title">The brain starts knowing you on day one</div>
+      <div class="slide-subtitle">Setup imports your entire existing Claude conversation history before you say a single word.</div>
     </div>
   </div>
 
-  <table>
-    <tr>
-      <th>Tool</th>
-      <th>What it is</th>
-      <th>What you use it for</th>
-      <th>When</th>
-    </tr>
-    <tr>
-      <td><strong>🟣 Claude Duet</strong><br><span style="font-size:8.5pt;color:var(--muted)">Claude Code desktop app</span></td>
-      <td>Claude with access to your vault. The main interface for your second brain.</td>
-      <td>Reading morning briefs. Asking questions. Drafting. Thinking out loud.</td>
-      <td>Morning + anytime</td>
-    </tr>
-    <tr>
-      <td><strong>🎙️ Wispr Flow</strong><br><span style="font-size:8.5pt;color:var(--muted)">Dictation hotkey</span></td>
-      <td>Press a hotkey, speak, it types. Works in any app on your Mac or iPhone.</td>
-      <td>Quick thoughts throughout the day. Evening 5-minute brain dump.</td>
-      <td>Anytime you have a thought</td>
-    </tr>
-    <tr>
-      <td><strong>🎙️ FluidVoice</strong><br><span style="font-size:8.5pt;color:var(--muted)">Meeting transcription</span></td>
-      <td>Runs quietly in the background during video calls. Auto-transcribes.</td>
-      <td>Meetings, coaching calls, workshops. Captured automatically.</td>
-      <td>Always on during calls</td>
-    </tr>
-  </table>
-
-  <div class="callout" style="margin-top: 6mm; background: #f0eafb; border-color: #c4b0f0;">
-    <div class="callout-icon">⚠️</div>
-    <p style="color: #3b1a6e;"><strong>Important:</strong> The second brain only works inside the <code>shefali-second-brain</code> project in Claude Code. A new chat in the regular Claude app knows nothing about your vault. Always open Claude Code and select this project.</p>
+  <div class="g2" style="margin-bottom:6mm; align-items:start;">
+    <div>
+      <div class="card card-p" style="margin-bottom:5mm;">
+        <div class="card-icon">🗂️</div>
+        <div class="card-label">What gets imported</div>
+        <div class="card-title">Every Claude conversation you've ever had</div>
+        <p>Setup scans all your Claude Code projects — Yaadein, Mānava, trust-app, portfolio, everything. Every conversation is classified and filed into the right vault folder. Coaching goes private. Mānava goes private. Project thinking goes to its project. Reflections go to journal.</p>
+      </div>
+      <div class="callout callout-g">
+        <div class="callout-icon">✅</div>
+        <p>The brain does not start from zero. It starts with everything Claude already knows about you — your projects, your thinking style, your decisions, your open questions. All of it, available from your first question.</p>
+      </div>
+    </div>
+    <div>
+      <div class="card-label" style="margin-bottom:4mm;">What this means in practice</div>
+      <div class="ex-block">
+        <div class="ex-say"><span class="ex-say-label">Day 1 — after setup</span><span>"What was I working on with the Yaadein onboarding flow?"</span></div>
+        <div class="ex-get"><span class="ex-get-label">You get</span><span>Notes from your previous Yaadein Claude sessions — decisions made, open questions, design ideas — already in your vault.</span></div>
+      </div>
+      <div class="ex-block">
+        <div class="ex-say"><span class="ex-say-label">Day 1 — after setup</span><span>"What client work have I been doing recently?"</span></div>
+        <div class="ex-get"><span class="ex-get-label">You get</span><span>Mānava and coaching context from past sessions, surfaced from the vault — without you having to re-enter any of it.</span></div>
+      </div>
+      <div class="ex-block">
+        <div class="ex-say"><span class="ex-say-label">Day 1 — after setup</span><span>"Where was I on the HUMAN framework?"</span></div>
+        <div class="ex-get"><span class="ex-get-label">You get</span><span>Your own previous thinking, arguments, and draft notes on the framework — imported from wherever you were working on it.</span></div>
+      </div>
+    </div>
   </div>
-  <div class="slide-footer-dark"><span></span><span>2 / 7</span></div>
+  <div class="foot"><span>Shefali's Second Brain</span><span>2 / 11</span></div>
 </div>
 
 
-<!-- ══════════════════════════════════════════════
-     SLIDE 4 — SETUP
-════════════════════════════════════════════════ -->
+<!-- ══ SLIDE 3 — SETUP ══ -->
 <div class="slide">
   <div class="slide-header">
-    <span class="slide-num">03</span>
+    <span class="slide-num">02</span>
     <div>
-      <div class="slide-title">Set up in one command</div>
-      <div class="slide-subtitle">Five minutes. No config checklist. No manual steps.</div>
+      <div class="slide-title">Set up — one command, 5 minutes</div>
+      <div class="slide-subtitle">No config checklist. No manual steps. Everything runs after this.</div>
     </div>
   </div>
 
   <div class="two-col">
     <div>
-      <div class="steps">
-        <div class="step">
-          <div class="step-num">1</div>
-          <div class="step-body">
-            <strong>Open Terminal. Run the installer.</strong>
-            <p>This installs the nightly recording import (runs at 2 AM) and the morning brief (runs at 6:30 AM Mon–Fri). Imports your last 90 days of recordings automatically.</p>
-          </div>
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-body">
+          <strong>Open Terminal. Run the installer.</strong>
+          <p>Installs the nightly import (2 AM) and morning brief (6:30 AM Mon–Fri). Imports your last 90 days of recordings.</p>
         </div>
-        <div class="step">
-          <div class="step-num">2</div>
-          <div class="step-body">
-            <strong>Open Claude Code. Add this folder as your project.</strong>
-            <p>Click New Project → Open Folder → select <code>shefali-second-brain</code>. The brain is live. Every chat inside this project has the full brain loaded.</p>
-          </div>
+      </div>
+      <div style="background:#1e1e2e; border-radius:7px; padding:4mm 5mm; margin: 3mm 0 5mm 10mm;">
+        <span style="font-family:'SF Mono','Fira Code',monospace; font-size:9pt; color:#cdd6f4;">cd ~/shefali-second-brain<br>./setup.sh</span>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-body">
+          <strong>Open Claude Code → New Project → select <code>shefali-second-brain</code>.</strong>
+          <p>The brain is live. Every chat in this project has the full brain loaded.</p>
         </div>
-        <div class="step">
-          <div class="step-num">3</div>
-          <div class="step-body">
-            <strong>Pin the project. Keep it at the top.</strong>
-            <p>All your second brain conversations start here. Not in a new chat. Not in the regular Claude app. Always here.</p>
-          </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-body">
+          <strong>Pin the project. Keep it at the top.</strong>
+          <p>All second brain conversations live here — not in a new chat, not in the regular Claude app.</p>
         </div>
       </div>
     </div>
-
     <div>
-      <div style="margin-bottom: 4mm;">
-        <div class="card-label" style="margin-bottom: 3mm;">The installer command</div>
-        <pre>cd ~/shefali-second-brain
-./setup.sh</pre>
-      </div>
-
-      <div class="card card-green" style="margin-top: 4mm;">
-        <div class="card-label">What setup.sh installs</div>
-        <ul style="font-size:9pt; color:#1a4731; padding-left:4mm; margin-top:3px; line-height:1.8;">
-          <li>Nightly ingest cron (2:00 AM)</li>
-          <li>Morning brief cron (6:30 AM Mon–Fri)</li>
-          <li>90-day backfill of your Wispr + FluidVoice history</li>
-          <li>Vault folder structure</li>
+      <div class="card card-g" style="margin-bottom:4mm;">
+        <div class="card-label">What setup installs automatically</div>
+        <ul style="font-size:9pt; color:#1a4731; padding-left:4mm; margin-top:4px; line-height:2;">
+          <li>Nightly ingest cron — 2:00 AM</li>
+          <li>Morning brief cron — 6:30 AM Mon–Fri</li>
+          <li>90-day backfill of Wispr Flow + FluidVoice history</li>
+          <li>All vault folder structure</li>
         </ul>
+      </div>
+      <div class="callout" style="margin-top:0;">
+        <div class="callout-icon">💡</div>
+        <p>After setup, your Mac does the work at 2 AM every night. You never have to touch a file or a folder.</p>
       </div>
     </div>
   </div>
-  <div class="slide-footer-dark"><span></span><span>3 / 7</span></div>
+  <div class="foot"><span>Shefali's Second Brain</span><span>2 / 10</span></div>
 </div>
 
 
-<!-- ══════════════════════════════════════════════
-     SLIDE 5 — TWO DAILY ACTIONS
-════════════════════════════════════════════════ -->
+<!-- ══ SLIDE 4 — TWO DAILY ACTIONS ══ -->
 <div class="slide">
   <div class="slide-header">
-    <span class="slide-num">04</span>
+    <span class="slide-num">03</span>
     <div>
       <div class="slide-title">Your only two daily actions</div>
       <div class="slide-subtitle">Everything else happens on its own.</div>
     </div>
   </div>
 
-  <div class="cards cards-2" style="margin-bottom:6mm;">
-    <div class="card card-purple" style="padding: 7mm 8mm;">
+  <div class="g2" style="margin-bottom:6mm;">
+    <div class="card card-p" style="padding:7mm 8mm;">
       <div class="card-icon">☀️</div>
-      <div class="card-title" style="font-size:13pt; margin:4px 0 6px;">Morning — 5 seconds</div>
+      <div class="card-title" style="font-size:13pt; margin:5px 0 7px;">Morning — 5 seconds</div>
       <p style="font-size:10pt;">Your brief arrives in Claude Duet at 6:30 AM. Read it. Reply once: <em>yes · not today · change this.</em> Done.</p>
     </div>
-    <div class="card card-red" style="padding: 7mm 8mm;">
+    <div class="card card-r" style="padding:7mm 8mm;">
       <div class="card-icon">🌙</div>
-      <div class="card-title" style="font-size:13pt; margin:4px 0 6px;">Evening — 5 minutes</div>
-      <p style="font-size:10pt;">Press the Wispr Flow hotkey. Speak about your day — whatever is on your mind. It captures everything. Filed at 2 AM.</p>
+      <div class="card-title" style="font-size:13pt; margin:5px 0 7px;">Evening — 5 minutes</div>
+      <p style="font-size:10pt;">Press the Wispr Flow hotkey. Speak whatever is on your mind. It captures everything. Filed at 2 AM automatically.</p>
     </div>
   </div>
 
   <div class="divider"></div>
 
   <div style="margin-top:5mm;">
-    <div class="card-label" style="margin-bottom:4mm;">What happens automatically — without you doing anything</div>
-    <div class="cards cards-3">
+    <div class="card-label" style="margin-bottom:4mm;">What happens while you sleep — without you doing anything</div>
+    <div class="g3">
       <div style="display:flex; align-items:flex-start; gap:3mm;">
-        <span style="font-size:14pt; flex-shrink:0;">🎙️</span>
+        <span style="font-size:16pt; flex-shrink:0;">🎙️</span>
         <div>
-          <div style="font-size:9.5pt; font-weight:700; margin-bottom:2px;">Meetings captured</div>
-          <p style="font-size:8.5pt; color:#374151;">FluidVoice transcribes every call in the background. Filed as meeting notes at 2 AM.</p>
+          <div style="font-size:9.5pt; font-weight:700; margin-bottom:2px;">Wispr dictations filed</div>
+          <p style="font-size:8.5pt; color:#374151;">Every hotkey recording classified by topic and routed to the right folder.</p>
         </div>
       </div>
       <div style="display:flex; align-items:flex-start; gap:3mm;">
-        <span style="font-size:14pt; flex-shrink:0;">📋</span>
+        <span style="font-size:16pt; flex-shrink:0;">📋</span>
         <div>
-          <div style="font-size:9.5pt; font-weight:700; margin-bottom:2px;">Conversations saved</div>
-          <p style="font-size:8.5pt; color:#374151;">Every Claude Duet session gets filed into the vault. Context is never lost between sessions.</p>
+          <div style="font-size:9.5pt; font-weight:700; margin-bottom:2px;">Meeting transcripts filed</div>
+          <p style="font-size:8.5pt; color:#374151;">FluidVoice recordings become meeting notes. Coaching sessions go private automatically.</p>
         </div>
       </div>
       <div style="display:flex; align-items:flex-start; gap:3mm;">
-        <span style="font-size:14pt; flex-shrink:0;">🔍</span>
+        <span style="font-size:16pt; flex-shrink:0;">🟣</span>
         <div>
-          <div style="font-size:9.5pt; font-weight:700; margin-bottom:2px;">Patterns surface</div>
-          <p style="font-size:8.5pt; color:#374151;">The brain identifies recurring themes across your notes and surfaces them in your morning brief.</p>
+          <div style="font-size:9.5pt; font-weight:700; margin-bottom:2px;">Claude conversations saved</div>
+          <p style="font-size:8.5pt; color:#374151;">Every second brain session is filed into the vault. Context is never lost between sessions.</p>
         </div>
       </div>
     </div>
   </div>
-  <div class="slide-footer-dark"><span></span><span>4 / 7</span></div>
+  <div class="foot"><span>Shefali's Second Brain</span><span>3 / 11</span></div>
 </div>
 
 
-<!-- ══════════════════════════════════════════════
-     SLIDE 6 — FIVE WAYS TO USE IT
-════════════════════════════════════════════════ -->
+<!-- ══ SLIDE 5 — ASK ANYTHING ══ -->
+<div class="slide">
+  <div class="slide-header">
+    <span class="slide-num">04</span>
+    <div>
+      <div class="slide-title">Ask anything from your vault</div>
+      <div class="slide-subtitle">Open the second brain project in Claude Code. Type or speak. Claude searches your notes first.</div>
+    </div>
+  </div>
+
+  <div class="g2">
+    <div>
+      <div class="ex-block">
+        <div class="ex-say"><span class="ex-say-label">You say</span><span>"Who is Priya again?"</span></div>
+        <div class="ex-get"><span class="ex-get-label">You get</span><span>Her profile — how you met, your last 3 conversations, what she cares about, pronunciation if non-obvious.</span></div>
+      </div>
+      <div class="ex-block">
+        <div class="ex-say"><span class="ex-say-label">You say</span><span>"Where was I on the Mānava proposal?"</span></div>
+        <div class="ex-get"><span class="ex-get-label">You get</span><span>Your last note on it, the decision you were sitting with, what the next step was — in your words.</span></div>
+      </div>
+      <div class="ex-block">
+        <div class="ex-say"><span class="ex-say-label">You say</span><span>"Catch me up on the Yaadein project."</span></div>
+        <div class="ex-get"><span class="ex-get-label">You get</span><span>Recent braindumps, open threads, last decisions logged — everything you've said about it, surfaced.</span></div>
+      </div>
+    </div>
+    <div>
+      <div class="ex-block">
+        <div class="ex-say"><span class="ex-say-label">You say</span><span>"Prepare me for my 2pm call with David."</span></div>
+        <div class="ex-get"><span class="ex-get-label">You get</span><span>His profile, your last conversation, three things he cares about, any open threads from previous sessions.</span></div>
+      </div>
+      <div class="ex-block">
+        <div class="ex-say"><span class="ex-say-label">You say</span><span>"What patterns am I seeing in my coaching work lately?"</span></div>
+        <div class="ex-get"><span class="ex-get-label">You get</span><span>Themes surfaced across recent coaching notes — anonymized, with the tension or insight named.</span></div>
+      </div>
+      <div class="ex-block">
+        <div class="ex-say"><span class="ex-say-label">You say</span><span>"Tell me about the iRhythm corporate university project."</span></div>
+        <div class="ex-get"><span class="ex-get-label">You get</span><span>Your case details: scope, what you built, the numbers, what you learned — not a Wikipedia summary.</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>Shefali's Second Brain</span><span>4 / 11</span></div>
+</div>
+
+
+<!-- ══ SLIDE 6 — WRITE & THINK ══ -->
 <div class="slide">
   <div class="slide-header">
     <span class="slide-num">05</span>
     <div>
-      <div class="slide-title">Five ways to use the second brain</div>
-      <div class="slide-subtitle">Beyond the two daily actions.</div>
+      <div class="slide-title">Write in your voice · Challenge your thinking</div>
+      <div class="slide-subtitle">Claude drafts from your frameworks and writing samples. It argues from your own logic.</div>
     </div>
   </div>
 
-  <table>
-    <tr>
-      <th>Mode</th>
-      <th>How to trigger it</th>
-      <th>What happens</th>
-    </tr>
-    <tr>
-      <td><strong>Ask anything</strong></td>
-      <td><em>"Who is Priya again?"</em><br><em>"Where was I on the Mānava proposal?"</em></td>
-      <td>Claude searches your vault and answers from your own notes — not the internet.</td>
-    </tr>
-    <tr>
-      <td><strong>Write in your voice</strong></td>
-      <td><em>"Help me write a LinkedIn post about yesterday's coaching session."</em></td>
-      <td>Drafts in your exact style using your writing samples and named frameworks.</td>
-    </tr>
-    <tr>
-      <td><strong>Time travel</strong></td>
-      <td><em>"What was I saying about identity threat six months ago?"</em></td>
-      <td>Surfaces notes and journal entries from any point in your vault history.</td>
-    </tr>
-    <tr>
-      <td><strong>Challenge your thinking</strong></td>
-      <td><em>"Argue the other side of my HUMAN framework."</em></td>
-      <td>Steelmans the opposing view using your own logic and evidence against you.</td>
-    </tr>
-    <tr>
-      <td><strong>Cross-project activation</strong></td>
-      <td>In any Claude project: type <code>brain: Yaad framework</code></td>
-      <td>Vault context loads into that chat. Work on your Yaadein project with your second brain alongside. Type <code>save to brain: ...</code> to push new thinking back instantly.</td>
-    </tr>
-  </table>
-  <div class="slide-footer-dark"><span></span><span>5 / 7</span></div>
+  <div class="g2">
+    <div>
+      <div class="card-label" style="margin-bottom:4mm;">Write in your voice</div>
+      <div class="ex-block">
+        <div class="ex-say"><span class="ex-say-label">You say</span><span>"Help me write a LinkedIn post about the quiet panic I see in leaders when AI lands."</span></div>
+        <div class="ex-get"><span class="ex-get-label">You get</span><span>A draft in your style — observation → named pattern → actionable step. No jargon. Concrete. Direct.</span></div>
+      </div>
+      <div class="ex-block">
+        <div class="ex-say"><span class="ex-say-label">You say</span><span>"Draft a proposal opening for a new Mānava engagement."</span></div>
+        <div class="ex-get"><span class="ex-get-label">You get</span><span>Opening in your voice using Mānava's positioning and your past engagement language.</span></div>
+      </div>
+      <div class="ex-block">
+        <div class="ex-say"><span class="ex-say-label">You say</span><span>"Turn my evening voice dump into an email to the CCA-F cohort."</span></div>
+        <div class="ex-get"><span class="ex-get-label">You get</span><span>Polished email drafted from your raw voice capture — your words, cleaned up and shaped.</span></div>
+      </div>
+    </div>
+    <div>
+      <div class="card-label" style="margin-bottom:4mm;">Challenge your thinking</div>
+      <div class="ex-block">
+        <div class="ex-say"><span class="ex-say-label">You say</span><span>"Argue the other side of my HUMAN framework."</span></div>
+        <div class="ex-get"><span class="ex-get-label">You get</span><span>A steelman using your own evidence and logic against you — where the framework strains, where the gaps are.</span></div>
+      </div>
+      <div class="ex-block">
+        <div class="ex-say"><span class="ex-say-label">You say</span><span>"What was I saying about identity threat six months ago?"</span></div>
+        <div class="ex-get"><span class="ex-get-label">You get</span><span>Notes and journal entries from that period, in your words — your thinking at the time, surfaced.</span></div>
+      </div>
+      <div class="ex-block">
+        <div class="ex-say"><span class="ex-say-label">You say</span><span>"Where does my HUMAN framework break down in a merger context?"</span></div>
+        <div class="ex-get"><span class="ex-get-label">You get</span><span>An interrogation of the framework's limits using your own M&A case notes and safeguards.</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>Shefali's Second Brain</span><span>5 / 11</span></div>
 </div>
 
 
-<!-- ══════════════════════════════════════════════
-     SLIDE 7 — HOW THINGS GET IN
-════════════════════════════════════════════════ -->
+<!-- ══ SLIDE 7 — CROSS-PROJECT ══ -->
 <div class="slide">
   <div class="slide-header">
     <span class="slide-num">06</span>
     <div>
-      <div class="slide-title">How things get into the vault</div>
-      <div class="slide-subtitle">Automatic at 2 AM · Manual anytime.</div>
+      <div class="slide-title">Use your brain from any Claude project</div>
+      <div class="slide-subtitle">Working in Yaadein, Mānava, trust-app — any Claude Code project. Two phrases activate it.</div>
     </div>
   </div>
 
-  <div class="two-col">
+  <div class="g2">
     <div>
-      <div class="card-label" style="margin-bottom:4mm;">Automatic — 2 AM every night</div>
-      <div class="steps">
-        <div class="step">
-          <div class="step-num" style="background:#c0392b;">🎙</div>
-          <div class="step-body">
-            <strong>Wispr Flow dictations</strong>
-            <p>All hotkey recordings from the day, classified by topic and filed.</p>
-          </div>
+      <div class="card-label" style="margin-bottom:4mm;">Pull vault context into the current chat</div>
+      <div class="ex-block">
+        <div class="ex-say"><span class="ex-say-label">You type (in Yaadein project)</span><span>brain: Yaad framework</span></div>
+        <div class="ex-get"><span class="ex-get-label">You get</span><span>Relevant notes from your second brain load into this chat. You now have your Yaadein project context AND your second brain notes — both — in the same conversation.</span></div>
+      </div>
+      <div class="ex-block">
+        <div class="ex-say"><span class="ex-say-label">You type (in trust-app project)</span><span>brain: psychological safety frameworks</span></div>
+        <div class="ex-get"><span class="ex-get-label">You get</span><span>Your coaching notes, workshop patterns, and framework notes on psychological safety surface here, without leaving your trust-app project.</span></div>
+      </div>
+      <div class="ex-block">
+        <div class="ex-say"><span class="ex-say-label">You type (in Mānava project)</span><span>brain: iRhythm corporate university</span></div>
+        <div class="ex-get"><span class="ex-get-label">You get</span><span>Your case details, numbers, and lessons from iRhythm loaded — ready to reference in a proposal draft.</span></div>
+      </div>
+    </div>
+    <div>
+      <div class="card-label" style="margin-bottom:4mm;">Push new thinking back to the vault — instantly</div>
+      <div class="ex-block">
+        <div class="ex-say"><span class="ex-say-label">You type (in Yaadein project)</span><span>save to brain: the onboarding drop-off at the microphone permission screen is a trust problem, not a UX problem</span></div>
+        <div class="ex-get"><span class="ex-get-label">You get</span><span>Filed to <code>04-projects/yaadein/braindumps/</code> immediately. No waiting for 2 AM.</span></div>
+      </div>
+      <div class="ex-block">
+        <div class="ex-say"><span class="ex-say-label">You type (anywhere)</span><span>remember this: Mahfil December event — venue needs to be confirmed by Jan 10</span></div>
+        <div class="ex-get"><span class="ex-get-label">You get</span><span>Filed to <code>04-projects/mahfil/braindumps/</code> immediately.</span></div>
+      </div>
+      <div class="callout callout-g" style="margin-top:4mm;">
+        <div class="callout-icon">💡</div>
+        <p><strong>The workflow:</strong> pull context → think and work here → save new thinking back. Your second brain travels with you into any project.</p>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>Shefali's Second Brain</span><span>6 / 11</span></div>
+</div>
+
+
+<!-- ══ SLIDE 8 — HOW THINGS GET IN ══ -->
+<div class="slide">
+  <div class="slide-header">
+    <span class="slide-num">07</span>
+    <div>
+      <div class="slide-title">How things get into the vault</div>
+      <div class="slide-subtitle">Two ways: automatic every night, or manual right now.</div>
+    </div>
+  </div>
+
+  <div class="g2">
+    <div>
+      <div class="card-label" style="margin-bottom:4mm;">Automatic — 2 AM every night, nothing to do</div>
+      <div class="g2" style="gap:4mm; margin-bottom:4mm;">
+        <div class="card">
+          <div class="card-icon">🎙️</div>
+          <div class="card-title">Wispr Flow</div>
+          <p>All hotkey dictations from the day — classified by topic, routed to the right folder.</p>
         </div>
-        <div class="step">
-          <div class="step-num" style="background:#c0392b;">🎙</div>
-          <div class="step-body">
-            <strong>FluidVoice meetings</strong>
-            <p>All finalized meeting transcripts, filed as meeting notes.</p>
-          </div>
+        <div class="card">
+          <div class="card-icon">📹</div>
+          <div class="card-title">FluidVoice meetings</div>
+          <p>All finalized meeting transcripts — filed as meeting notes.</p>
         </div>
-        <div class="step">
-          <div class="step-num" style="background:#7c4dcc;">🟣</div>
-          <div class="step-body">
-            <strong>Claude Duet conversations</strong>
-            <p>Every second brain session, filed to the matching project folder.</p>
-          </div>
+        <div class="card">
+          <div class="card-icon">🟣</div>
+          <div class="card-title">Claude Duet chats</div>
+          <p>Every second brain session — filed to the matching project folder.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🔍</div>
+          <div class="card-title">Patterns surface</div>
+          <p>The brain identifies recurring themes and queues them for your morning brief.</p>
         </div>
       </div>
     </div>
 
     <div>
       <div class="card-label" style="margin-bottom:4mm;">Manual — instant, no waiting</div>
-      <div class="card card-purple" style="margin-bottom:4mm;">
-        <div class="card-title">Ask Claude Duet to remember it</div>
-        <p><em>"Note that I'm thinking about reframing the HUMAN onboarding section."</em><br>
-        Claude files it immediately.</p>
+      <div class="ex-block">
+        <div class="ex-say"><span class="ex-say-label">In the second brain project</span><span>"Note that I'm thinking about reframing the HUMAN onboarding section."</span></div>
+        <div class="ex-get"><span class="ex-get-label">Filed immediately</span><span>Claude writes the note to <code>05-knowledge/</code> or the matching project folder.</span></div>
       </div>
-      <div class="card card-gold">
-        <div class="card-title">Type "save to brain:" in any project</div>
-        <p>Works in Yaadein, Mānava, trust-app — any Claude Code project on your Mac. Files to the vault the moment you send it.</p>
+      <div class="ex-block">
+        <div class="ex-say"><span class="ex-say-label">In any Claude project</span><span>save to brain: [your thought]</span></div>
+        <div class="ex-get"><span class="ex-get-label">Filed immediately</span><span>Classifier routes it to the right folder — Yaadein, Mahfil, coaching, journal, wherever it belongs.</span></div>
+      </div>
+      <div class="callout" style="margin-top:4mm;">
+        <div class="callout-icon">⏰</div>
+        <p>Can't wait for 2 AM? Run the ingest yourself anytime from Terminal: <code>./ingest.sh</code></p>
       </div>
     </div>
   </div>
-  <div class="slide-footer-dark"><span></span><span>6 / 7</span></div>
+  <div class="foot"><span>Shefali's Second Brain</span><span>7 / 11</span></div>
 </div>
 
 
-<!-- ══════════════════════════════════════════════
-     SLIDE 8 — BUILT FOR SHEFALI
-════════════════════════════════════════════════ -->
+<!-- ══ SLIDE 9 — TRIGGER CHEAT SHEET ══ -->
 <div class="slide">
   <div class="slide-header">
-    <span class="slide-num">07</span>
+    <span class="slide-num">08</span>
+    <div>
+      <div class="slide-title">Trigger phrase cheat sheet</div>
+      <div class="slide-subtitle">Everything you can say — and what fires.</div>
+    </div>
+  </div>
+
+  <div class="g2">
+    <div>
+      <div class="card-label" style="margin-bottom:3mm;">From the second brain project (Claude Code)</div>
+      <table class="cs-table">
+        <tr><th>Say this</th><th>What fires</th></tr>
+        <tr><td>"Who is [name]?"</td><td>Their profile — relationship history, last interactions, what they care about</td></tr>
+        <tr><td>"Where was I on [project/topic]?"</td><td>Your last note + context restore on that subject</td></tr>
+        <tr><td>"Catch me up on [project]."</td><td>Recent braindumps + open threads surfaced</td></tr>
+        <tr><td>"Prepare me for my meeting with [name]."</td><td>Pre-meeting brief — who they are, last conversation, three things they care about</td></tr>
+        <tr><td>"What was I saying about [X] six months ago?"</td><td>Time travel — surfaces notes from that period in your words</td></tr>
+        <tr><td>"What patterns am I seeing in [area]?"</td><td>Pattern emergence across your notes on that topic</td></tr>
+        <tr><td>"Help me write [content type] about [topic]."</td><td>Draft in your voice using your frameworks and writing samples</td></tr>
+        <tr><td>"Argue the other side of [X]."</td><td>Steelmans the opposing view using your own evidence</td></tr>
+        <tr><td>"Tell me about [past project/win/story]."</td><td>Surfaces your case details, numbers, and lessons</td></tr>
+        <tr><td>"Note that [thought / decision / observation]."</td><td>Filed to vault immediately in the right folder</td></tr>
+      </table>
+    </div>
+    <div>
+      <div class="card-label" style="margin-bottom:3mm;">From any Claude Code project</div>
+      <table class="cs-table">
+        <tr><th>Type this</th><th>What fires</th></tr>
+        <tr><td><code>brain: [topic]</code></td><td>Vault context for that topic loads into the current chat</td></tr>
+        <tr><td><code>save to brain: [text]</code></td><td>Filed to vault immediately — classified, routed to the right folder</td></tr>
+        <tr><td><code>remember this: [text]</code></td><td>Same as save to brain — filed immediately</td></tr>
+        <tr><td><code>add to vault: [text]</code></td><td>Same as save to brain — filed immediately</td></tr>
+      </table>
+
+      <div class="card-label" style="margin-top:5mm; margin-bottom:3mm;">Automatic — no trigger needed</div>
+      <table class="cs-table">
+        <tr><th>What you do</th><th>What fires</th></tr>
+        <tr><td>Evening Wispr voice dump</td><td>Filed at 2 AM — classified by topic</td></tr>
+        <tr><td>Attend any meeting (FluidVoice on)</td><td>Transcript filed at 2 AM — meetings or coaching, auto-detected</td></tr>
+        <tr><td>Have any second brain conversation</td><td>Session filed at 2 AM — routed to matching project</td></tr>
+        <tr><td>Morning brief reply</td><td>Your feedback shapes tomorrow's brief</td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="foot"><span>Shefali's Second Brain</span><span>8 / 11</span></div>
+</div>
+
+
+<!-- ══ SLIDE 10 — BUILT FOR SHEFALI ══ -->
+<div class="slide">
+  <div class="slide-header">
+    <span class="slide-num">09</span>
     <div>
       <div class="slide-title">Built for Shefali, specifically</div>
-      <div class="slide-subtitle">Not a generic AI assistant. Every layer is configured around how she thinks and works.</div>
+      <div class="slide-subtitle">Not a generic assistant. Every layer is configured around how she thinks, works, and leads.</div>
     </div>
   </div>
 
-  <div class="cards cards-3" style="margin-bottom:5mm;">
-    <div class="card card-purple">
+  <div class="g3" style="margin-bottom:5mm;">
+    <div class="card card-p">
       <div class="card-label">Voice &amp; Style</div>
       <div class="card-title">Writes in her voice</div>
-      <p>Knows her writing style: observation → named pattern → actionable step. Anti-jargon. Concrete evidence. Sydney directness, 33 years SoCal.</p>
-      <div class="tags">
-        <span class="tag">LinkedIn drafts</span>
-        <span class="tag">Client comms</span>
-        <span class="tag">Workshop briefs</span>
-      </div>
+      <p>Knows her style: observation → named pattern → actionable step. Anti-jargon. Concrete numbers. Sydney directness, 33 years SoCal. Never "unlock" or "empower."</p>
+      <div class="tags"><span class="tag">LinkedIn drafts</span><span class="tag">Client comms</span><span class="tag">Workshop briefs</span></div>
     </div>
-    <div class="card card-gold">
-      <div class="card-label">Her IP — Tracked &amp; Versioned</div>
+    <div class="card card-o">
+      <div class="card-label">Her IP — Tracked</div>
       <div class="card-title">HUMAN framework + named frames</div>
-      <p>HUMAN framework (15 safeguards) is a living document. Named frames she has coined — <em>skill-relevance anxiety, compliance without belief, adoption modeled not mandated</em> — are catalogued with evidence.</p>
+      <p>HUMAN framework (15 safeguards) is a living document, versioned over time. Named frames she has coined — <em>skill-relevance anxiety, compliance without belief, adoption modeled not mandated</em> — are catalogued with evidence and provenance.</p>
     </div>
-    <div class="card card-green">
+    <div class="card card-g">
       <div class="card-label">Domain Lens</div>
       <div class="card-title">Healthcare / medtech default</div>
-      <p>When a question is ambiguous, the brain searches her healthcare and medtech cases first — Kaiser, iRhythm, One Medical, 800-person healthco transformation.</p>
+      <p>Ambiguous questions search her healthcare cases first — Kaiser, iRhythm, One Medical, 800-person healthco transformation. Her home turf, returned first.</p>
     </div>
   </div>
 
-  <div class="cards cards-3">
+  <div class="g3">
     <div class="card">
-      <div class="card-label">Active Projects</div>
-      <div class="card-title">6 project folders, pre-wired</div>
-      <ul style="font-size:9pt; color:#374151; padding-left:4mm; margin-top:3px; line-height:1.9;">
+      <div class="card-label">Active Projects (6)</div>
+      <ul style="font-size:9pt; color:#374151; padding-left:4mm; margin-top:4px; line-height:2;">
         <li>Yaadein memory app</li>
         <li>Mahfil gatherings</li>
         <li>CCA-F study cohort (15 members)</li>
@@ -698,15 +635,13 @@
     </div>
     <div class="card">
       <div class="card-label">People Layer</div>
-      <div class="card-title">55+ coachees + cohort</div>
-      <p style="margin-bottom:5px;">Every coachee has a profile: relationship history, last 3 interactions, what they care about, pronunciation guide.</p>
-      <p><strong>Pre-meeting brief fires 10 minutes before every call</strong> — no manual prep needed.</p>
+      <div class="card-title">55+ coachees + 15 cohort members</div>
+      <p>Every coachee has a profile: relationship history, last 3 interactions, what they care about, pronunciation guide. <strong>Pre-meeting brief fires 10 minutes before every call</strong> — no manual prep.</p>
     </div>
     <div class="card">
-      <div class="card-label">Rejects False Binaries</div>
-      <div class="card-title">The frames she doesn't use</div>
-      <p>The brain knows which frames she rejects publicly:</p>
-      <ul style="font-size:9pt; color:#374151; padding-left:4mm; margin-top:3px; line-height:1.9;">
+      <div class="card-label">Frames She Rejects</div>
+      <div class="card-title">The brain knows what not to say</div>
+      <ul style="font-size:9pt; color:#374151; padding-left:4mm; margin-top:4px; line-height:2;">
         <li>"Those who use AI keep their jobs"</li>
         <li>Workshops as end-state</li>
         <li>"Infrastructure not ready"</li>
@@ -714,46 +649,44 @@
       </ul>
     </div>
   </div>
-  <div class="slide-footer-dark"><span></span><span>7 / 8</span></div>
+  <div class="foot"><span>Shefali's Second Brain</span><span>9 / 11</span></div>
 </div>
 
 
-<!-- ══════════════════════════════════════════════
-     SLIDE 9 — PRIVACY + CLOSING
-════════════════════════════════════════════════ -->
+<!-- ══ SLIDE 11 — PRIVACY + CLOSE ══ -->
 <div class="slide">
   <div class="slide-header">
-    <span class="slide-num">07</span>
+    <span class="slide-num">10</span>
     <div>
       <div class="slide-title">What stays private</div>
-      <div class="slide-subtitle">The brain enforces privacy gates automatically — you never manage this manually.</div>
+      <div class="slide-subtitle">Privacy gates fire automatically — you never manage this manually.</div>
     </div>
   </div>
 
-  <div class="cards cards-2" style="margin-bottom:6mm;">
-    <div class="card" style="border-left: 3px solid var(--purple);">
+  <div class="g2" style="margin-bottom:6mm;">
+    <div class="card" style="border-left:3px solid var(--purple);">
       <div class="card-title">🔒 Coaching sessions</div>
-      <p>Any transcript mentioning a coachee's name goes to a private folder. Never surfaces in public search or pattern reports.</p>
+      <p>Any transcript mentioning a coachee's name goes to a private folder immediately. Never surfaces in search, briefs, or pattern reports. You add a name once; routing is automatic forever after.</p>
     </div>
-    <div class="card" style="border-left: 3px solid var(--purple);">
+    <div class="card" style="border-left:3px solid var(--purple);">
       <div class="card-title">🔒 Mānava client work</div>
-      <p>Client names are on a private list. Transcripts mentioning them route to a confidential Mānava folder automatically.</p>
+      <p>Client names are on a private list. Transcripts mentioning them route to a confidential Mānava folder. Add a client once; it stays private automatically.</p>
     </div>
-    <div class="card" style="border-left: 3px solid var(--green);">
+    <div class="card" style="border-left:3px solid var(--green);">
       <div class="card-title">🤫 No noise</div>
-      <p>At most 3 proactive nudges per day. No pings during meetings. The brain works in the background — you hear from it when it matters.</p>
+      <p>At most 3 proactive nudges per day. No pings during meetings. The brain works in the background and surfaces things when they matter — not constantly.</p>
     </div>
-    <div class="card" style="border-left: 3px solid var(--green);">
+    <div class="card" style="border-left:3px solid var(--green);">
       <div class="card-title">🙂 No lectures</div>
-      <p>Claude is a thinking companion, not a coach-of-you. It answers from your notes, writes in your voice, and challenges your thinking only when you ask.</p>
+      <p>Claude is a thinking companion, not a coach-of-you. It answers from your notes, writes in your voice, and challenges your thinking only when asked.</p>
     </div>
   </div>
 
-  <div class="callout">
+  <div class="callout callout-g">
     <div class="callout-icon">✅</div>
-    <p><strong>The goal:</strong> the brain should feel as natural as breathing. You speak. It listens. It remembers. When you need it, it is there — in your words, your frameworks, your voice. You never navigate to it. It comes to you.</p>
+    <p><strong>The goal:</strong> the brain should feel as natural as breathing. You speak. It listens. It remembers. When you need it — to prep for a meeting, write in your voice, recall a framework, or think through a hard problem — it is there. In your words. Your frameworks. Your voice.</p>
   </div>
-  <div class="slide-footer-dark"><span></span><span>8 / 8</span></div>
+  <div class="foot"><span>Shefali's Second Brain</span><span>10 / 11</span></div>
 </div>
 
 </body>

@@ -181,7 +181,11 @@ python3 ~/shefali-second-brain/.claude/skills/transcript-ingest/scripts/ingest.p
 
 ## How things get into the vault
 
-There are exactly two ways to put something in. You never open a folder or touch a file directly.
+There are exactly two ways to put something in on an ongoing basis. But first — on first setup, something important happens automatically.
+
+**On first setup (one time only):** `setup.sh` imports your entire existing Claude conversation history — every conversation you have ever had across all your Claude Code projects. All of it is classified and filed into the vault before you have your first second brain session. The brain starts knowing you, not learning you from scratch.
+
+There are then exactly two ways to add things on an ongoing basis. You never open a folder or touch a file directly.
 
 **Method 1 — Ask Duet.** Type or speak what's on your mind. Duet files it automatically.
 
